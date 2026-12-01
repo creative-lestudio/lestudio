@@ -577,6 +577,23 @@
         </button>`;
   }
 
+  // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
+  const portfolioCovers = {
+    pizzi: "/assets/proj-pizzi.webp"
+  };
+  // Tarjeta de la portada: foto vertical + nombre y servicios debajo
+  function portfolioTileHTML(entry){
+    const cover = portfolioCovers[entry.badge];
+    const media = cover
+      ? `<img src="${cover}" alt="${entry.client}" loading="lazy" />`
+      : `<span class="proj-logo"><img src="${portfolioBadges[entry.badge]}" alt="${entry.client}" loading="lazy" /></span>`;
+    return `
+        <button type="button" onclick="showProject('${entry.slug}')" class="proj">
+          <div class="dd-ph">${media}</div>
+          <div class="cap"><h3>${entry.client}</h3><span>${entry.tags.join(' · ')}</span></div>
+        </button>`;
+  }
+
   // Filtros con contador + lista; sirve igual para la portada y para la página de portafolio.
   function paintPortfolio(filterEl, listEl, active){
     const entries = getUniqueClientEntries();
@@ -610,9 +627,11 @@
   function renderHomePortfolio(){
     const grid = document.getElementById('portfolio-home-grid');
     if(!grid) return;
-    const filt = document.getElementById('portfolio-home-filters');
-    if(filt) paintPortfolio(filt, grid, 'Todos');
-    else grid.innerHTML = getUniqueClientEntries().map(portfolioCardHTML).join('');
+    const all = getUniqueClientEntries();
+    const shown = all.slice(0, 6);
+    grid.innerHTML = shown.map(portfolioTileHTML).join('');
+    const cnt = document.getElementById('portfolio-home-count');
+    if(cnt) cnt.textContent = shown.length + ' ' + t2('de', 'of') + ' ' + all.length;
   }
   renderHomePortfolio();
 
