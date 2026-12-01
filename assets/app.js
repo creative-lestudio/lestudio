@@ -579,7 +579,8 @@
 
   // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
   const portfolioCovers = {
-    pizzi: "/assets/proj-pizzi.webp"
+    pizzi: "/assets/proj-pizzi.webp",
+    legacy: "/assets/proj-legacy.webp"
   };
   // Tarjeta de la portada: foto vertical + nombre y servicios debajo
   function portfolioTileHTML(entry){
