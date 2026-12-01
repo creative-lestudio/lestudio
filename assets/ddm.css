@@ -70,9 +70,6 @@
 .prow .thumb{ display:none; }
 .prow.show{ animation:ddrise .7s var(--dd-ease) both; animation-delay:calc(var(--i,0) * .04s); }
 @keyframes ddrise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
-.pfloat{ position:fixed; left:0; top:0; z-index:40; pointer-events:none; width:clamp(200px,18vw,280px); aspect-ratio:4/5; display:grid; place-items:center; padding:28px; border-radius:14px; background:rgb(var(--ink)); opacity:0; transition:opacity .3s; will-change:transform; }
-.pfloat.show{ opacity:1; }
-.pfloat img{ max-width:100%; max-height:100%; object-fit:contain; }
 @media (hover:none),(pointer:coarse){
   .pfloat{ display:none; }
   .prow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; }
@@ -217,3 +214,12 @@ main.dc{ font-family:var(--dd-font); padding-top:clamp(84px,9vw,120px); }
   .dc-row{ grid-template-columns:1fr; gap:14px; }
   .dc-lab,.dc-row>:not(.dc-lab){ grid-column:1/-1; }
 }
+
+/* Superficies sólidas en los bloques nuevos */
+.dd-card{ background:color-mix(in srgb, rgb(var(--ac)) 16%, var(--surface)) !important; }
+.dd-card.k2,.dd-card.k3{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+.dd-pop{ background:rgba(2,16,40,.8); }
+html[data-theme="light"] .dd-pop{ background:rgba(5,38,89,.45); }
+.dd-pop-box{ background:var(--surface); }
+.dd-pop input[type=text],.dd-pop input[type=email],.dd-pop textarea{ background:var(--surface-2); }
+html:not([data-theme="light"]) .dd-pop input[type=text],html:not([data-theme="light"]) .dd-pop input[type=email],html:not([data-theme="light"]) .dd-pop textarea{ background:#06306f; }
