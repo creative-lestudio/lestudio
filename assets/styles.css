@@ -1043,12 +1043,12 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 
 /* ==========================================================================
    Fondo sólido y superficies sólidas (sin degradados ni "liquid glass")
-   Oscuro: #032a67 · Claro: blanco roto
+   Oscuro: negro azulado #05070e · Claro: blanco roto
    ========================================================================== */
 :root{
-  --paper:3 42 103; --page-bg:#032a67; --page-glow-a:transparent; --page-glow-b:transparent;
-  --surface:#0a3577; --surface-2:#0f4086;
-  --header-bg:#032a67; --menu-bg:#0a3577; --modal-bg:#0a3577;
+  --paper:5 7 14; --page-bg:#05070e; --page-glow-a:transparent; --page-glow-b:transparent;
+  --surface:#0e121c; --surface-2:#161c2a;
+  --header-bg:#05070e; --menu-bg:#0e121c; --modal-bg:#0e121c;
 }
 html[data-theme="light"]{
   --paper:246 244 238; --page-bg:#f6f4ee; --page-glow-a:transparent; --page-glow-b:transparent;

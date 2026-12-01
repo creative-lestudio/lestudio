@@ -67,7 +67,7 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch(err){}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', next === 'dark' ? '#032a67' : '#f6f4ee');
+    if(meta) meta.setAttribute('content', next === 'dark' ? '#05070e' : '#f6f4ee');
     trackEvent('theme_toggle', { theme: next });
   });
 
