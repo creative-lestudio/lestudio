@@ -168,3 +168,52 @@
 /* ---------- Barra de progreso de lectura ---------- */
 .dd-progress{ position:fixed; inset:0 0 auto 0; height:2px; z-index:95; pointer-events:none; }
 .dd-progress i{ display:block; height:100%; background:#ff5a1f; transform-origin:left; transform:scaleX(0); will-change:transform; }
+
+/* ==========================================================================
+   Páginas de caso (/proyectos/…): nombre gigante, ficha, portada y bloques editoriales
+   ========================================================================== */
+main.dc{ font-family:var(--dd-font); padding-top:clamp(84px,9vw,120px); }
+.dc-hero,.dc-wrap{ width:min(1680px,100%); margin:0 auto; padding-inline:var(--dd-gutter); }
+.dc-back{ display:inline-flex; gap:10px; font-size:15px; color:var(--mist-2); transition:color .3s; }
+.dc-back:hover{ color:rgb(var(--ink)); }
+.dc-title{ margin:clamp(24px,4vw,56px) 0 0; font-family:var(--dd-font); font-weight:400; font-size:clamp(3.2rem,11vw,10.5rem); line-height:.92; letter-spacing:-.055em; color:rgb(var(--ink)); overflow-wrap:anywhere; }
+.dc-meta{ margin:clamp(24px,3vw,40px) 0 0; padding-top:16px; border-top:1px solid rgb(var(--ink) / .4); display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:var(--dd-gutter); }
+.dc-meta dt{ font-size:14px; color:var(--mist-2); margin-bottom:2px; }
+.dc-meta dd{ margin:0; font-size:clamp(16px,1.4vw,19px); line-height:1.3; color:rgb(var(--ink)); }
+.dc-meta dd a{ text-decoration:underline; text-underline-offset:4px; text-decoration-color:rgb(var(--ink) / .4); }
+.dc-meta dd a:hover{ text-decoration-color:#ff5a1f; }
+.dc-cover{ margin-top:clamp(28px,4vw,56px); aspect-ratio:21/9; overflow:hidden; display:grid; place-items:center; background:rgb(var(--ink) / .06); }
+.dc-cover img{ height:100%; width:auto; max-width:100%; object-fit:contain; }
+.dc-cover.dc-photo img{ width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+.dc-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:clamp(20px,2.4vw,32px); }
+.dc-cta .btn-primary,.dc-cta .btn-ghost{ padding:13px 26px; border-radius:999px; font-weight:500; text-align:center; }
+.dc-wrap{ padding-top:clamp(40px,6vw,88px); }
+.dc-wrap + .dc-wrap{ padding-top:0; }
+.dc-row{ display:grid; grid-template-columns:repeat(12,1fr); gap:var(--dd-gutter); padding:16px 0 clamp(36px,5vw,72px); border-top:1px solid rgb(var(--ink) / .4); align-items:start; }
+.dc-lab{ grid-column:1/4; display:flex; align-items:center; gap:10px; margin:0; font-weight:400; font-size:15px; letter-spacing:0; text-transform:none; color:rgb(var(--ink)); }
+.dc-row>:not(.dc-lab){ grid-column:4/13; min-width:0; }
+.dc-lead{ margin:0; max-width:30ch; font-size:clamp(1.7rem,3.8vw,3.4rem); line-height:1.1; letter-spacing:-.035em; color:rgb(var(--ink)); text-wrap:pretty; }
+.dc-row .case-metrics{ display:flex; flex-wrap:wrap; gap:clamp(24px,5vw,72px); }
+.dc-row .case-metric b{ display:block; font-weight:400; font-size:clamp(3rem,8vw,7rem); line-height:.95; letter-spacing:-.05em; color:#ff5a1f; }
+.dc-row .case-metric span{ font-size:15px; color:var(--mist-2); }
+.dc-row .case-metrics-note{ margin-top:14px; font-size:14px; color:var(--mist-2); }
+.dc-row .tag-pill{ font-size:15px; padding:8px 16px; }
+.dc-h2{ margin:0 0 clamp(20px,3vw,36px); padding-top:16px; border-top:1px solid rgb(var(--ink) / .4); font-family:var(--dd-font); font-weight:400; font-size:clamp(2rem,4.6vw,4.2rem); line-height:1; letter-spacing:-.045em; color:rgb(var(--ink)); }
+.dc-wrap>.glass{ border-radius:20px; }
+.dc-end{ padding-bottom:clamp(56px,8vw,112px); }
+.dc-more-card{ display:block; padding:20px 0; border-top:1px solid var(--line); color:rgb(var(--ink)); transition:padding .5s var(--dd-ease); }
+.dc-more-card:hover{ padding-left:clamp(8px,1.2vw,18px); }
+.dc-more-card p{ margin:0 0 6px; font-size:14px; color:var(--mist-2); }
+.dc-more-card h3{ margin:0; font-family:var(--dd-font); font-weight:400; font-size:clamp(1.3rem,2.2vw,2rem); letter-spacing:-.03em; transition:color .4s; }
+.dc-more-card:hover h3{ color:#ff5a1f; }
+/* Galería de fotos del caso (se rellena con las fotos de cada proyecto) */
+.dc-gallery{ display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(10px,1.4vw,20px); }
+.dc-gallery figure{ margin:0; aspect-ratio:2/3; overflow:hidden; background:rgb(var(--ink) / .06); }
+.dc-gallery img{ width:100%; height:100%; object-fit:cover; transition:transform 1.4s var(--dd-ease); }
+.dc-gallery figure:hover img{ transform:scale(1.05); }
+@media (max-width:900px){ .dc-gallery{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:760px){
+  .dc-cover{ aspect-ratio:4/3; }
+  .dc-row{ grid-template-columns:1fr; gap:14px; }
+  .dc-lab,.dc-row>:not(.dc-lab){ grid-column:1/-1; }
+}

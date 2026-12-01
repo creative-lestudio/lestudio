@@ -569,12 +569,12 @@
   function portfolioCardHTML(entry){
     const cat = entry.tags.join(' · ');
     return `
-        <button type="button" onclick="showProject('${entry.slug}')" class="prow" data-img="${portfolioBadges[entry.badge]}">
+        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="prow" data-img="${portfolioBadges[entry.badge]}">
           <img class="thumb" src="${portfolioBadges[entry.badge]}" alt="" loading="lazy" />
           <h3><i class="x"></i><span>${entry.client}</span></h3>
           <em class="cat">${cat}</em>
           <span class="yr">${clientBlurb[entry.client] || ''}</span>
-        </button>`;
+        </a>`;
   }
 
   // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
@@ -588,10 +588,10 @@
       ? `<img src="${cover}" alt="${entry.client}" loading="lazy" />`
       : `<span class="proj-logo"><img src="${portfolioBadges[entry.badge]}" alt="${entry.client}" loading="lazy" /></span>`;
     return `
-        <button type="button" onclick="showProject('${entry.slug}')" class="proj">
+        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="proj">
           <div class="dd-ph">${media}</div>
           <div class="cap"><h3>${entry.client}</h3><span>${entry.tags.join(' · ')}</span></div>
-        </button>`;
+        </a>`;
   }
 
   // Filtros con contador + lista; sirve igual para la portada y para la página de portafolio.
