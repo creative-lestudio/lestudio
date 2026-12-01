@@ -242,3 +242,36 @@ html:not([data-theme="light"]) .dd-pop input[type=text],html:not([data-theme="li
 .dd-ico{ color:inherit; }
 .dd-bg{ stroke:currentColor; opacity:.12; }
 .dd-pills li{ border-color:currentColor; }
+
+/* ===== Elevación: autoridad, ritmo y coherencia ===== */
+/* Cabecera sólida y sobria */
+#site-header{ background:var(--page-bg)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border-bottom:1px solid var(--line)!important; }
+#site-header nav > a, #site-header nav .dropdown-group > button{ position:relative; font-family:var(--dd-font); letter-spacing:-.01em; }
+#site-header nav > a::after, #site-header nav .dropdown-group > button::after{ content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .5s var(--dd-ease); }
+#site-header nav > a:hover::after, #site-header nav .dropdown-group > button:hover::after{ transform:scaleX(1); }
+
+/* Titulares de sección con la misma voz que el resto */
+.h-title{ font-family:var(--dd-font)!important; font-weight:400!important; letter-spacing:-.045em!important; line-height:1!important; }
+.h-lead{ font-family:var(--dd-font); letter-spacing:-.01em; }
+
+/* Manifiesto */
+.dd-man{ padding:clamp(72px,11vw,170px) 0 clamp(56px,8vw,120px); border-top:1px solid var(--line); }
+.dd-man-k{ margin:0 0 clamp(20px,3vw,36px); color:rgb(var(--ink) / .6); }
+.dd-man-t{ margin:0; max-width:22ch; font-family:var(--dd-font); font-weight:400; font-size:clamp(2.1rem,6vw,5.6rem); line-height:1.02; letter-spacing:-.05em; color:rgb(var(--ink)); }
+.dd-man-t span{ opacity:.22; transition:opacity .45s ease; }
+.dd-man-t span.on{ opacity:1; }
+.dd-facts{ list-style:none; margin:clamp(48px,7vw,110px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:var(--dd-gutter); }
+.dd-facts li{ border-top:1px solid rgb(var(--ink) / .4); padding-top:16px; }
+.dd-facts b{ display:block; font-weight:400; font-size:clamp(2.4rem,5.4vw,5rem); line-height:1; letter-spacing:-.05em; color:rgb(var(--ink)); }
+.dd-facts span{ display:block; margin-top:10px; font-size:14px; letter-spacing:.01em; color:rgb(var(--ink) / .6); }
+@media (max-width:760px){ .dd-facts{ grid-template-columns:repeat(2,1fr); row-gap:32px; } }
+
+/* Testimonios: tarjetas sólidas con voz editorial */
+#testimonials-static-grid > div, #testimonials-marquee-track .glass{ background:var(--surface)!important; border:1px solid var(--line)!important; border-radius:20px!important; padding:clamp(22px,2.4vw,34px)!important; }
+#testimonials-static-grid > div > p{ font-family:var(--dd-font); font-size:clamp(1.15rem,1.7vw,1.5rem); letter-spacing:-.02em; line-height:1.25; color:rgb(var(--ink))!important; }
+#testimonials-static-grid .star{ color:#ff5a1f; }
+#testimonials-static-grid .uppercase{ text-transform:none!important; letter-spacing:.01em!important; }
+
+/* Pie con firma gigante */
+.ft-giant{ margin:clamp(40px,6vw,90px) 0 0; font-family:var(--dd-font); font-weight:400; font-size:clamp(3.4rem,17vw,19rem); line-height:.8; letter-spacing:-.07em; color:rgb(var(--ink)); white-space:nowrap; overflow:hidden; text-align:left; user-select:none; }
+.ft-bottom{ margin-top:clamp(20px,3vw,40px); }
