@@ -1040,3 +1040,32 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 .hx-stage{ max-width:560px; }
 .hx-title{ font-size:clamp(2.5rem,5vw,5.4rem); }
 @media (max-width:900px){ .hx-wrap{ grid-template-columns:1fr; } }
+
+/* ==========================================================================
+   Fondo sólido y superficies sólidas (sin degradados ni "liquid glass")
+   Oscuro: #032a67 · Claro: blanco roto
+   ========================================================================== */
+:root{
+  --paper:3 42 103; --page-bg:#032a67; --page-glow-a:transparent; --page-glow-b:transparent;
+  --surface:#0a3577; --surface-2:#0f4086;
+  --header-bg:#032a67; --menu-bg:#0a3577; --modal-bg:#0a3577;
+}
+html[data-theme="light"]{
+  --paper:246 244 238; --page-bg:#f6f4ee; --page-glow-a:transparent; --page-glow-b:transparent;
+  --surface:#ffffff; --surface-2:#fbfaf6;
+  --header-bg:#f6f4ee; --menu-bg:#ffffff; --modal-bg:#ffffff;
+}
+html{ background:var(--page-bg); }
+body{ background:var(--page-bg); background-attachment:scroll; }
+body::before,.h-glow,.hx-orb{ display:none !important; }
+.glass,.liquid-glass,.liquid-glass-menu,.ai-box,.h-card,.sv-card,.sv-step,.pf-card,.faq-item,.h-stat,.bb-item,.modal-overlay > .glass{
+  background:var(--surface) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+.hover-lift:hover,.pf-card:hover,.h-card:hover{ background:var(--surface-2) !important; }
+.modal-overlay{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(2,16,40,.8); }
+html[data-theme="light"] .modal-overlay{ background:rgba(5,38,89,.45); }
+.hx-svc a,.dd-pop,.vc-views{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+/* Campos de formulario sólidos */
+.glass input:not([type=checkbox]):not([type=radio]),.glass textarea,.glass select,.modal-overlay input:not([type=checkbox]):not([type=radio]),.modal-overlay textarea,.modal-overlay select,.ai-input textarea{
+  background:var(--surface-2); }
+html:not([data-theme="light"]) .glass input:not([type=checkbox]):not([type=radio]),html:not([data-theme="light"]) .glass textarea,html:not([data-theme="light"]) .glass select,html:not([data-theme="light"]) .modal-overlay input:not([type=checkbox]):not([type=radio]),html:not([data-theme="light"]) .modal-overlay textarea,html:not([data-theme="light"]) .modal-overlay select{ background:#06306f; }

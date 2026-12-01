@@ -67,7 +67,7 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch(err){}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', next === 'dark' ? '#021024' : '#ffffff');
+    if(meta) meta.setAttribute('content', next === 'dark' ? '#032a67' : '#f6f4ee');
     trackEvent('theme_toggle', { theme: next });
   });
 
@@ -579,7 +579,9 @@
 
   // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
   const portfolioCovers = {
-    pizzi: "/assets/proj-pizzi.webp"
+    pizzi: "/assets/proj-pizzi.webp",
+    legacy: "/assets/proj-legacy.webp",
+    tecnoclean: "/assets/proj-tecnoclean.webp"
   };
   // Tarjeta de la portada: foto vertical + nombre y servicios debajo
   function portfolioTileHTML(entry){
@@ -608,21 +610,6 @@
     listEl.querySelectorAll('.prow').forEach((r, i) => { r.style.setProperty('--i', i); r.classList.add('show'); });
     filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paintPortfolio(filterEl, listEl, b.dataset.f); };
   }
-
-  // Imagen flotante que sigue al cursor sobre cada fila (solo con ratón)
-  (function(){
-    if(!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    let fl = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const loop = () => { x += (tx - x) * .16; y += (ty - y) * .16; fl.style.transform = 'translate(' + x + 'px,' + y + 'px)'; raf = requestAnimationFrame(loop); };
-    document.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY - 110; });
-    document.addEventListener('mouseover', (e) => {
-      const row = e.target.closest && e.target.closest('.prow');
-      if(!row){ if(fl) fl.classList.remove('show'); cancelAnimationFrame(raf); return; }
-      if(!fl){ fl = document.createElement('div'); fl.className = 'pfloat'; fl.setAttribute('aria-hidden', 'true'); fl.innerHTML = '<img alt="">'; document.body.appendChild(fl); }
-      fl.querySelector('img').src = row.dataset.img; fl.classList.add('show');
-      cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-    });
-  })();
 
   function renderHomePortfolio(){
     const grid = document.getElementById('portfolio-home-grid');
