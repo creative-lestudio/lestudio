@@ -223,3 +223,17 @@ html[data-theme="light"] .dd-pop{ background:rgba(5,38,89,.45); }
 .dd-pop-box{ background:var(--surface); }
 .dd-pop input[type=text],.dd-pop input[type=email],.dd-pop textarea{ background:var(--surface-2); }
 html:not([data-theme="light"]) .dd-pop input[type=text],html:not([data-theme="light"]) .dd-pop input[type=email],html:not([data-theme="light"]) .dd-pop textarea{ background:#06306f; }
+
+/* Cada tarjeta de servicio sobre un color sólido propio */
+.dd-card{ --cbg:#f6f4ee; --cfg:#032a67; background:var(--cbg) !important; color:var(--cfg) !important; border:0; box-shadow:none; }
+.dd-card:nth-of-type(1){ --cbg:#f6f4ee; --cfg:#032a67; }
+.dd-card:nth-of-type(2){ --cbg:#ff5a1f; --cfg:#ffffff; }
+.dd-card:nth-of-type(3){ --cbg:#2b59ff; --cfg:#ffffff; }
+.dd-card:nth-of-type(4){ --cbg:#f2d89a; --cfg:#1c1608; }
+.dd-card:nth-of-type(5){ --cbg:#b9b6ff; --cfg:#17133d; }
+.dd-card:nth-of-type(6){ --cbg:#0b1f4a; --cfg:#ffffff; }
+.dd-card p,.dd-card h3,.dd-card h3 a,.dd-card .n{ color:inherit !important; }
+.dd-card .dd-proof{ opacity:.7; }
+.dd-ico{ color:inherit; }
+.dd-bg{ stroke:currentColor; opacity:.12; }
+.dd-pills li{ border-color:currentColor; }
