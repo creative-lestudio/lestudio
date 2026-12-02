@@ -91,3 +91,9 @@
 
 /* Secciones heredadas (testimonios, FAQ) con la misma cadencia */
 #faq.h-sec, #home-view .h-sec{ border-top:1px solid var(--line); }
+
+/* Cursor contextual y reloj */
+.dd-cursor{ position:fixed; left:0; top:0; z-index:9999; pointer-events:none; padding:12px 18px; border-radius:999px; background:#ff5a1f; color:#fff; font:500 14px/1 var(--v2-font); letter-spacing:-.01em; white-space:nowrap; opacity:0; scale:.6; transition:opacity .25s ease, scale .35s var(--v2-ease); }
+.dd-cursor.on{ opacity:1; scale:1; }
+.v2-clock{ margin-left:auto; font-variant-numeric:tabular-nums; }
+@media (max-width:640px){ .v2-clock{ margin-left:0; } }
