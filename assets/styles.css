@@ -533,7 +533,7 @@
   html.intro-on{ overflow:hidden; }
   html.intro-on .hero-in{ animation-play-state:paused; }
   #intro{ display:none; position:fixed; inset:0; z-index:300; overflow:hidden; opacity:1; transition:opacity .8s ease;
-    background:linear-gradient(135deg,#021024 0%,#052659 55%,#011638 100%); }
+    background:#000; }
   html.intro-on #intro{ display:block; }
   #intro.out{ opacity:0; pointer-events:none; }
   .intro-glow{ position:absolute; left:50%; top:50%; width:min(1100px,140vw); aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(closest-side, rgba(40,110,230,.34), transparent 70%); pointer-events:none; }
@@ -1046,9 +1046,9 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
    Oscuro: negro azulado #05070e · Claro: blanco roto
    ========================================================================== */
 :root{
-  --paper:5 7 14; --page-bg:#05070e; --page-glow-a:transparent; --page-glow-b:transparent;
-  --surface:#0e121c; --surface-2:#161c2a;
-  --header-bg:#05070e; --menu-bg:#0e121c; --modal-bg:#0e121c;
+  --paper:0 0 0; --page-bg:#000000; --page-glow-a:transparent; --page-glow-b:transparent;
+  --surface:#0d0d0d; --surface-2:#161616;
+  --header-bg:#000000; --menu-bg:#0d0d0d; --modal-bg:#0d0d0d;
 }
 html[data-theme="light"]{
   --paper:246 244 238; --page-bg:#f6f4ee; --page-glow-a:transparent; --page-glow-b:transparent;
@@ -1084,3 +1084,12 @@ html:not([data-theme="light"]) .glass input:not([type=checkbox]):not([type=radio
 .sv-eyebrow span{ background:#ff5a1f!important; }
 a.sv-btn.js-whatsapp-link:not(.icon-btn):not(.ft-link):not(.dock-btn), a.sv-btn[href^="https://wa.me"]:not(.icon-btn):not(.ft-link){ background:rgb(var(--ink))!important; background-image:none!important; color:rgb(var(--paper))!important; box-shadow:none!important; }
 a.sv-btn.js-whatsapp-link:not(.icon-btn):not(.ft-link):not(.dock-btn):hover, a.sv-btn[href^="https://wa.me"]:not(.icon-btn):not(.ft-link):hover{ background:#ff5a1f!important; color:#fff!important; box-shadow:none!important; }
+
+/* Cabecera plana, mínima (referencia: portafolios de autor) */
+#site-header{ top:0!important; width:100%!important; margin:0!important; border-radius:0!important; background:var(--page-bg)!important; border:0!important; box-shadow:none!important; backdrop-filter:none!important; }
+#site-header > div:first-child{ height:56px!important; max-width:none!important; padding-left:20px!important; padding-right:20px!important; }
+#site-header nav{ font-size:14px!important; font-weight:500; gap:22px!important; }
+#site-header .btn-primary, #site-header .btn-sm{ padding:9px 16px!important; font-size:14px!important; }
+#mobile-menu{ border-radius:0!important; }
+#site-header .logo-mask img{ height:17px!important; }
+@media (min-width:768px){ #site-header .logo-mask img{ height:19px!important; } }
