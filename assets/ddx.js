@@ -27,3 +27,29 @@
   addEventListener('resize', req);
   paint();
 })();
+
+// Hora local de las dos sedes (detalle de estudio con presencia real)
+(function(){
+  var el = document.querySelector('[data-clock]');
+  if (!el) return;
+  function t(tz){ try { return new Intl.DateTimeFormat('es-ES', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone:tz }).format(new Date()); } catch(e){ return ''; } }
+  function paint(){ var a = t('Europe/Madrid'), b = t('America/Caracas'); if (a && b) el.textContent = 'Madrid ' + a + ' · Caracas ' + b; }
+  paint(); setInterval(paint, 30000);
+})();
+
+// Cursor contextual sobre proyectos (solo con ratón)
+(function(){
+  if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var tr = function(s){ return (window.I18N && I18N.tr) ? I18N.tr(s) : s; };
+  var c = document.createElement('div');
+  c.className = 'dd-cursor'; c.setAttribute('aria-hidden', 'true'); c.textContent = tr('Ver proyecto');
+  document.body.appendChild(c);
+  var x = 0, y = 0, raf = 0;
+  function move(){ raf = 0; c.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)'; }
+  document.addEventListener('mousemove', function(e){
+    x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(move);
+    var on = e.target.closest && e.target.closest('.proj, .v2-reel-set a, .prow');
+    c.classList.toggle('on', !!on);
+  }, { passive: true });
+  document.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
+})();
