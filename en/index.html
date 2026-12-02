@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
-<meta name="theme-color" content="#05070e">
+<meta name="theme-color" content="#000000">
 <title>LE STUDIO — Creative, Digital &amp; AI Studio</title>
 <meta name="description" content="LE STUDIO es un estudio de estrategia, creatividad y tecnología. Diseñamos marcas, producimos contenido, desarrollamos productos digitales y aplicamos IA para ayudar a empresas a crecer.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -33,9 +33,9 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to hire all the services?","acceptedAnswer":{"@type":"Answer","text":"No. Each project combines only the pieces it needs. You can start with a single discipline and add others when it makes sense."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"You tell us what you want to achieve or what's holding you back. We analyze the project and propose the next step within 24 hours."}},{"@type":"Question","name":"Who will I work with day to day?","acceptedAnswer":{"@type":"Answer","text":"With a team tailored to your project. We bring in specialists from each discipline, always under the same direction and the same standards."}},{"@type":"Question","name":"How do we measure results?","acceptedAnswer":{"@type":"Answer","text":"We start from a concrete goal and measure what happens after the solution goes live, to learn and optimize continuously."}},{"@type":"Question","name":"What is GEO/AEO?","acceptedAnswer":{"@type":"Answer","text":"It's the work that makes your brand appear and be accurately cited in the answers of AI search engines such as ChatGPT, Perplexity or Google AI Overviews, on top of traditional SEO."}},{"@type":"Question","name":"Can I automate processes in my business with AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. We design AI agents, chatbots and sales-process automations. First we detect where there are repetitive tasks worth automating."}}]}</script>
 
-<link rel="stylesheet" href="/assets/styles.css?v=27">
+<link rel="stylesheet" href="/assets/styles.css?v=30">
 <link rel="stylesheet" href="/assets/ddm.css?v=6">
-<link rel="stylesheet" href="/assets/v2.css?v=6">
+<link rel="stylesheet" href="/assets/v2.css?v=7">
 <link rel="stylesheet" href="/assets/tailwind.css?v=5">
 <script>try{if(!sessionStorage.getItem("intro_seen")&&!/[?&](nointro|utm_|gclid|fbclid)/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)!==0)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},16000)}}catch(e){}</script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
@@ -182,89 +182,34 @@
 <main id="home-view">
 
   <!-- HERO -->
-  <section class="v2-hero">
-    <div class="v2-plus" aria-hidden="true"></div>
-    <div class="v2-wrap v2-hero-in">
-      <p class="v2-meta hero-in" style="--d:0s"><span>LE STUDIO</span><span>Digital growth studio</span><span>Spain · Venezuela</span><span class="v2-clock" data-clock="" aria-label="Local time">Madrid 01:04 · Caracas 20:04</span></p>
-      <h1 class="v2-title hero-in" style="--d:.06s">Brands with <span class="v2-hl">personality.</span></h1>
-      <div class="v2-foot">
-        <p class="v2-sub hero-in" style="--d:.16s">Tu equipo de crecimiento digital. Generamos sistemas para elevar todo el ecosistema de tu marca.</p>
-        <div class="v2-ctas hero-in" style="--d:.24s">
-          <button onclick="openContactForm('', null, 'quote')" class="btn-primary btn-lg" data-cta="hero_propuesta">Request a proposal</button>
-          <a href="#portafolio" class="btn-ghost btn-lg" data-cta="hero_proyectos">See projects</a>
-        </div>
-        <a href="#manifiesto" class="v2-scroll hero-in" style="--d:.32s">Explore <i></i></a>
-      </div>
+  <section class="m-hero">
+    <h1 class="m-name hero-in" style="--d:.05s"><span>LE</span><span>STUDIO.</span></h1>
+    <p class="m-desc hero-in" style="--d:.18s">Digital growth studio. We create brands with <em>personality</em>: strategy, design, content, technology and AI under one standard.</p>
+    <div class="m-hero-foot hero-in" style="--d:.3s">
+      <p>Based in Spain and Venezuela <span class="v2-clock" data-clock="" aria-label="Local time">Madrid 17:27 · Caracas 12:27</span></p>
+      <a href="#portafolio" class="m-down" aria-label="See projects"><svg width="14" height="18" viewBox="0 0 14 18" fill="none"><path d="M7 1v15M1.5 10.5L7 16l5.5-5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     </div>
   </section>
 
-  <!-- CINTA DE TRABAJO -->
-  <section class="v2-reel" aria-label="Recent work">
-    <div class="v2-reel-track">
-      <div class="v2-reel-set">
-        <a href="/en/proyectos/legacy-podcast/"><img src="/assets/proj-legacy.webp" alt="Legacy World" width="1000" height="1333" loading="lazy"><span>Legacy World</span></a>
-        <a href="/en/proyectos/tecnoclean-identidad/"><img src="/assets/proj-tecnoclean.webp" alt="Corporación Tecnoclean" width="1400" height="972" loading="lazy"><span>Tecnoclean</span></a>
-        <a href="/en/proyectos/pizzi-redes/"><img src="/assets/proj-pizzi.webp" alt="Pizzi" width="800" height="1000" loading="lazy"><span>Pizzi</span></a>
-        <a href="/en/brand-design/"><img src="/assets/brand-zenska.jpg" alt="Zenska" width="1400" height="1050" loading="lazy"><span>Zenska</span></a>
-        <a href="/en/brand-design/"><img src="/assets/brand-agustinos.jpg" alt="Deportivo Agustinos" width="1200" height="800" loading="lazy"><span>Deportivo Agustinos</span></a>
-      </div>
-      <div class="v2-reel-set" aria-hidden="true">
-        <a href="/en/proyectos/legacy-podcast/" tabindex="-1"><img src="/assets/proj-legacy.webp" alt="" width="1000" height="1333" loading="lazy"><span>Legacy World</span></a>
-        <a href="/en/proyectos/tecnoclean-identidad/" tabindex="-1"><img src="/assets/proj-tecnoclean.webp" alt="" width="1400" height="972" loading="lazy"><span>Tecnoclean</span></a>
-        <a href="/en/proyectos/pizzi-redes/" tabindex="-1"><img src="/assets/proj-pizzi.webp" alt="" width="800" height="1000" loading="lazy"><span>Pizzi</span></a>
-        <a href="/en/brand-design/" tabindex="-1"><img src="/assets/brand-zenska.jpg" alt="" width="1400" height="1050" loading="lazy"><span>Zenska</span></a>
-        <a href="/en/brand-design/" tabindex="-1"><img src="/assets/brand-agustinos.jpg" alt="" width="1200" height="800" loading="lazy"><span>Deportivo Agustinos</span></a>
-      </div>
+  <!-- PROYECTOS (paneles a sangre) -->
+  <section id="portafolio" class="m-works" aria-label="Projects">
+    <div class="m-row">
+      <a class="m-panel" href="/en/proyectos/legacy-podcast/"><img src="/assets/proj-legacy.webp" alt="Legacy World" width="1000" height="1333" loading="lazy"><span class="m-n">Legacy World</span><span class="m-t">Content, Web, Social Media</span></a>
+      <a class="m-panel" href="/en/proyectos/pizzi-redes/"><img src="/assets/proj-pizzi.webp" alt="Pizzi" width="800" height="1000" loading="lazy"><span class="m-n">Pizzi</span><span class="m-t">Social Media</span></a>
     </div>
-  </section>
-
-  <!-- CLIENTES -->
-  <section id="clientes" class="v2-sec v2-clients">
-    <div class="v2-wrap"><div class="v2-head"><h2 class="v2-h2">Brands that trust us</h2></div></div>
-    <div class="cl-rows" aria-label="Brands that have trusted us">
-      <div class="marquee-wrap cl-marquee" id="cl-wrap-1"><div class="marquee-track" id="cl-track-1" style=""><div class="cl-set" id="cl-1a"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="/assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="/assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="/assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="/assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="/assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="/assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="/assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></div></div><div class="cl-set" id="cl-1b" aria-hidden="true"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="/assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="/assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="/assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="/assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="/assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="/assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="/assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></div></div></div></div>
-      <div class="marquee-wrap cl-marquee" id="cl-wrap-2"><div class="marquee-track" id="cl-track-2" style=""><div class="cl-set" id="cl-2a"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="/assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="/assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="/assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="/assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="/assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="/assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="/assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="/assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div></div><div class="cl-set" id="cl-2b" aria-hidden="true"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="/assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="/assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="/assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="/assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="/assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="/assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="/assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="/assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div></div></div></div>
+    <div class="m-row m-row--full">
+      <a class="m-panel" href="/en/proyectos/tecnoclean-identidad/"><img src="/assets/proj-tecnoclean.webp" alt="Corporación Tecnoclean" width="1400" height="972" loading="lazy"><span class="m-n">Tecnoclean</span><span class="m-t">Visual identity</span></a>
     </div>
-  </section>
-
-  <!-- MANIFIESTO -->
-  <section id="manifiesto" class="v2-sec v2-man">
-    <div class="v2-wrap">
-      <p class="v2-k">How we work</p>
-      <p class="v2-man-t" data-reveal-words=""><span class="">A</span> <span class="">brand</span> <span class="">does</span> <span class="">not</span> <span class="">grow</span> <span class="">from</span> <span class="">an</span> <span class="">isolated</span> <span class="">piece.</span> <span class="">It</span> <span class="">grows</span> <span class="">when</span> <span class="">strategy,</span> <span class="">design,</span> <span class="">content</span> <span class="">and</span> <span class="">technology</span> <span class="">work</span> <span class="">together</span> <span class="">under</span> <span class="">one</span> <span class="">standard.</span></p>
-      <ul class="dd-facts">
-        <li><b>10</b><span>published projects</span></li>
-        <li><b>06</b><span>disciplines, one team</span></li>
-        <li><b>2</b><span>countries: Spain and Venezuela</span></li>
-        <li><b>&lt;24 h</b><span>reply to every request</span></li>
-      </ul>
+    <div class="m-row">
+      <a class="m-panel" href="/en/proyectos/decoplant-branding/"><img src="/assets/brand-decoplant.jpg" alt="Decoplant" width="1200" height="938" loading="lazy"><span class="m-n">Decoplant</span><span class="m-t">Naming, Visual identity</span></a>
+      <a class="m-panel" href="/en/proyectos/rdr-identidad/"><img src="/assets/brand-rdr.jpg" alt="Multiservicios RDR" width="1200" height="939" loading="lazy"><span class="m-n">Multiservicios RDR</span><span class="m-t">Visual identity</span></a>
     </div>
-  </section>
-
-  <!-- SERVICIOS -->
-  <section id="servicios" class="v2-sec v2-svc">
-    <div class="v2-wrap">
-      <div class="v2-head"><h2 class="v2-h2">Services</h2><span class="v2-k">06 areas</span></div>
-      <p class="v2-lead">We are a multidisciplinary studio dedicated to design, communication, production and technology solutions. Each project combines the pieces it needs.</p>
-      <div class="v2-list">
-        <a class="v2-row" href="/en/web-development/"><span class="n">01</span><h3>Web &amp; Digital Development</h3><p>E-commerce, landing pages, dashboards and custom platforms.</p><i class="go" aria-hidden="true">→</i></a>
-        <a class="v2-row" href="/en/ai-automation/"><span class="n">02</span><h3>AI &amp; Automation</h3><p>AI agents, chatbots and sales-process automation. We find where you're losing hours and automate it.</p><i class="go" aria-hidden="true">→</i></a>
-        <a class="v2-row" href="/en/social-media/"><span class="n">03</span><h3>Social Media</h3><p>Strategy, community management and growth on Instagram, TikTok and more.</p><i class="go" aria-hidden="true">→</i></a>
-        <a class="v2-row" href="/en/brand-design/"><span class="n">04</span><h3>Brand &amp; Design</h3><p>Visual identity, branding, naming, social media design, UI/UX and brand manuals.</p><i class="go" aria-hidden="true">→</i></a>
-        <a class="v2-row" href="/en/content-production/"><span class="n">05</span><h3>Content Production</h3><p>Creative direction, audiovisual production, photography, video and editing.</p><i class="go" aria-hidden="true">→</i></a>
-        <a class="v2-row" href="/en/growth-marketing/"><span class="n">06</span><h3>Growth &amp; Marketing</h3><p>SEO, GEO/AEO, Google Ads, Meta Ads and lead generation.</p><i class="go" aria-hidden="true">→</i></a>
-      </div>
+    <div class="m-row">
+      <a class="m-panel" href="/en/brand-design/"><img src="/assets/brand-zenska.jpg" alt="Zenska" width="1400" height="1050" loading="lazy"><span class="m-n">Zenska</span><span class="m-t">Naming, Visual identity</span></a>
+      <a class="m-panel" href="/en/brand-design/"><img src="/assets/brand-agustinos.jpg" alt="Deportivo Agustinos" width="746" height="583" loading="lazy"><span class="m-n">Deportivo Agustinos</span><span class="m-t">Visual identity</span></a>
     </div>
-  </section>
-
-  <!-- PROYECTOS -->
-  <section id="portafolio" class="v2-sec dd-sec v2-work">
-    <div class="dd-wrap">
-      <div class="dd-sech dd-sech--proj">
-        <h2 class="dd-h2">Projects <button type="button" class="dd-all" onclick="showPortfolioPage()">View all <i>→</i></button></h2>
-        <span class="small" id="portfolio-home-count">6 de 10</span>
-      </div>
-      <div id="portfolio-home-grid" class="dd-projects">
+    <div class="m-all"><button type="button" onclick="showPortfolioPage()">View all projects <span aria-hidden="true">→</span></button><span class="small" id="portfolio-home-count" hidden="">6 de 10</span></div>
+    <div id="portfolio-home-grid" hidden="">
         <a href="/en/proyectos/legacy-podcast/" class="proj">
           <div class="dd-ph"><img src="/assets/proj-legacy.webp" alt="Legacy World" loading="lazy"></div>
           <div class="cap"><h3>Legacy World</h3><span>Content Production · Web &amp; Digital Development · Social Media</span></div>
@@ -289,45 +234,57 @@
           <div class="dd-ph"><img src="/assets/proj-tecnoclean.webp" alt="Corporación Tecnoclean" loading="lazy"></div>
           <div class="cap"><h3>Corporación Tecnoclean</h3><span>Brand &amp; Design</span></div>
         </a></div>
-    </div>
   </section>
 
-  <!-- MÉTODO -->
-  <section id="metodo" class="v2-sec v2-method">
-    <div class="v2-wrap">
-      <div class="v2-head"><h2 class="v2-h2">Method</h2><span class="v2-k">We think. We design. We build. We grow.</span></div>
-      <ol class="v2-steps">
-        <li><span class="n">01</span><h3>We think</h3><p>We understand the problem, the market and what you want to achieve before touching a single piece.</p></li>
-        <li><span class="n">02</span><h3>We design</h3><p>Strategy, identity and a creative system that stay coherent across every touchpoint.</p></li>
-        <li><span class="n">03</span><h3>We build</h3><p>Web, content, campaigns and automations, produced by specialists under one standard.</p></li>
-        <li><span class="n">04</span><h3>We grow</h3><p>We measure what happens, learn and keep optimizing.</p></li>
-      </ol>
+  <!-- CLIENTES -->
+  <section id="clientes" class="m-sec m-clients">
+    <div class="m-wrap"><h2 class="m-h">Brands that trust us</h2></div>
+    <div class="cl-rows" aria-label="Brands that have trusted us">
+      <div class="marquee-wrap cl-marquee" id="cl-wrap-1"><div class="marquee-track" id="cl-track-1" style=""><div class="cl-set" id="cl-1a"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="/assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="/assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="/assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="/assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="/assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="/assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="/assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></div></div><div class="cl-set" id="cl-1b" aria-hidden="true"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="/assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="/assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="/assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="/assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="/assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="/assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="/assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></div></div></div></div>
+      <div class="marquee-wrap cl-marquee" id="cl-wrap-2"><div class="marquee-track" id="cl-track-2" style=""><div class="cl-set" id="cl-2a"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="/assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="/assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="/assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="/assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="/assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="/assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="/assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="/assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div></div><div class="cl-set" id="cl-2b" aria-hidden="true"><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="/assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="/assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="/assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="/assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="/assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="/assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="/assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="/assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div></div></div></div>
     </div>
   </section>
 
   <!-- QUIÉNES SOMOS -->
-  <section id="quienes-somos" class="v2-sec v2-about">
-    <div class="v2-wrap">
-      <div class="v2-head"><h2 class="v2-h2">About us</h2></div>
-      <p class="v2-big">We build what brands need to move forward.</p>
-      <div class="v2-cols">
-        <div class="v2-copy">
-          <p>LE STUDIO is an independent strategy, creativity and technology studio.</p>
-          <p>We work with companies and brands that need more than a supplier: a team able to understand the problem, find the opportunity and turn it into a solution.</p>
-        </div>
-        <div class="v2-copy">
-          <p>That's why we don't start by asking what you want to publish. We start by asking what you want to achieve. From there, we design the strategy, build the solution and measure what happens.</p>
-          <p><strong>We don't build a huge team. We build the right team for each project.</strong> Depending on what each brand needs, we bring in specialists from each discipline, always under the same direction and the same standards.</p>
-        </div>
+  <section id="quienes-somos" class="m-sec m-about">
+    <div class="m-wrap m-grid">
+      <h2 class="m-h">About us</h2>
+      <div class="m-copy">
+        <p class="m-lead">We build what brands need to move forward.</p>
+        <p>LE STUDIO is an independent studio for strategy, creativity and technology. We work with companies and brands that need more than a supplier: a team able to understand the problem, find the opportunity and turn it into a solution.</p>
+        <p>We do not start by asking what you want to publish. We start by asking what you want to achieve. We do not build a huge team: we build the right team for each project, always under the same direction and standard.</p>
+      </div>
+    </div>
+    <div class="m-wrap">
+      <ul class="dd-facts">
+        <li><b>10</b><span>published projects</span></li>
+        <li><b>06</b><span>disciplines, one team</span></li>
+        <li><b>2</b><span>countries: Spain and Venezuela</span></li>
+        <li><b>&lt;24 h</b><span>reply to every request</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="m-sec m-svc">
+    <div class="m-wrap">
+      <h2 class="m-h">Services</h2>
+      <div class="m-blocks">
+        <a class="m-block" href="/en/brand-design/"><h3>Brand &amp; Design</h3><p>Visual identity, branding, naming, social media design, UI/UX and brand manuals.</p></a>
+        <a class="m-block" href="/en/social-media/"><h3>Social Media</h3><p>Strategy, community management and growth on Instagram, TikTok and more.</p></a>
+        <a class="m-block" href="/en/content-production/"><h3>Content Production</h3><p>Creative direction, audiovisual production, photography, video and editing.</p></a>
+        <a class="m-block" href="/en/web-development/"><h3>Web &amp; Digital Development</h3><p>E-commerce, landing pages, dashboards and custom platforms.</p></a>
+        <a class="m-block" href="/en/growth-marketing/"><h3>Growth &amp; Marketing</h3><p>SEO, GEO/AEO, Google Ads, Meta Ads and lead generation.</p></a>
+        <a class="m-block" href="/en/ai-automation/"><h3>AI &amp; Automation</h3><p>AI agents, chatbots and sales process automation.</p></a>
       </div>
     </div>
   </section>
 
   <!-- ¿QUÉ ESTÁ FRENANDO TU NEGOCIO? -->
-  <section id="diagnostico" class="v2-sec v2-diag">
-    <div class="v2-wrap v2-narrow">
-      <h2 class="v2-h2">What's holding your business back?</h2>
-      <p class="v2-lead">Tell us your situation in your own words. We'll explain what we'd do and why.</p>
+  <section id="diagnostico" class="m-sec m-diag">
+    <div class="m-wrap m-narrow">
+      <h2 class="m-h">What's holding your business back?</h2>
+      <p class="m-sub">Tell us your situation in your own words. We'll explain what we'd do and why.</p>
       <div class="ai-box rv" id="ai-box">
         <div id="chat-messages" class="ai-thread" aria-live="polite"></div>
         <div class="ai-input">
