@@ -39,7 +39,7 @@
   }
   /* ---------- Tema claro: fondo blanco y letras azules ---------- */
   html[data-theme="light"]{
-    --ink: 5 38 89;
+    --ink: 14 14 14;
     --paper: 255 255 255;
     --sh: 5 38 89;
     --shk: .24;
@@ -1051,7 +1051,7 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
   --header-bg:#000000; --menu-bg:#0d0d0d; --modal-bg:#0d0d0d;
 }
 html[data-theme="light"]{
-  --paper:246 244 238; --page-bg:#f6f4ee; --page-glow-a:transparent; --page-glow-b:transparent;
+  --paper:242 242 240; --page-bg:#f2f2f0; --page-glow-a:transparent; --page-glow-b:transparent;
   --surface:#ffffff; --surface-2:#fbfaf6;
   --header-bg:#f6f4ee; --menu-bg:#ffffff; --modal-bg:#ffffff;
 }

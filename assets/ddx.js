@@ -53,3 +53,18 @@
   }, { passive: true });
   document.addEventListener('mouseleave', function(){ c.classList.remove('on'); });
 })();
+
+// Valores: la fila más cercana al centro de la pantalla se ilumina (como en el estudio de referencia)
+(function(){
+  var rows = document.querySelectorAll('#dv-vals li');
+  if (!rows.length) return;
+  var ticking = false;
+  function paint(){
+    ticking = false;
+    var mid = (window.innerHeight || 800) * 0.5, best = null, bd = 1e9;
+    rows.forEach(function(r){ var b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = r; } });
+    rows.forEach(function(r){ r.classList.toggle('on', r === best && bd < (window.innerHeight || 800) * 0.45); });
+  }
+  function req(){ if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); paint();
+})();
