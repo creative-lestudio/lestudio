@@ -115,13 +115,16 @@
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch(e){} }
   }
 
-  // Cuenta los 5 s cuando la intro (si la hay) ya ha terminado
-  function start(){ setTimeout(open, 5000); }
-  var root = document.documentElement;
-  if (root.classList.contains('intro-on')) {
-    var mo = new MutationObserver(function(){
-      if (!root.classList.contains('intro-on')) { mo.disconnect(); start(); }
+  // Sin ventana automática: solo en ordenador, una vez, si la persona va a salir de la página tras 20 s.
+  function start(){
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var armed = false;
+    setTimeout(function(){ armed = true; }, 20000);
+    document.addEventListener('mouseout', function once(e){
+      if (!armed || e.relatedTarget || e.clientY > 0) return;
+      document.removeEventListener('mouseout', once);
+      open();
     });
-    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-  } else { start(); }
+  }
+  start();
 })();
