@@ -186,3 +186,29 @@ html[data-theme="light"] #diagnostico::before{ background:radial-gradient(40% 55
 #testimonials-static-grid > div, #testimonials-marquee-track .glass{
   background:linear-gradient(135deg,var(--rd-glass-a),var(--rd-glass-b))!important;
   border:1px solid var(--rd-glass-edge)!important; }
+
+/* ---------- Hero con constelación animada ---------- */
+.rd-hero{ position:relative; overflow:hidden; isolation:isolate; }
+.rd-hero-glow{ position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(38% 55% at 78% 48%, rgb(70 140 255/.30), transparent 70%), radial-gradient(30% 40% at 95% 90%, rgb(150 110 255/.20), transparent 70%); animation:rdGlow 9s ease-in-out infinite alternate; }
+html[data-theme="light"] .rd-hero-glow{ background:radial-gradient(38% 55% at 78% 48%, rgb(70 140 255/.24), transparent 70%), radial-gradient(30% 40% at 95% 90%, rgb(160 130 255/.18), transparent 70%); }
+@keyframes rdGlow{ from{ transform:translate3d(0,0,0) scale(1); } to{ transform:translate3d(-2%,2%,0) scale(1.06); } }
+.rd-hero .rd-hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:clamp(24px,4vw,72px); justify-content:normal; }
+.rd-hero-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:clamp(18px,2.4vw,30px); }
+.rd-hero .dd2-title{ font-size:clamp(3rem,6.9vw,8.4rem); max-width:9.5ch; }
+.rd-hero .dd2-sub{ max-width:42ch; }
+.rd-hero .rd-note{ margin:0; }
+.rd-hero-stage{ width:100%; max-width:600px; justify-self:end; }
+.rd-hero-stage .sys{ max-width:600px; }
+.rd-hero-stage .sys .node circle{ fill:rgb(var(--ink)/.10); stroke:rgb(var(--ink)/.5); }
+.rd-hero-stage .sys .core circle.fill{ fill:rgb(var(--ink)); }
+.sys .halo{ animation:rdHalo 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes rdHalo{ 0%,100%{ transform:scale(1); opacity:.9; } 50%{ transform:scale(1.18); opacity:.25; } }
+.sys .ring{ animation:rdSpin 90s linear infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes rdSpin{ to{ transform:rotate(360deg); } }
+@media (max-width:900px){
+  .rd-hero .rd-hero-grid{ grid-template-columns:1fr; }
+  .rd-hero .dd2-title{ font-size:clamp(2.9rem,14vw,5rem); max-width:none; }
+  .rd-hero-stage{ justify-self:center; max-width:420px; }
+}
+@media (prefers-reduced-motion:reduce){ .sys .halo,.sys .ring,.rd-hero-glow{ animation:none!important; } }

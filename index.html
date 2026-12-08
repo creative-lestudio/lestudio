@@ -323,7 +323,7 @@
     <a class="dock-btn" data-nav="home" data-tooltip="Inicio" aria-label="Inicio" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11L12 4L21 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10V19H19V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="dock-btn" data-nav="servicios" data-tooltip="Servicios" aria-label="Servicios" href="./#servicios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a class="dock-btn" data-nav="clientes" data-tooltip="Clientes" aria-label="Clientes" href="./#clientes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.3c2.6.4 4.5 2 4.5 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
-    <a class="dock-btn" data-nav="portafolio" data-tooltip="Trabajo seleccionado" aria-label="Trabajo seleccionado" href="./#portafolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+    <a class="dock-btn" data-nav="portafolio" data-tooltip="Proyectos" aria-label="Proyectos" href="./#portafolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
     <a class="dock-btn" data-nav="contacto" data-tooltip="Contacto" aria-label="Contacto" href="./#contacto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H8l-4 4V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
   </div>
 </div>
@@ -333,19 +333,21 @@
 
   <!-- HERO -->
   <section class="h-hero hx dd2 rd-hero">
-    <div class="dd2-wrap">
-      <p class="rd-eyebrow hero-in" style="--d:0s"><i class="x"></i> Estudio creativo, digital y de IA · España y Venezuela</p>
-      <h1 class="dd2-title hero-in" style="--d:.05s">Tu equipo de crecimiento <span class="dd2-hl">digital.</span></h1>
-      <div class="dd2-foot">
-        <div class="dd2-copy">
-          <p class="dd2-sub hero-in" style="--d:.15s">Generamos sistemas para elevar todo el ecosistema de tu marca: web, redes, contenido, marca y automatización con IA en un solo equipo.</p>
-          <div class="hx-ctas hero-in" style="--d:.22s">
-            <button onclick="openContactForm('', null, 'quote')" class="btn-primary btn-lg" data-cta="hero_propuesta">Pedir propuesta</button>
-            <a href="#portafolio" class="btn-ghost btn-lg" data-cta="hero_proyectos">Ver proyectos</a>
-          </div>
-          <p class="rd-note hero-in" style="--d:.28s">Respuesta en menos de 24 h · O llámanos al <a class="js-phone-link" href="tel:+34662490547">+34 662 490 547</a></p>
+    <div class="rd-hero-glow" aria-hidden="true"></div>
+    <div class="dd2-wrap rd-hero-grid">
+      <div class="rd-hero-copy">
+        <p class="rd-eyebrow hero-in" style="--d:0s"><i class="x"></i> Estudio creativo, digital y de IA · España y Venezuela</p>
+        <h1 class="dd2-title hero-in" style="--d:.05s">Tu equipo de crecimiento <span class="dd2-hl">digital.</span></h1>
+        <p class="dd2-sub hero-in" style="--d:.15s">Generamos sistemas para elevar todo el ecosistema de tu marca: web, redes, contenido, marca y automatización con IA en un solo equipo.</p>
+        <div class="hx-ctas hero-in" style="--d:.22s">
+          <button onclick="openContactForm('', null, 'quote')" class="btn-primary btn-lg" data-cta="hero_propuesta">Pedir propuesta</button>
+          <a href="#portafolio" class="btn-ghost btn-lg" data-cta="hero_proyectos">Ver proyectos</a>
         </div>
-        <a href="#clientes" class="dd2-explore hero-in" style="--d:.3s">Explorar <i class="x"></i></a>
+        <p class="rd-note hero-in" style="--d:.28s">Respuesta en menos de 24 h · O llámanos al <a class="js-phone-link" href="tel:+34662490547">+34 662 490 547</a></p>
+      </div>
+      <div class="rd-hero-stage hero-in" style="--d:.15s">
+        <div id="sys" class="sys" role="img" aria-label="Seis disciplinas conectadas alrededor de tu objetivo"></div>
+        <p class="sys-cap" id="sys-cap" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -583,7 +585,7 @@
             <a href="social-media/">Social Media</a><a href="content-production/">Content Production</a><a href="brand-design/">Brand &amp; Design</a><a href="web-development/">Web &amp; Digital Development</a><a href="growth-marketing/">Growth &amp; Marketing</a><a href="ai-automation/">AI &amp; Automation</a>
           </nav>
           <nav class="ft-col" aria-label="Estudio"><h3>Estudio</h3>
-            <a href="index.html#clientes">Clientes</a><a href="index.html#portafolio">Trabajo seleccionado</a><a href="index.html#faq">Preguntas</a><a href="hosteleria/">Hostelería y comercio local</a>
+            <a href="index.html#clientes">Clientes</a><a href="index.html#portafolio">Proyectos</a><a href="index.html#faq">Preguntas</a><a href="hosteleria/">Hostelería y comercio local</a>
           </nav>
           <nav class="ft-col" aria-label="Contacto y legal"><h3>Contacto</h3>
             <a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener" class="ft-link">Instagram</a><a class="js-call-reveal" href="tel:+34662490547">Llamar</a><a href="privacidad/">Privacidad</a>
@@ -794,7 +796,7 @@
       <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M5 1L1 5L5 9M1 5H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Volver al inicio
     </button>
-    <h1 class="font-display text-4xl md:text-5xl mb-5">Trabajo seleccionado</h1>
+    <h1 class="font-display text-4xl md:text-5xl mb-5">Proyectos</h1>
     <p class="text-white/60 leading-relaxed max-w-xl mb-8">Una selección de proyectos en los que estrategia, creatividad y tecnología trabajan juntas.</p>
     <div id="portfolio-filters" class="fbar"></div>
     <div id="portfolio-gallery-grid" class="plist"></div>

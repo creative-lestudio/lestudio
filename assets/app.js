@@ -2206,7 +2206,7 @@
 
     paintPortfolio(document.getElementById('portfolio-filters'), document.getElementById('portfolio-gallery-grid'), 'Todos');
 
-    document.title = 'Trabajo seleccionado — LE STUDIO';
+    document.title = 'Proyectos — LE STUDIO';
     window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
     if(location.hash.slice(1) !== 'portafolio'){
       history.pushState({portfolio: true}, '', '#portafolio');
