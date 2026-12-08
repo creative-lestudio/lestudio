@@ -189,7 +189,12 @@
 
   // Sección "Han confiado en nosotros": dos carruseles grandes en sentidos opuestos, con el logo en blanco.
   function renderClientRows(){
-    const tile = (c) => `<div class="cl-tile"><span class="logo-mask" style="--logo:url(${marqueeLogos[c.logo]})"><img src="${marqueeLogos[c.logo]}" alt="${c.name}" width="160" height="64" loading="lazy" decoding="async" /></span></div>`;
+    const clientProjects = { mds:"mds-redes", legacy:"legacy-world-web", pizzi:"pizzi-redes", urbantex:"urbantex-identidad", rdr:"rdr-identidad", tecnoclean:"tecnoclean-identidad", decoplant:"decoplant-branding", hps:"hps-asesoria", synergy:"synergy-fichas", winners:"winners-producto" };
+    const tile = (c) => {
+      const inner = `<span class="logo-mask" style="--logo:url(${marqueeLogos[c.logo]})"><img src="${marqueeLogos[c.logo]}" alt="${c.name}" width="160" height="64" loading="lazy" decoding="async" /></span>`;
+      const pr = clientProjects[c.logo];
+      return pr ? `<a class="cl-tile cl-link" href="proyectos/${pr}/" draggable="false" aria-label="Ver proyecto de ${c.name}">${inner}</a>` : `<div class="cl-tile">${inner}</div>`;
+    };
     const half = Math.ceil(clients.length / 2);
     const rows = [clients.slice(0, half), clients.slice(half).concat(clients.slice(0, 1))];
     rows.forEach((row, i) => {
@@ -581,7 +586,10 @@
   const portfolioCovers = {
     pizzi: "/assets/proj-pizzi.webp",
     legacy: "/assets/proj-legacy.webp",
-    tecnoclean: "/assets/proj-tecnoclean.webp"
+    tecnoclean: "/assets/proj-tecnoclean.webp",
+    decoplant: "/assets/brand-decoplant.jpg",
+    rdr: "/assets/brand-rdr.jpg",
+    mds: "/assets/reel-mds-1.jpg"
   };
   // Tarjeta de la portada: foto vertical + nombre y servicios debajo
   function portfolioTileHTML(entry){
@@ -2203,7 +2211,7 @@
 
     paintPortfolio(document.getElementById('portfolio-filters'), document.getElementById('portfolio-gallery-grid'), 'Todos');
 
-    document.title = 'Trabajo seleccionado — LE STUDIO';
+    document.title = 'Proyectos — LE STUDIO';
     window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
     if(location.hash.slice(1) !== 'portafolio'){
       history.pushState({portfolio: true}, '', '#portafolio');
