@@ -212,3 +212,49 @@ html[data-theme="light"] .rd-hero-glow{ background:radial-gradient(38% 55% at 78
   .rd-hero-stage{ justify-self:center; max-width:420px; }
 }
 @media (prefers-reduced-motion:reduce){ .sys .halo,.sys .ring,.rd-hero-glow{ animation:none!important; } }
+
+/* ---------- Vista previa interactiva (marco de navegador / móvil) ---------- */
+.rd-preview{ margin-top:clamp(28px,4vw,56px); border:1px solid var(--line); border-radius:20px; overflow:hidden; background:rgb(var(--ink)/.04); }
+.rd-pv-bar{ display:flex; align-items:center; gap:14px; padding:12px 16px; border-bottom:1px solid var(--line); background:rgb(var(--ink)/.05); flex-wrap:wrap; }
+.rd-pv-dots{ display:flex; gap:6px; } .rd-pv-dots i{ width:11px; height:11px; border-radius:50%; background:rgb(var(--ink)/.25); }
+.rd-pv-url{ flex:1 1 160px; min-width:0; padding:7px 14px; border-radius:999px; background:rgb(var(--paper)); border:1px solid var(--line); font-size:14px; color:var(--mist-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rd-pv-tools{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.rd-pv-seg{ display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; background:rgb(var(--paper)); }
+.rd-pv-seg button{ border:0; background:none; color:rgb(var(--ink)); font-size:14px; padding:8px 16px; border-radius:999px; cursor:pointer; min-height:36px; }
+.rd-pv-seg button.on{ background:rgb(var(--ink)); color:rgb(var(--paper)); }
+.rd-pv-auto,.rd-pv-open{ border:1px solid var(--line); background:rgb(var(--paper)); color:rgb(var(--ink)); font-size:14px; padding:8px 16px; border-radius:999px; cursor:pointer; min-height:36px; display:inline-flex; align-items:center; }
+.rd-pv-auto.on{ background:rgb(var(--ink)); color:rgb(var(--paper)); }
+.rd-pv-stage{ position:relative; padding:clamp(12px,2vw,28px); display:grid; place-items:center; background:linear-gradient(135deg,rgb(70 140 255/.16),rgb(150 110 255/.10)); }
+.rd-pv-screen{ position:relative; background:#fff; overflow:hidden; box-shadow:0 30px 60px -30px rgb(3 42 103/.6); }
+.rd-pv-scroll{ height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; outline:none; }
+.rd-pv-scroll img,.rd-pv-scroll iframe{ display:block; width:100%; height:auto; border:0; }
+.rd-pv-scroll iframe{ height:100%; min-height:100%; }
+.rd-pv-desktop{ width:100%; height:min(72vh,680px); border-radius:10px; }
+.rd-pv-mobile{ display:none; width:min(320px,100%); height:min(72vh,660px); border-radius:34px; border:9px solid #0b1020; }
+.rd-pv-notch{ position:absolute; top:8px; left:50%; transform:translateX(-50%); width:84px; height:20px; background:#0b1020; border-radius:999px; z-index:2; }
+.rd-preview[data-device-active=mobile] .rd-pv-desktop{ display:none; }
+.rd-preview[data-device-active=mobile] .rd-pv-mobile{ display:block; }
+.rd-pv-hint{ margin:0; padding:12px 16px 16px; font-size:14px; color:var(--mist-2); text-align:center; }
+@media (max-width:640px){ .rd-pv-dots{ display:none; } .rd-pv-tools{ width:100%; } }
+
+/* ---------- Páginas de proyecto: reto / qué hicimos / resultado lado a lado ---------- */
+.dc-wrap:has(> .dc-row){ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0 clamp(20px,3vw,48px); align-items:start; }
+.dc-wrap:has(> .dc-row) > .dc-row{ display:block; padding:16px 0 clamp(24px,3vw,40px); }
+.dc-wrap:has(> .dc-row) > .dc-row > :not(.dc-lab){ grid-column:auto; }
+.dc-wrap:has(> .dc-row) > .dc-row:nth-child(n+4),.dc-wrap:has(> .dc-row) > .dc-row:last-child{ grid-column:1/-1; }
+.dc-wrap:has(> .dc-row) .dc-lab{ margin-bottom:14px; font-size:14px; letter-spacing:.02em; color:var(--mist-2); }
+.dc-wrap:has(> .dc-row) .dc-lead{ max-width:none; font-size:clamp(1.05rem,1.35vw,1.3rem); line-height:1.45; letter-spacing:-.01em; text-wrap:pretty; }
+.dc-wrap:has(> .dc-row) .dc-row .case-metric b{ font-size:clamp(2.4rem,4.4vw,4rem); }
+
+/* Portadas de proyecto: la foto se ve completa (sin recortar ni hacer zoom) */
+.dc-cover,.dc-cover.dc-photo{ aspect-ratio:auto!important; display:grid; place-items:center; background:rgb(var(--ink)/.06); padding:clamp(8px,1.6vw,20px); border-radius:16px; }
+.dc-cover img,.dc-cover.dc-photo img{ width:auto!important; height:auto!important; max-width:100%; max-height:min(80vh,760px); object-fit:contain!important; object-position:center!important; border-radius:8px; }
+
+/* Tres columnas llenan todo el ancho */
+.dc-wrap:has(> .dc-row:nth-child(3)){ grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:860px){ .dc-wrap:has(> .dc-row:nth-child(3)){ grid-template-columns:1fr; } }
+
+/* Carrusel "Han confiado en nosotros": logos enlazados al proyecto */
+.dv-clients .cl-rows{ margin-top:clamp(28px,4vw,56px); }
+.cl-tile.cl-link{ text-decoration:none; cursor:pointer; -webkit-user-drag:none; }
+.cl-tile.cl-link:hover,.cl-tile.cl-link:focus-visible{ border-color:rgb(var(--ink)/.5); transform:translateY(-2px); }

@@ -70,13 +70,13 @@
           </div>
         </div>
       </div>
-      <a href="/en/#clientes" class="hover:text-white transition-colors">Studio</a>
+      <a href="/en/#clientes" class="hover:text-white transition-colors">Clients</a>
       <a href="/en/#portafolio" class="hover:text-white transition-colors">Projects</a>
     </nav>
 
     <div class="flex items-center gap-4">
       <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div><button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button>
-      <a href="#contacto" class="hidden md:inline-block btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">Hablar sobre mi proyecto</a>
+      <a href="#contacto" class="hidden md:inline-block btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">Contact us</a>
       <button id="mobile-toggle" class="lg:hidden p-2 -mr-2" aria-label="Open menu">
         <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1H22M0 8H22M0 15H22" stroke="currentColor" stroke-width="1.6"></path></svg>
       </button>
@@ -94,9 +94,9 @@
     <a href="/en/growth-marketing/" class="block">Growth &amp; Marketing</a>
     <a href="/en/ai-automation/" class="block">AI &amp; Automation</a>
     <div class="h-px bg-white/10"></div>
-    <a href="/en/#clientes" onclick="closeMobile()" class="block">Studio</a>
+    <a href="/en/#clientes" onclick="closeMobile()" class="block">Clients</a>
     <a href="/en/#portafolio" class="block">Projects</a>
-    <a href="#contacto" onclick="closeMobile()" class="block btn-primary text-center rounded-full py-3 font-semibold">Hablar sobre mi proyecto</a>
+    <a href="#contacto" onclick="closeMobile()" class="block btn-primary text-center rounded-full py-3 font-semibold">Contact us</a>
   </div>
 </header>
 
@@ -115,7 +115,22 @@
 <a class="dc-back" href="/en/proyectos/">← All projects</a>
 <h1 class="dc-title">Legacy World</h1>
 <dl class="dc-meta"><div><dt>Cliente</dt><dd>Legacy World</dd></div><div><dt>Proyecto</dt><dd>Sitio Web</dd></div><div><dt>Service</dt><dd><a href="/en/web-development/">Web &amp; Digital Development</a></dd></div></dl>
-<div class="dc-cover dc-photo"><img src="/assets/proj-legacy.webp" alt="Pantalón con cinta Legacy World, cliente de LE STUDIO" width="1000" height="1333" fetchpriority="high"></div>
+<div class="rd-preview" data-url="https://legacy-world.com" data-embed="screens" data-device-active="desktop">
+<div class="rd-pv-bar">
+  <span class="rd-pv-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="rd-pv-url">legacy-world.com</span>
+  <div class="rd-pv-tools">
+    <div class="rd-pv-seg" role="group" aria-label="Tipo de pantalla"><button type="button" data-device="desktop" class="on" aria-pressed="true">Escritorio</button><button type="button" data-device="mobile" aria-pressed="false">Móvil</button></div>
+    <button type="button" class="rd-pv-auto" data-auto="">Recorrer solo ▶</button>
+    <a href="https://legacy-world.com" target="_blank" rel="noopener" class="rd-pv-open">Abrir en vivo ↗</a>
+  </div>
+</div>
+<div class="rd-pv-stage">
+  <div class="rd-pv-screen rd-pv-desktop" data-screen="desktop"><div class="rd-pv-scroll" tabindex="0" aria-label="Vista previa del sitio, desliza para recorrerlo"><img src="/assets/preview-legacy-desktop.webp" alt="Sitio web de Legacy World en escritorio" width="1440" height="4374" loading="lazy"></div></div>
+  <div class="rd-pv-screen rd-pv-mobile" data-screen="mobile"><div class="rd-pv-notch" aria-hidden="true"></div><div class="rd-pv-scroll" tabindex="0" aria-label="Vista previa del sitio en móvil, desliza para recorrerlo"><img src="/assets/preview-legacy-mobile.webp" alt="Sitio web de Legacy World en móvil" width="780" height="7262" loading="lazy"></div></div>
+</div>
+<p class="rd-pv-hint">Desliza dentro de la pantalla para recorrer el sitio, cambia entre escritorio y móvil, o ábrelo en vivo.</p>
+</div>
 <div class="dc-cta"><button onclick="openContactForm('Hola, quiero un resultado como el de Legacy World.', 'Web &amp; Digital Development')" class="btn-primary">I want a result like this</button><a href="https://legacy-world.com" target="_blank" rel="noopener" class="btn-ghost">Ver legacy-world.com ↗</a></div>
 </div>
 <div class="dc-wrap">
@@ -276,5 +291,6 @@
 <script src="/assets/app.js?v=17" defer=""></script>
 <script src="/assets/progress.js?v=1" defer=""></script>
 <script src="/assets/i18n.js?v=15" defer=""></script>
+<script src="/assets/rd-preview.js" defer=""></script>
 
 <div class="dd-progress" aria-hidden="true"><i style="transform: scaleX(0);"></i></div></body></html>
