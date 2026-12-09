@@ -49,3 +49,26 @@
 (function(){var g=document.getElementById('portfolio-home-grid'),p=document.getElementById('wk-prev'),n=document.getElementById('wk-next');if(!g||!p||!n)return;
 function step(d){g.scrollBy({left:d*Math.max(260,g.clientWidth*.6),behavior:'smooth'})}
 p.addEventListener('click',function(){step(-1)});n.addEventListener('click',function(){step(1)});})();
+
+/* Scroll reveal + counters */
+(function(){
+  var d=document,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm||!('IntersectionObserver' in window))return;
+  var sel='.hv-trust-head,.es-sec .hv-sech,.es-manifesto,.es-stats>div,#servicios .dd-sech,#servicios .dd-lead,.sv-row,#portafolio .dd-sech,#portafolio .wk-ctl,#resenas .tm-head,#resenas .glass,#faq .h-faq>div:first-child,#faq .faq-item,.rd-cta-title,.rd-cta-side,.rd-form';
+  var els=[].slice.call(d.querySelectorAll(sel));
+  d.documentElement.classList.add('js-rv');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el,i){
+    var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+    el.classList.add('rv2');el.style.setProperty('--rd',Math.min(sib,6)*70+'ms');io.observe(el);
+  });
+  /* seguridad: nada queda oculto */
+  setTimeout(function(){els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('rv-in')})},2500);
+  /* contador de proyectos */
+  var g=d.getElementById('portfolio-home-grid'),c=d.createElement('span');
+  if(g){c.className='wk-count';var ctl=d.querySelector('#portafolio .wk-ctl');
+    if(ctl){ctl.insertBefore(c,ctl.querySelector('#wk-prev'));
+      var upd=function(){var cards=g.querySelectorAll('.proj'),n=cards.length;if(!n)return;var w=cards[0].offsetWidth+16,i=Math.min(n,Math.round(g.scrollLeft/w)+Math.max(1,Math.floor(g.clientWidth/w)));c.textContent=i+' de '+n+'  ·  Desliza →'};
+      g.addEventListener('scroll',upd,{passive:true});setTimeout(upd,600);setTimeout(upd,1800);}
+  }
+})();
