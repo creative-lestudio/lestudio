@@ -342,3 +342,21 @@ a.hv-logo:hover{ opacity:1; transform:scale(1.06); }
  #faq .h-faq>div:first-child{position:static}
  #faq .faq-answer{padding:0 0 22px 44px!important}
 }
+
+/* ===== Movimiento y ritmo ===== */
+html.js-rv .rv2{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+html.js-rv .rv2.rv-in{opacity:1;transform:none}
+.wk-count{margin-right:auto;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgb(255 255 255/.6);white-space:pre}
+#portafolio .wk-ctl{margin-top:0}
+.hv-t1,.hv-t2{animation:hvUp 1.1s cubic-bezier(.2,.7,.2,1) both}.hv-t2{animation-delay:.12s}.hv-tag{animation:hvUp 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hvUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.sv-row h3{transition:transform .35s}.sv-row:hover h3{transform:translateX(10px)}
+#portafolio #portfolio-home-grid .proj .dd-ph{transition:border-color .3s,transform .5s}
+#portafolio #portfolio-home-grid .proj:hover .dd-ph{border-color:var(--hv-or,#FF5A14);transform:translateY(-6px)}
+/* ritmo tipografico */
+#servicios,#portafolio,.hv-about,.hv-trust{padding-top:clamp(72px,11vw,170px)}
+#servicios,#portafolio{padding-bottom:clamp(40px,6vw,90px)}
+.hv-trust{padding-bottom:clamp(72px,10vw,150px)}
+.hv-trust-head h2,#servicios .dd-h2,#portafolio .dd-h2,#resenas h2,#faq h2,.hv-sech h2{font-size:clamp(2.6rem,8.2vw,9rem)!important;line-height:.9!important;letter-spacing:-.055em!important}
+.es-manifesto{font-size:clamp(1.7rem,4vw,3.8rem);line-height:1.1;letter-spacing:-.035em}
+#resenas,#faq{padding-top:clamp(72px,11vw,170px);padding-bottom:clamp(72px,11vw,170px)}
