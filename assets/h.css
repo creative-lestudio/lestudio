@@ -212,3 +212,43 @@ a.hv-logo:hover{ opacity:1; transform:scale(1.06); }
 #servicios .dd-card:nth-child(n) .dd-ico{ color:inherit!important; }
 #servicios .dd-card:nth-child(n) .dd-pills li{ background:rgb(0 0 0/.12)!important; border:1px solid rgb(0 0 0/.35)!important; color:inherit!important; backdrop-filter:blur(6px); }
 #servicios .dd-card:nth-child(5) .dd-pills li{ background:rgb(255 255 255/.14)!important; border-color:rgb(255 255 255/.55)!important; }
+
+/* ===== WORK / PROYECTOS carousel ===== */
+#portafolio .dd-wrap{position:relative;max-width:none;padding-left:clamp(20px,4vw,64px);padding-right:0}
+#portafolio .dd-sech--proj{display:grid;grid-template-columns:1fr minmax(240px,420px);gap:24px 48px;align-items:start;padding-right:clamp(20px,4vw,64px);margin-bottom:clamp(28px,4vw,56px)}
+#portafolio .dd-h2{display:block;max-width:9ch}
+#portafolio .dd-h2::after{content:"↘";display:block;color:var(--hv-or,#FF5A14);font-size:.8em;line-height:1;margin-top:.15em}
+#portafolio .dd-all{display:inline-flex;vertical-align:middle;margin-left:14px;font-size:.8rem;letter-spacing:0;text-transform:none;border:1px solid rgba(255,255,255,.3);color:#fff;background:transparent;border-radius:99px;padding:8px 16px;cursor:pointer}
+#portafolio .dd-all:hover{border-color:var(--hv-or,#FF5A14);color:var(--hv-or,#FF5A14)}
+#portafolio .wk-desc{margin:6px 0 0;color:rgba(255,255,255,.72);font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.5}
+#portafolio .dd-sech--proj .small{display:none}
+#portafolio .wk-ctl{display:flex;gap:10px;margin:0 clamp(20px,4vw,64px) 18px 0;justify-content:flex-end}
+#portafolio .wk-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hv-or,#FF5A14);background:transparent;color:var(--hv-or,#FF5A14);display:grid;place-items:center;cursor:pointer;transition:.2s}
+#portafolio .wk-ctl button:hover{background:var(--hv-or,#FF5A14);color:#000}
+#portafolio #portfolio-home-grid{display:flex!important;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x proximity;padding:0 clamp(20px,4vw,64px) 24px 0;align-items:flex-start;scrollbar-width:none;grid-template-columns:none}
+#portafolio #portfolio-home-grid::-webkit-scrollbar{display:none}
+#portafolio #portfolio-home-grid .proj{flex:0 0 clamp(230px,24vw,340px);scroll-snap-align:start;display:block;position:relative;background:none;border:0;padding:0;text-decoration:none;color:#fff}
+#portafolio #portfolio-home-grid .proj .dd-ph{height:clamp(300px,30vw,440px);border-radius:26px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.1)}
+#portafolio #portfolio-home-grid .proj:nth-child(3n+2) .dd-ph{height:clamp(360px,36vw,520px)}
+#portafolio #portfolio-home-grid .proj:nth-child(3n) .dd-ph{height:clamp(260px,26vw,380px)}
+#portafolio #portfolio-home-grid .proj .dd-ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+#portafolio #portfolio-home-grid .proj:hover .dd-ph img{transform:scale(1.05)}
+#portafolio #portfolio-home-grid .proj .cap{padding:16px 4px 0;position:relative}
+#portafolio #portfolio-home-grid .proj .cap h3{margin:0;font-size:clamp(.95rem,1.1vw,1.1rem);font-weight:500;text-transform:uppercase;letter-spacing:.02em;line-height:1.2}
+#portafolio #portfolio-home-grid .proj .cap span{display:block;margin-top:6px;font-size:.75rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em}
+#portafolio #portfolio-home-grid .proj .cap::after{content:"↗";display:grid;place-items:center;width:42px;height:42px;margin-top:14px;border-radius:50%;border:1px solid var(--hv-or,#FF5A14);color:var(--hv-or,#FF5A14);transition:.2s}
+#portafolio #portfolio-home-grid .proj:hover .cap::after{background:var(--hv-or,#FF5A14);color:#000}
+@media(max-width:900px){
+ #portafolio .dd-sech--proj{grid-template-columns:1fr}
+ #portafolio .dd-h2{max-width:none}
+ #portafolio #portfolio-home-grid .proj{flex-basis:70vw}
+}
+#portafolio .wk-ctl{align-items:center;margin-top:-8px}
+#portafolio .wk-ctl .dd-all{margin:0 auto 0 0;display:inline-flex;align-items:center;gap:10px}
+#portafolio .dd-h2::after{margin-top:.05em}
+#portafolio .dd-sech--proj{margin-bottom:0}
+#portafolio #portfolio-home-grid .proj .cap{display:block;border:0;text-align:left}
+#portafolio #portfolio-home-grid .proj .cap span{text-align:left}
+#portafolio .wk-ctl .dd-all{width:auto!important;height:auto!important;white-space:nowrap;padding:10px 12px 10px 18px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:transparent;color:#fff;font-size:.85rem}
+#portafolio .wk-ctl .dd-all i{font-style:normal;color:var(--hv-or,#FF5A14)}
+#portafolio .dd-h2::after{margin-bottom:10px}

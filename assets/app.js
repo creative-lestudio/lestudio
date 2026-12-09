@@ -623,7 +623,7 @@
     const grid = document.getElementById('portfolio-home-grid');
     if(!grid) return;
     const all = getUniqueClientEntries();
-    const shown = all.slice(0, 6);
+    const shown = all.slice(0, 12);
     grid.innerHTML = shown.map(portfolioTileHTML).join('');
     const cnt = document.getElementById('portfolio-home-count');
     if(cnt) cnt.textContent = shown.length + ' ' + t2('de', 'of') + ' ' + all.length;

@@ -44,3 +44,8 @@
   window.addEventListener('pointerup', function(){ dragging = false; wrap.classList.remove('dragging'); });
   wrap.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 })();
+
+/* Work carousel arrows */
+(function(){var g=document.getElementById('portfolio-home-grid'),p=document.getElementById('wk-prev'),n=document.getElementById('wk-next');if(!g||!p||!n)return;
+function step(d){g.scrollBy({left:d*Math.max(260,g.clientWidth*.6),behavior:'smooth'})}
+p.addEventListener('click',function(){step(-1)});n.addEventListener('click',function(){step(1)});})();
