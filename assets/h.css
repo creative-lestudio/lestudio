@@ -305,3 +305,17 @@ a.hv-logo:hover{ opacity:1; transform:scale(1.06); }
 .rd-terms input{accent-color:var(--hv-or,#FF5A14)}
 .rd-send{background:var(--hv-or,#FF5A14)!important;color:#fff!important;border:0!important;border-radius:999px;padding:0 30px;height:56px;transition:transform .2s,box-shadow .2s}
 .rd-send:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgb(255 90 20/.45)}
+
+/* ===== Testimonios ===== */
+#resenas{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+#resenas .h-wrap{max-width:none;padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+#resenas .tm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+#resenas .tm-head h2{max-width:none!important;margin:0!important}
+.tm-sub{margin:0;max-width:30ch;color:rgb(255 255 255/.7);font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.5}
+#resenas .glass{background:transparent!important;border:0!important;border-top:1px solid rgb(255 255 255/.25)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:28px 6px 8px 0!important;position:relative;transition:border-color .3s}
+#resenas .glass:hover{border-top-color:var(--hv-or,#FF5A14)!important}
+#resenas .glass::before{content:"“";display:block;font-size:4.5rem;line-height:.6;height:34px;color:var(--hv-or,#FF5A14);font-family:Georgia,serif}
+#resenas .glass .star{color:var(--hv-or,#FF5A14)}
+#resenas .glass > p{font-size:clamp(1.1rem,1.5vw,1.45rem)!important;line-height:1.3!important;letter-spacing:-.01em;color:#fff!important}
+#resenas .glass .font-medium{text-transform:uppercase;letter-spacing:.04em;font-size:.8rem}
+#resenas .glass .text-white\/35{color:var(--hv-or,#FF5A14)!important}
