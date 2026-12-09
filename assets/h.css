@@ -286,3 +286,22 @@ a.hv-logo:hover{ opacity:1; transform:scale(1.06); }
  .sv-go{grid-column:3;grid-row:1}
  .es-stats{grid-template-columns:1fr}
 }
+
+/* ===== Contacto / formulario ===== */
+.rd-cta{border-top:1px solid rgb(255 255 255/.18)}
+.rd-cta-wrap{padding-left:clamp(20px,4vw,64px)!important;padding-right:clamp(20px,4vw,64px)!important}
+.rd-cta .rd-kicker{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:rgb(255 255 255/.6)}
+.rd-cta .rd-kicker .x{display:none}
+.rd-cta-title{font-size:clamp(2.6rem,8vw,8rem)!important;line-height:.92!important;letter-spacing:-.05em!important;max-width:11ch}
+.rd-cta-title span{color:var(--hv-or,#FF5A14);font-style:normal}
+.rd-cta-lead{color:rgb(255 255 255/.8)}
+.rd-contact dt{text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;color:rgb(255 255 255/.5)}
+.rd-contact a{color:#fff}
+.rd-contact a:hover{color:var(--hv-or,#FF5A14);border-color:var(--hv-or,#FF5A14)}
+.rd-form .rd-f{transition:.2s}
+.rd-form input:not([type=checkbox]),.rd-form textarea{color:#fff;border-bottom:1px solid rgb(255 255 255/.35)!important;transition:border-color .2s}
+.rd-form input:not([type=checkbox]):focus,.rd-form textarea:focus{outline:none;border-bottom-color:var(--hv-or,#FF5A14)!important}
+.rd-f span{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:rgb(255 255 255/.6)}
+.rd-terms input{accent-color:var(--hv-or,#FF5A14)}
+.rd-send{background:var(--hv-or,#FF5A14)!important;color:#fff!important;border:0!important;border-radius:999px;padding:0 30px;height:56px;transition:transform .2s,box-shadow .2s}
+.rd-send:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgb(255 90 20/.45)}
