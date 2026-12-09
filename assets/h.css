@@ -252,3 +252,37 @@ a.hv-logo:hover{ opacity:1; transform:scale(1.06); }
 #portafolio .wk-ctl .dd-all{width:auto!important;height:auto!important;white-space:nowrap;padding:10px 12px 10px 18px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:transparent;color:#fff;font-size:.85rem}
 #portafolio .wk-ctl .dd-all i{font-style:normal;color:var(--hv-or,#FF5A14)}
 #portafolio .dd-h2::after{margin-bottom:10px}
+
+/* ===== Home order: hero, estudio, servicios, proyectos, clientes ===== */
+.hv-about{order:0}#servicios{order:1}#portafolio{order:2}.hv-trust{order:3}#resenas{order:4}#faq{order:5}
+.hv-trust{border-top:1px solid rgb(255 255 255/.12)}
+
+/* Estudio */
+.es-sec{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+.es-manifesto{margin:clamp(24px,4vw,48px) 0 0;max-width:22ch;font-size:clamp(1.8rem,4.2vw,4rem);line-height:1.08;letter-spacing:-.03em;color:#fff}
+.es-manifesto{max-width:30ch}
+.es-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(36px,6vw,84px);border-top:1px solid rgb(255 255 255/.18)}
+.es-stats div{padding:22px 20px 0 0}
+.es-stats b{display:block;font-weight:400;font-size:clamp(2.4rem,6vw,5.5rem);letter-spacing:-.04em;line-height:1;color:#fff}
+.es-stats span{display:block;margin-top:10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:rgb(255 255 255/.6)}
+
+/* Servicios numerados */
+#servicios .dd-wrap{padding-left:clamp(20px,4vw,64px);padding-right:clamp(20px,4vw,64px)}
+.sv-list{margin-top:clamp(24px,4vw,48px);border-top:1px solid rgb(255 255 255/.18)}
+.sv-row{position:relative;display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr) 48px;gap:20px;align-items:start;padding:clamp(22px,3vw,38px) 0;border-bottom:1px solid rgb(255 255 255/.18);color:#fff;transition:padding .3s,background .3s}
+.sv-row:hover{background:linear-gradient(90deg,rgb(255 90 20/.10),transparent 70%);padding-left:14px}
+.sv-n{font-size:.9rem;color:var(--hv-or,#FF5A14);letter-spacing:.06em;padding-top:.6em}
+.sv-row h3{margin:0;font-weight:400;font-size:clamp(1.3rem,2.4vw,2.2rem);letter-spacing:-.03em;line-height:1.05;text-transform:uppercase}
+.sv-row h3 a{color:#fff;text-decoration:none}
+.sv-row h3 a::after{content:"";position:absolute;inset:0}
+.sv-row p{margin:.3em 0 0;color:rgb(255 255 255/.7);font-size:.98rem;line-height:1.5}
+.sv-tags{list-style:none;margin:.3em 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sv-tags li{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:5px 11px;border:1px solid rgb(255 255 255/.28);border-radius:99px;color:rgb(255 255 255/.8)}
+.sv-go{font-style:normal;width:44px;height:44px;border-radius:50%;border:1px solid var(--hv-or,#FF5A14);color:var(--hv-or,#FF5A14);display:grid;place-items:center;transition:.2s}
+.sv-row:hover .sv-go{background:var(--hv-or,#FF5A14);color:#000}
+@media(max-width:900px){
+ .sv-row{grid-template-columns:44px 1fr 44px;gap:10px 14px}
+ .sv-row p,.sv-tags{grid-column:2/3}
+ .sv-go{grid-column:3;grid-row:1}
+ .es-stats{grid-template-columns:1fr}
+}
