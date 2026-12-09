@@ -204,7 +204,9 @@
 <link rel="stylesheet" href="assets/tailwind.css?v=5">
 <link rel="stylesheet" href="assets/rd.css?v=1">
 <link rel="stylesheet" href="assets/n.css?v=1">
+<link rel="stylesheet" href="assets/h.css?v=1">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
+<script>document.documentElement.setAttribute("data-theme","dark");</script>
 </head>
 <body class="antialiased">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -243,6 +245,17 @@
 <symbol id="ap-ga" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#fff"/><rect x="38" y="13" width="12" height="38" rx="6" fill="#F9AB00"/><rect x="26" y="26" width="12" height="25" rx="6" fill="#E37400"/><circle cx="19" cy="45" r="6" fill="#E37400"/></symbol>
 </svg>
 
+
+<!-- ===================== NUEVA CABECERA (inicio) ===================== -->
+<header class="pn" id="pn">
+  <a class="pn-logo" href="#inicio" aria-label="LE STUDIO — inicio"><img src="assets/logo-white.png" alt="LE STUDIO" width="1105" height="147"></a>
+  <nav class="pn-menu" id="pn-menu" aria-label="Principal"><a href="#servicios">Services</a><a href="#about">About</a><a href="#resenas">Testimonials</a><div class="lang-switch pn-lang pn-lang-m" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></nav>
+  <div class="pn-right">
+    <div class="lang-switch pn-lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <button type="button" class="pn-switch" id="pn-switch" role="switch" aria-checked="false" aria-label="Tipo de visitante"><span class="pn-thumb"></span><span class="pn-opt" data-v="client">Soy cliente</span><span class="pn-opt" data-v="new">Quiero ser cliente</span></button>
+    <button type="button" class="pn-burger" id="pn-burger" aria-label="Menú" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
 
 <!-- ===================== HEADER ===================== -->
 <header id="site-header" class="sticky top-0 z-50 backdrop-blur-xl bg-[#021024]/70 border-b border-white/10">
@@ -335,19 +348,42 @@
 <main id="home-view">
 
   <!-- HERO -->
-  <section class="n-hero">
-    <div class="n-grid" aria-hidden="true"></div>
-    <div class="n-wrap">
-      <h1 class="n-title hero-in" style="--d:0s">Somos tu equipo de crecimiento digital</h1>
-      <div class="n-row hero-in" style="--d:.15s">
-        <p class="n-lead">Diseñamos tu marca, producimos contenido, gestionamos tus redes, desarrollamos tu web y automatizamos procesos con inteligencia artificial. Todo en un solo equipo, con soluciones profesionales al alcance de cada etapa de tu negocio, para que crecer sea una decisión fácil.</p>
-        <div class="n-ctas">
-          <button onclick="openContactForm('Hola, quiero hablar sobre mi proyecto.')" class="btn-primary btn-lg" data-cta="hero_propuesta">Hablemos de tu proyecto</button>
-          <a href="#servicios" class="n-explore" data-cta="hero_servicios">Explorar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M3 12h18"/></svg></a>
+  <section class="hv" id="inicio">
+    <div class="hv-bg" aria-hidden="true">
+      <!-- Para usar tu propio fondo: añade assets/hero-bg.mp4 (y opcional assets/hero-bg.jpg) y descomenta el <video> -->
+      <!-- <video class="hv-media" src="assets/hero-bg.mp4" poster="assets/hero-bg.jpg" autoplay muted loop playsinline></video> -->
+      <i class="hv-blob b1"></i><i class="hv-blob b2"></i><i class="hv-blob b3"></i><i class="hv-grain"></i>
+    </div>
+    <div class="hv-inner">
+      <h1 class="hv-title"><span class="hv-t1">Creative</span><span class="hv-t2">Digital <svg class="hv-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h24v24H8zM32 32h24v24H32z"/></svg> Studio</span></h1>
+      <p class="hv-tag">Ideas que se convierten en marcas que la gente elige.</p>
+      <div class="hv-bottom">
+        <aside class="hv-contact glass-l" id="hv-contact" aria-live="polite">
+          <p class="hv-kicker"><i></i><span data-mode-k>Quiero ser cliente</span></p>
+          <h2 data-mode-h>¿Tienes un proyecto en mente?</h2>
+          <p class="hv-c-p" data-mode-p>Cuéntanos qué quieres conseguir y te respondemos con el siguiente paso en menos de 24 horas.</p>
+          <div class="hv-c-btns">
+            <button type="button" class="hv-btn-o" data-mode-btn onclick="openContactForm('Hola, quiero hablar sobre mi proyecto.', null, 'quote')" data-cta="hero_propuesta">Pedir propuesta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="hv-btn-g ft-link" href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." target="_blank" rel="noopener" data-cta="hero_whatsapp">WhatsApp</a>
+          </div>
+        </aside>
+        <div class="hv-folder" aria-label="Carpeta de proyectos">
+          <div class="hv-folder-tab"><span>Proyectos</span><em>6</em><a href="#portafolio" class="hv-all">Ver todos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          <div class="hv-folder-body glass-l">
+            <div class="hv-rail" id="hv-rail"><a class="hv-card" href="proyectos/legacy-world-web/"><img src="assets/proj-legacy.webp" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Legacy World</b><i>Web · Shopify</i></span></a><a class="hv-card" href="proyectos/pizzi-redes/"><img src="assets/proj-pizzi.webp" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Pizzi</b><i>Redes sociales</i></span></a><a class="hv-card" href="proyectos/tecnoclean-identidad/"><img src="assets/proj-tecnoclean.webp" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Tecnoclean</b><i>Identidad</i></span></a><a class="hv-card" href="proyectos/rdr-identidad/"><img src="assets/brand-rdr.jpg" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Multiservicios RDR</b><i>Identidad</i></span></a><a class="hv-card" href="proyectos/decoplant-branding/"><img src="assets/brand-decoplant.jpg" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Decoplant</b><i>Branding</i></span></a><a class="hv-card" href="proyectos/legacy-podcast/"><img src="assets/video-podcast-1.jpg" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Legacy Podcast</b><i>Contenido</i></span></a></div>
+            <div class="hv-arrows"><button type="button" id="hv-prev" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="hv-next" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </div>
         </div>
       </div>
-      <p class="n-foot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18"/></svg> Estudio creativo, digital y de IA · España y Venezuela</p>
     </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <section class="hv-trust" aria-label="Marcas que han confiado en nosotros">
+    <div class="hv-trust-head"><h2>Trusted by</h2>
+      <div class="hv-ctl"><button type="button" id="pt-prev" aria-label="Retroceder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="pt-pause" aria-label="Pausar carrusel" aria-pressed="false"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button type="button" id="pt-next" aria-label="Avanzar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="hv-marquee" id="pt-wrap"><div class="hv-track" id="pt-track"><div class="hv-set"><a class="hv-logo" href="proyectos/mds-redes/" draggable="false" aria-label="Ver proyecto de Inversiones MDS"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/legacy-world-web/" draggable="false" aria-label="Ver proyecto de Legacy World"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/pizzi-redes/" draggable="false" aria-label="Ver proyecto de Pizzi"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/urbantex-identidad/" draggable="false" aria-label="Ver proyecto de Urbantex"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/rdr-identidad/" draggable="false" aria-label="Ver proyecto de Multiservicios RDR"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/tecnoclean-identidad/" draggable="false" aria-label="Ver proyecto de Corporación Tecnoclean"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></span><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/decoplant-branding/" draggable="false" aria-label="Ver proyecto de Decoplant"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/synergy-fichas/" draggable="false" aria-label="Ver proyecto de Synergy"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/hps-asesoria/" draggable="false" aria-label="Ver proyecto de HPS"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/winners-producto/" draggable="false" aria-label="Ver proyecto de Winners League Unimet"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></span></div><div class="hv-set" aria-hidden="true"><a class="hv-logo" href="proyectos/mds-redes/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Inversiones MDS"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="assets/marquee-mds.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/legacy-world-web/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Legacy World"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="assets/marquee-legacy.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/pizzi-redes/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Pizzi"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="assets/marquee-pizzi.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/urbantex-identidad/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Urbantex"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="assets/marquee-urbantex.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="assets/marquee-urbanisima.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/rdr-identidad/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Multiservicios RDR"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="assets/marquee-rdr.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/tecnoclean-identidad/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Corporación Tecnoclean"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="assets/marquee-tecnoclean.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="assets/marquee-inprecasa.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="assets/marquee-repite.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/decoplant-branding/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Decoplant"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="assets/marquee-decoplant.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="assets/marquee-925.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/synergy-fichas/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Synergy"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="assets/marquee-synergy.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/hps-asesoria/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de HPS"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="assets/marquee-hps.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="assets/marquee-dfratelli.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/winners-producto/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Winners League Unimet"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="assets/marquee-winners.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="assets/marquee-wm.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span></div></div></div>
   </section>
 
   <!-- CLIENTES -->
@@ -358,6 +394,8 @@
       <div class="marquee-wrap cl-marquee" id="cl-wrap-2"><div class="marquee-track" id="cl-track-2"><div class="cl-set" id="cl-2a"></div><div class="cl-set" id="cl-2b"></div></div></div>
     </div>
   </section>
+
+  <section id="about" class="hv-about"><div class="hv-about-in"><p class="hv-kicker"><i></i><span>About</span></p><p class="hv-about-t">Somos tu equipo de crecimiento digital. Diseñamos tu marca, producimos contenido, gestionamos tus redes, desarrollamos tu web y automatizamos procesos con inteligencia artificial, todo en un solo equipo.</p></div></section>
 
   <section id="servicios" class="h-sec h-sec--line dd-sec">
     <div class="dd-wrap">
@@ -973,5 +1011,6 @@
 <script src="assets/progress.js?v=1" defer></script>
 <script src="assets/ddx.js?v=3" defer></script>
 <script src="assets/rd.js?v=1" defer></script>
+<script src="assets/h.js?v=1" defer></script>
 </body>
 </html>
