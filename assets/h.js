@@ -3,35 +3,6 @@
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- interruptor "Soy cliente / Quiero ser cliente" ----
-  var sw = document.getElementById('pn-switch');
-  var card = document.getElementById('hv-contact');
-  var modes = {
-    new: { k: 'Quiero ser cliente', h: '¿Tienes un proyecto en mente?', p: 'Cuéntanos qué quieres conseguir y te respondemos con el siguiente paso en menos de 24 horas.', b: 'Pedir propuesta' },
-    client: { k: 'Soy cliente', h: '¿Necesitas algo de tu proyecto?', p: 'Escríbenos y tu equipo te responde: cambios, entregas, nuevas ideas o soporte.', b: 'Escribir a mi equipo' }
-  };
-  function setMode(isClient){
-    if(!sw || !card) return;
-    sw.setAttribute('aria-checked', isClient ? 'true' : 'false');
-    var m = isClient ? modes.client : modes.new;
-    var q = function(s){ return card.querySelector(s); };
-    q('[data-mode-k]').textContent = m.k;
-    q('[data-mode-h]').textContent = m.h;
-    q('[data-mode-p]').textContent = m.p;
-    var btn = q('[data-mode-btn]');
-    btn.firstChild.nodeValue = m.b + ' ';
-    btn.setAttribute('onclick', isClient
-      ? "openContactForm('Hola, ya soy cliente de LE STUDIO y necesito ayuda con mi proyecto.', null, 'support')"
-      : "openContactForm('Hola, quiero hablar sobre mi proyecto.', null, 'quote')");
-  }
-  if(sw){
-    sw.addEventListener('click', function(e){
-      var opt = e.target.closest ? e.target.closest('.pn-opt') : null;
-      var isClient = opt ? opt.getAttribute('data-v') === 'client' : sw.getAttribute('aria-checked') !== 'true';
-      setMode(isClient);
-    });
-  }
-
   // ---- menú móvil ----
   var burger = document.getElementById('pn-burger'), pn = document.getElementById('pn');
   if(burger && pn){
@@ -73,3 +44,8 @@
   window.addEventListener('pointerup', function(){ dragging = false; wrap.classList.remove('dragging'); });
   wrap.addEventListener('click', function(e){ if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 })();
+
+/* Work carousel arrows */
+(function(){var g=document.getElementById('portfolio-home-grid'),p=document.getElementById('wk-prev'),n=document.getElementById('wk-next');if(!g||!p||!n)return;
+function step(d){g.scrollBy({left:d*Math.max(260,g.clientWidth*.6),behavior:'smooth'})}
+p.addEventListener('click',function(){step(-1)});n.addEventListener('click',function(){step(1)});})();
