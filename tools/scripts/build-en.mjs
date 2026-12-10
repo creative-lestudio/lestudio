@@ -54,7 +54,7 @@ const server = createServer((req, res) => {
 const port = server.address().port;
 
 // ---------- 3) captura en inglés ----------
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = await chromium.launch();
 for (const p of pages) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.addInitScript(() => { try { sessionStorage.setItem('intro_seen', '1'); sessionStorage.setItem('lang', 'en'); localStorage.removeItem('theme'); } catch (e) {} window.__BUILD_EN__ = true; });

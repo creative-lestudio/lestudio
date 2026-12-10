@@ -21,12 +21,12 @@ const server = createServer((req, res) => {
 const port = server.address().port;
 
 const jobs = [
-  { page: 'index.html', ids: ['portfolio-home-grid', 'testimonials-static-grid'] },
+  { page: 'index.html', ids: ['cl-1a', 'cl-1b', 'cl-2a', 'cl-2b', 'portfolio-home-grid', 'testimonials-static-grid'] },
   ...['social-media', 'content-production', 'brand-design', 'web-development', 'growth-marketing', 'ai-automation', 'hosteleria']
     .map((s) => ({ page: `${s}/index.html`, ids: ['service-work'] })),
 ];
 
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const browser = await chromium.launch();
 for (const { page: file, ids } of jobs) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.addInitScript(() => { try { sessionStorage.setItem('intro_seen', '1'); } catch (e) {} });

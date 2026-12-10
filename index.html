@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<meta name="theme-color" content="#FEFEFE">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<meta name="theme-color" content="#021024">
 <title>LE STUDIO — Creative, Digital &amp; AI Studio</title>
 <meta name="description" content="LE STUDIO es un estudio de estrategia, creatividad y tecnología. Diseñamos marcas, producimos contenido, desarrollamos productos digitales y aplicamos IA para ayudar a empresas a crecer.">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://lestudio-crea.com/">
 <link rel="alternate" hreflang="es" href="https://lestudio-crea.com/">
 <link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/">
@@ -198,15 +196,11 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/styles.css?v=32">
-<link rel="stylesheet" href="assets/ddm.css?v=6">
-<link rel="stylesheet" href="assets/v2.css?v=9">
+<link rel="stylesheet" href="assets/styles.css?v=22">
+<link rel="stylesheet" href="assets/ddm.css?v=1">
 <link rel="stylesheet" href="assets/tailwind.css?v=5">
-<link rel="stylesheet" href="assets/rd.css?v=1">
-<link rel="stylesheet" href="assets/n.css?v=1">
-<link rel="stylesheet" href="assets/h.css?v=1">
+<script>try{if(!sessionStorage.getItem("intro_seen")&&!/[?&](nointro|utm_|gclid|fbclid)/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)!==0)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},16000)}}catch(e){}</script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
-<script>document.documentElement.setAttribute("data-theme","dark");</script>
 </head>
 <body class="antialiased">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -246,17 +240,23 @@
 </svg>
 
 
-<!-- ===================== NUEVA CABECERA (inicio) ===================== -->
-<header class="pn" id="pn">
-  <a class="pn-logo" href="#inicio" aria-label="LE STUDIO — inicio"><img src="assets/logo-white.png" alt="LE STUDIO" width="1105" height="147"></a>
-  <nav class="pn-menu" id="pn-menu" aria-label="Principal"><a href="#servicios">Services</a><a href="#about">About</a><a href="#resenas">Testimonials</a><div class="lang-switch pn-lang pn-lang-m" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></nav>
-  <div class="pn-right">
-    <div class="lang-switch pn-lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-    <div class="pn-switch" role="group" aria-label="Tipo de visitante"><span class="pn-thumb" aria-hidden="true"></span><a class="pn-opt" data-v="client" href="https://social.lestudio-crea.com">Soy cliente</a><button type="button" class="pn-opt" data-v="new" onclick="openContactForm('Hola, quiero hablar sobre mi proyecto.', null, 'quote')">Quiero ser cliente</button></div>
-    <button type="button" class="pn-burger" id="pn-burger" aria-label="Menú" aria-expanded="false"><i></i><i></i></button>
+<div id="intro" aria-hidden="true">
+  <button type="button" class="intro-skip" id="intro-skip">Saltar</button>
+  <div class="intro-glow"></div>
+  <div class="intro-stage">
+    <div class="phone" id="phone">
+      <i class="pbtn pb1"></i><i class="pbtn pb2"></i><i class="pbtn pb3"></i><i class="pbtn pb4"></i>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="island"></div>
+          <div class="lock"><span class="lock-date" id="lock-date"></span><span class="lock-time" id="lock-time">9:41</span></div>
+          <div class="notifs" id="notifs"></div>
+        </div>
+      </div>
+    </div>
+    <h2 class="intro-line font-display" id="intro-line"></h2>
   </div>
-</header>
-
+</div>
 <!-- ===================== HEADER ===================== -->
 <header id="site-header" class="sticky top-0 z-50 backdrop-blur-xl bg-[#021024]/70 border-b border-white/10">
   <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
@@ -299,13 +299,13 @@
           </div>
         </div>
       </div>
-      <a href="#clientes" class="hover:text-white transition-colors">Clientes</a>
-      <a href="#portafolio" onclick="showPortfolioPage(); return false;" class="hover:text-white transition-colors">Proyectos</a>
+      <a href="#quienes-somos" class="hover:text-white transition-colors">Quiénes somos</a>
+      <a href="#portafolio" onclick="showPortfolioPage(); return false;" class="hover:text-white transition-colors">Trabajo seleccionado</a>
     </nav>
 
     <div class="flex items-center gap-4">
       <div class="lang-switch" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" class="theme-toggle" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-      <a href="#contacto" class="hidden md:inline-block btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">Contacto +</a>
+      <a href="#contacto" class="hidden md:inline-block btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">Contáctanos</a>
       <button id="mobile-toggle" class="lg:hidden p-2 -mr-2" aria-label="Abrir menú">
         <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1H22M0 8H22M0 15H22" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
@@ -323,23 +323,19 @@
     <a href="growth-marketing/" class="block">Growth & Marketing</a>
     <a href="ai-automation/" class="block">AI & Automation</a>
     <div class="h-px bg-white/10"></div>
-    <a href="#clientes" onclick="closeMobile()" class="block">Clientes</a>
-    <a href="#portafolio" onclick="showPortfolioPage(); closeMobile(); return false;" class="block">Proyectos</a>
-    <a href="#contacto" onclick="closeMobile()" class="block btn-primary text-center rounded-full py-3 font-semibold">Contacto</a>
+    <a href="#quienes-somos" onclick="closeMobile()" class="block">Quiénes somos</a>
+    <a href="#portafolio" onclick="showPortfolioPage(); closeMobile(); return false;" class="block">Trabajo seleccionado</a>
+    <a href="#contacto" onclick="closeMobile()" class="block btn-primary text-center rounded-full py-3 font-semibold">Contáctanos</a>
   </div>
 </header>
 
-<div class="rd-bar" role="region" aria-label="Contacto rápido">
-  <button type="button" onclick="openContactForm('', null, 'quote')" data-cta="bar_propuesta">Pedir propuesta</button>
-  <a href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener" data-cta="bar_whatsapp">WhatsApp</a>
-</div>
 <!-- ===================== FLOATING ICON DOCK (liquid glass, shown on scroll) ===================== -->
 <div id="nav-dock" class="fixed bottom-6 left-1/2 z-50">
   <div class="liquid-glass rounded-full p-1 flex items-center gap-0.5">
     <a class="dock-btn" data-nav="home" data-tooltip="Inicio" aria-label="Inicio" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11L12 4L21 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10V19H19V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a class="dock-btn" data-nav="servicios" data-tooltip="Servicios" aria-label="Servicios" href="./#servicios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="dock-btn" data-nav="clientes" data-tooltip="Clientes" aria-label="Clientes" href="./#clientes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.3c2.6.4 4.5 2 4.5 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
-    <a class="dock-btn" data-nav="portafolio" data-tooltip="Proyectos" aria-label="Proyectos" href="./#portafolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+    <a class="dock-btn" data-nav="quienes-somos" data-tooltip="Quiénes somos" aria-label="Quiénes somos" href="./#quienes-somos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.3c2.6.4 4.5 2 4.5 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+    <a class="dock-btn" data-nav="portafolio" data-tooltip="Trabajo seleccionado" aria-label="Trabajo seleccionado" href="./#portafolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
     <a class="dock-btn" data-nav="contacto" data-tooltip="Contacto" aria-label="Contacto" href="./#contacto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H8l-4 4V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
   </div>
 </div>
@@ -348,114 +344,43 @@
 <main id="home-view">
 
   <!-- HERO -->
-  <section class="hv" id="inicio">
-    <div class="hv-bg" aria-hidden="true">
-      <!-- Para usar tu propio fondo: añade assets/hero-bg.mp4 (y opcional assets/hero-bg.jpg) y descomenta el <video> -->
-      <!-- <video class="hv-media" src="assets/hero-bg.mp4" poster="assets/hero-bg.jpg" autoplay muted loop playsinline></video> -->
-      <i class="hv-blob b1"></i><i class="hv-blob b2"></i><i class="hv-blob b3"></i><i class="hv-grain"></i>
-    </div>
-    <div class="hv-inner">
-      <h1 class="hv-title"><span class="hv-t1">Creative</span><span class="hv-t2">Digital <svg class="hv-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h24v24H8zM32 32h24v24H32z"/></svg> Studio</span></h1>
-      <p class="hv-tag">Ideas que se convierten en marcas que la gente elige.</p>
-      <div class="hv-bottom">
-        <aside class="hv-contact glass-l" id="hv-contact" aria-live="polite">
-          <p class="hv-kicker"><span data-mode-k>Quiero ser cliente</span></p>
-          <h2 data-mode-h>¿Tienes un proyecto en mente?</h2>
-          <p class="hv-c-p" data-mode-p>Cuéntanos qué quieres conseguir y te respondemos con el siguiente paso en menos de 24 horas.</p>
-          <div class="hv-c-btns">
-            <button type="button" class="hv-btn-o" data-mode-btn onclick="openContactForm('Hola, quiero hablar sobre mi proyecto.', null, 'quote')" data-cta="hero_propuesta">Pedir propuesta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <a class="hv-btn-g ft-link" href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." target="_blank" rel="noopener" data-cta="hero_whatsapp">WhatsApp</a>
-          </div>
-        </aside>
-        <div class="hv-folder" aria-label="Carpeta de proyectos">
-          <div class="hv-folder-tab"><span>Proyectos</span><em>6</em><a href="#portafolio" class="hv-all">Ver todos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-          <div class="hv-folder-body glass-l">
-            <div class="hv-rail" id="hv-rail"><a class="hv-card" href="proyectos/legacy-world-web/"><img src="assets/proj-legacy.webp" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Legacy World</b><i>Web · Shopify</i></span></a><a class="hv-card" href="proyectos/pizzi-redes/"><img src="assets/proj-pizzi.webp" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Pizzi</b><i>Redes sociales</i></span></a><a class="hv-card" href="proyectos/tecnoclean-identidad/"><img src="assets/proj-tecnoclean.webp" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Tecnoclean</b><i>Identidad</i></span></a><a class="hv-card" href="proyectos/rdr-identidad/"><img src="assets/brand-rdr.jpg" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Multiservicios RDR</b><i>Identidad</i></span></a><a class="hv-card" href="proyectos/decoplant-branding/"><img src="assets/brand-decoplant.jpg" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Decoplant</b><i>Branding</i></span></a><a class="hv-card" href="proyectos/legacy-podcast/"><img src="assets/video-podcast-1.jpg" alt="" loading="lazy" decoding="async"><span class="hv-card-t"><b>Legacy Podcast</b><i>Contenido</i></span></a></div>
-            <div class="hv-arrows"><button type="button" id="hv-prev" aria-label="Anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="hv-next" aria-label="Siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <section class="h-hero hx dd2">
+    <div class="h-glow" aria-hidden="true"></div>
+    <div class="dd2-plus" aria-hidden="true"></div>
+    <div class="dd2-wrap">
+      <h1 class="dd2-title hero-in" style="--d:.05s">Marcas con <span class="dd2-hl">personalidad.</span></h1>
+      <div class="dd2-foot">
+        <div class="dd2-copy">
+          <p class="dd2-sub hero-in" style="--d:.15s">Tu equipo de crecimiento digital. Generamos sistemas para elevar todo el ecosistema de tu marca.</p>
+          <div class="hx-ctas hero-in" style="--d:.22s">
+            <button onclick="openContactForm('', null, 'quote')" class="btn-primary btn-lg" data-cta="hero_propuesta">Pedir propuesta</button>
+            <a href="#portafolio" class="btn-ghost btn-lg" data-cta="hero_proyectos">Ver proyectos</a>
           </div>
         </div>
+        <a href="#servicios" class="dd2-explore hero-in" style="--d:.3s">Explorar <i class="x"></i></a>
       </div>
     </div>
   </section>
 
-  <!-- TRUSTED BY -->
-  <section class="hv-trust" aria-label="Marcas que han confiado en nosotros">
-    <div class="hv-trust-head"><h2>Han confiado en nosotros</h2>
-      <div class="hv-ctl"><button type="button" id="pt-prev" aria-label="Retroceder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="pt-pause" aria-label="Pausar carrusel" aria-pressed="false"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button type="button" id="pt-next" aria-label="Avanzar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <!-- HAN CONFIADO EN NOSOTROS -->
+  <section id="clientes" class="h-sec h-sec--line">
+    <div class="h-wrap" style="text-align:center">
+      <p class="cl-eyebrow rv">Clientes</p>
+      <h2 class="h-title rv cl-one" style="margin-inline:auto">Han confiado en nosotros</h2>
+      <p class="h-lead rv" style="margin:20px auto 0">Marcas de distintos sectores que han trabajado con LE STUDIO.</p>
     </div>
-    <div class="hv-marquee" id="pt-wrap"><div class="hv-track" id="pt-track"><div class="hv-set"><a class="hv-logo" href="proyectos/mds-redes/" draggable="false" aria-label="Ver proyecto de Inversiones MDS"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/legacy-world-web/" draggable="false" aria-label="Ver proyecto de Legacy World"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/pizzi-redes/" draggable="false" aria-label="Ver proyecto de Pizzi"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/urbantex-identidad/" draggable="false" aria-label="Ver proyecto de Urbantex"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/rdr-identidad/" draggable="false" aria-label="Ver proyecto de Multiservicios RDR"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/tecnoclean-identidad/" draggable="false" aria-label="Ver proyecto de Corporación Tecnoclean"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></span><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/decoplant-branding/" draggable="false" aria-label="Ver proyecto de Decoplant"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/synergy-fichas/" draggable="false" aria-label="Ver proyecto de Synergy"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/hps-asesoria/" draggable="false" aria-label="Ver proyecto de HPS"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/winners-producto/" draggable="false" aria-label="Ver proyecto de Winners League Unimet"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></span></div><div class="hv-set" aria-hidden="true"><a class="hv-logo" href="proyectos/mds-redes/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Inversiones MDS"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="assets/marquee-mds.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/legacy-world-web/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Legacy World"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="assets/marquee-legacy.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/pizzi-redes/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Pizzi"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="assets/marquee-pizzi.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/urbantex-identidad/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Urbantex"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="assets/marquee-urbantex.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="assets/marquee-urbanisima.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/rdr-identidad/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Multiservicios RDR"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="assets/marquee-rdr.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/tecnoclean-identidad/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Corporación Tecnoclean"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="assets/marquee-tecnoclean.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="assets/marquee-inprecasa.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="assets/marquee-repite.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/decoplant-branding/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Decoplant"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="assets/marquee-decoplant.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="assets/marquee-925.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/synergy-fichas/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Synergy"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="assets/marquee-synergy.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><a class="hv-logo" href="proyectos/hps-asesoria/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de HPS"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="assets/marquee-hps.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="assets/marquee-dfratelli.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span><a class="hv-logo" href="proyectos/winners-producto/" tabindex="-1" aria-hidden="true" draggable="false" aria-label="Ver proyecto de Winners League Unimet"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="assets/marquee-winners.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></a><span class="hv-logo" aria-hidden="true"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="assets/marquee-wm.png" alt="" width="160" height="64" loading="lazy" decoding="async"></span></span></div></div></div>
-  </section>
-
-  <!-- CLIENTES -->
-  <section id="clientes" class="dv-sec dd-sec dv-clients">
-    <div class="dd-wrap"><div class="dd-sech"><h2 class="dd-h2">Han confiado en nosotros</h2><span class="small">Toca una marca para ver qué hicimos</span></div></div>
     <div class="cl-rows" aria-label="Marcas que han confiado en nosotros">
-      <div class="marquee-wrap cl-marquee" id="cl-wrap-1"><div class="marquee-track" id="cl-track-1"><div class="cl-set" id="cl-1a"></div><div class="cl-set" id="cl-1b"></div></div></div>
-      <div class="marquee-wrap cl-marquee" id="cl-wrap-2"><div class="marquee-track" id="cl-track-2"><div class="cl-set" id="cl-2a"></div><div class="cl-set" id="cl-2b"></div></div></div>
+      <div class="marquee-wrap cl-marquee" id="cl-wrap-1"><div class="marquee-track" id="cl-track-1"><div class="cl-set" id="cl-1a"><!--prerender:start--><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="/assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="/assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="/assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="/assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="/assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="/assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="/assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></div><!--prerender:end--></div><div class="cl-set" id="cl-1b" aria-hidden="true"><!--prerender:start--><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-legacy.png)"><img src="/assets/marquee-legacy.png" alt="Legacy World" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-pizzi.png)"><img src="/assets/marquee-pizzi.png" alt="Pizzi" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbantex.png)"><img src="/assets/marquee-urbantex.png" alt="Urbantex" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-urbanisima.png)"><img src="/assets/marquee-urbanisima.png" alt="Grupo Urbanísima" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-rdr.png)"><img src="/assets/marquee-rdr.png" alt="Multiservicios RDR" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-tecnoclean.png)"><img src="/assets/marquee-tecnoclean.png" alt="Corporación Tecnoclean" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-inprecasa.png)"><img src="/assets/marquee-inprecasa.png" alt="Inprecasa" width="160" height="64" loading="lazy" decoding="async"></span></div><!--prerender:end--></div></div></div>
+      <div class="marquee-wrap cl-marquee" id="cl-wrap-2"><div class="marquee-track" id="cl-track-2"><div class="cl-set" id="cl-2a"><!--prerender:start--><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="/assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="/assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="/assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="/assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="/assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="/assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="/assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="/assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><!--prerender:end--></div><div class="cl-set" id="cl-2b" aria-hidden="true"><!--prerender:start--><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-repite.png)"><img src="/assets/marquee-repite.png" alt="Repite" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-decoplant.png)"><img src="/assets/marquee-decoplant.png" alt="Decoplant" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-925.png)"><img src="/assets/marquee-925.png" alt="925" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-synergy.png)"><img src="/assets/marquee-synergy.png" alt="Synergy" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-hps.png)"><img src="/assets/marquee-hps.png" alt="HPS" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-dfratelli.png)"><img src="/assets/marquee-dfratelli.png" alt="DFratelli" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-winners.png)"><img src="/assets/marquee-winners.png" alt="Winners League Unimet" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-wm.png)"><img src="/assets/marquee-wm.png" alt="Caracas Mary" width="160" height="64" loading="lazy" decoding="async"></span></div><div class="cl-tile"><span class="logo-mask" style="--logo:url(/assets/marquee-mds.png)"><img src="/assets/marquee-mds.png" alt="Inversiones MDS" width="160" height="64" loading="lazy" decoding="async"></span></div><!--prerender:end--></div></div></div>
     </div>
-  </section>
-
-  <section id="about" class="hv-about es-sec"><div class="hv-sech"><h2>Estudio</h2><span>Estudio creativo, digital y de IA</span></div>
-    <p class="es-manifesto">Somos tu equipo de crecimiento digital. Diseñamos tu marca, producimos contenido, gestionamos tus redes, desarrollamos tu web y automatizamos procesos con inteligencia artificial, todo en un solo equipo.</p>
-    <div class="es-stats"><div><b>06</b><span>Áreas de servicio</span></div><div><b>+16</b><span>Marcas que confían</span></div><div><b>1</b><span>Equipo para todo</span></div></div></section>
-
-  <section id="servicios" class="h-sec h-sec--line dd-sec">
-    <div class="dd-wrap">
-      <div class="dd-sech"><h2 class="dd-h2">Servicios</h2><span class="small">06 áreas</span></div>
-      <p class="dd-lead">Somos un estudio multidisciplinario dedicado a soluciones de diseño, comunicación, producción y tecnología. Cada proyecto combina las piezas que necesita.</p>
-
-      <div class="sv-list">
-<article class="sv-row"><span class="sv-n">01</span><h3><a href="web-development/">Web &amp; Digital Development</a></h3><p>E-commerce, landing pages, dashboards y plataformas a medida.</p><ul class="sv-tags"><li>Pedidos online</li><li>Tienda online</li><li>Landing pages</li><li>Dashboards</li></ul><i class="sv-go">↗</i></article>
-<article class="sv-row"><span class="sv-n">02</span><h3><a href="ai-automation/">AI &amp; Automation</a></h3><p>Agentes de IA, chatbots y automatización de procesos comerciales. Detectamos dónde pierdes horas y lo automatizamos.</p><ul class="sv-tags"></ul><i class="sv-go">↗</i></article>
-<article class="sv-row"><span class="sv-n">03</span><h3><a href="social-media/">Social Media</a></h3><p>Estrategia, gestión de comunidad y crecimiento en Instagram, TikTok y más.</p><ul class="sv-tags"><li>Estrategia</li><li>Comunidad</li><li>Instagram</li><li>TikTok</li></ul><i class="sv-go">↗</i></article>
-<article class="sv-row"><span class="sv-n">04</span><h3><a href="brand-design/">Brand &amp; Design</a></h3><p>Identidad visual, branding, naming, diseño para redes sociales, UI/UX y manuales de marca.</p><ul class="sv-tags"><li>Identidad visual</li><li>Diseño para redes sociales</li><li>Naming</li><li>UI/UX</li><li>Manual de marca</li></ul><i class="sv-go">↗</i></article>
-<article class="sv-row"><span class="sv-n">05</span><h3><a href="content-production/">Content Production</a></h3><p>Dirección creativa, producción audiovisual, fotografía, video y edición.</p><ul class="sv-tags"></ul><i class="sv-go">↗</i></article>
-<article class="sv-row"><span class="sv-n">06</span><h3><a href="growth-marketing/">Growth &amp; Marketing</a></h3><p>SEO, GEO/AEO, Google Ads, Meta Ads y generación de leads.</p><ul class="sv-tags"></ul><i class="sv-go">↗</i></article>
-</div>
-    </div>
-  </section>
-
-  <!-- PROYECTOS -->
-  <section id="portafolio" class="h-sec h-sec--line dd-sec">
-    <div class="dd-wrap">
-      <div class="dd-sech dd-sech--proj">
-        <h2 class="dd-h2">Proyectos</h2>
-        <p class="wk-desc">Identidad, redes, contenido y web para marcas que quieren crecer. Entra en cada proyecto y mira qué hicimos.</p>
-        <span class="small" id="portfolio-home-count"></span>
-      </div>
-      <div class="wk-ctl"><button type="button" class="dd-all" onclick="showPortfolioPage()">Ver todos <i>→</i></button><button type="button" id="wk-prev" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="wk-next" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-      <div id="portfolio-home-grid" class="dd-projects"><!--prerender:start-->
-        <a href="/proyectos/legacy-podcast/" class="proj">
-          <div class="dd-ph"><img src="/assets/proj-legacy.webp" alt="Legacy World" loading="lazy"></div>
-          <div class="cap"><h3>Legacy World</h3><span>Content Production · Web &amp; Digital Development · Social Media</span></div>
-        </a>
-        <a href="/proyectos/decoplant-branding/" class="proj">
-          <div class="dd-ph"><img src="/assets/brand-decoplant.jpg" alt="Decoplant" loading="lazy"></div>
-          <div class="cap"><h3>Decoplant</h3><span>Brand &amp; Design</span></div>
-        </a>
-        <a href="/proyectos/mds-redes/" class="proj">
-          <div class="dd-ph"><img src="/assets/reel-mds-1.jpg" alt="Inversiones MDS" loading="lazy"></div>
-          <div class="cap"><h3>Inversiones MDS</h3><span>Social Media · Content Production</span></div>
-        </a>
-        <a href="/proyectos/pizzi-redes/" class="proj">
-          <div class="dd-ph"><img src="/assets/proj-pizzi.webp" alt="Pizzi" loading="lazy"></div>
-          <div class="cap"><h3>Pizzi</h3><span>Social Media</span></div>
-        </a>
-        <a href="/proyectos/rdr-identidad/" class="proj">
-          <div class="dd-ph"><img src="/assets/brand-rdr.jpg" alt="Multiservicios RDR" loading="lazy"></div>
-          <div class="cap"><h3>Multiservicios RDR</h3><span>Brand &amp; Design</span></div>
-        </a>
-        <a href="/proyectos/tecnoclean-identidad/" class="proj">
-          <div class="dd-ph"><img src="/assets/proj-tecnoclean.webp" alt="Corporación Tecnoclean" loading="lazy"></div>
-          <div class="cap"><h3>Corporación Tecnoclean</h3><span>Brand &amp; Design</span></div>
-        </a><!--prerender:end--></div>
   </section>
 
   <!-- ¿QUÉ ESTÁ FRENANDO TU NEGOCIO? -->
-  <section id="diagnostico" class="m-sec m-diag">
-    <div class="m-wrap m-narrow">
-      <h2 class="m-h">¿Qué está frenando tu negocio?</h2>
-      <p class="m-sub">Cuéntanos tu situación con tus propias palabras. Te explicamos qué haríamos y por qué.</p>
+  <section id="diagnostico" class="h-sec h-sec--line">
+    <div class="h-wrap h-narrow">
+      <h2 class="h-title rv">¿Qué está frenando tu negocio?</h2>
+      <p class="h-lead rv">Cuéntanos tu situación con tus propias palabras. Te explicamos qué haríamos y por qué.</p>
+
       <div class="ai-box rv" id="ai-box">
         <div id="chat-messages" class="ai-thread" aria-live="polite"></div>
         <div class="ai-input">
@@ -468,11 +393,131 @@
     </div>
   </section>
 
+  <!-- SERVICIOS / BENTO -->
+  <section id="servicios" class="h-sec h-sec--line dd-sec">
+    <div class="dd-wrap">
+      <div class="dd-sech"><h2 class="dd-h2">Servicios</h2><span class="small">06 áreas</span></div>
+      <p class="dd-lead">Somos un estudio multidisciplinario dedicado a soluciones de diseño, comunicación, producción y tecnología. Cada proyecto combina las piezas que necesita.</p>
+
+      <div class="dd-stack" id="dd-stack">
+        <article class="dd-card" style="--i:0;--ac:149,191,71">
+          <svg class="dd-bg" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+          <div class="dd-top"><svg class="dd-ico" width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4"/><path d="M3 8h18" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4"/><circle cx="6" cy="6" r=".6" fill="currentColor" fill-opacity=".85"/><circle cx="8" cy="6" r=".6" fill="currentColor" fill-opacity=".85"/><path d="M8 21h8M12 18v3" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round"/></svg><span class="n"><i class="x"></i>01</span></div>
+          <h3><a href="web-development/">Web &amp; Digital Development</a></h3>
+          <p>E-commerce, landing pages, dashboards y plataformas a medida.</p>
+          <ul class="dd-pills"><li>Pedidos online</li><li>Tienda online</li><li>Landing pages</li><li>Dashboards</li></ul>
+          <p class="dd-proof">Casos: Pizzi, Karoli Sushi, Venezuela Food, Repite, Legacy World</p>
+          <div class="app-row dd-apps" role="list"><span class="app" role="listitem" title="Adobe XD" aria-label="Adobe XD"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-xd"/></svg></span><span class="app" role="listitem" title="Shopify" aria-label="Shopify"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-shopify"/></svg></span><span class="app" role="listitem" title="Wix" aria-label="Wix"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-wix"/></svg></span><span class="app" role="listitem" title="WooCommerce" aria-label="WooCommerce"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-woo"/></svg></span><span class="app" role="listitem" title="JavaScript" aria-label="JavaScript"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-js"/></svg></span><span class="app" role="listitem" title="WordPress" aria-label="WordPress"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-wp"/></svg></span><span class="app" role="listitem" title="React" aria-label="React"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-react"/></svg></span></div>
+        </article>
+        <article class="dd-card" style="--i:1;--ac:234,75,113">
+          <svg class="dd-bg" viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4"/><circle cx="9" cy="12.5" r="1.3"/><circle cx="15" cy="12.5" r="1.3"/></svg>
+          <div class="dd-top"><svg class="dd-ico" width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="5" y="7" width="14" height="11" rx="3" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4"/><path d="M12 7V4" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="3" r="1" fill="currentColor" fill-opacity=".85"/><circle cx="9" cy="12.5" r="1.3" fill="currentColor" fill-opacity=".85"/><circle cx="15" cy="12.5" r="1.3" fill="currentColor" fill-opacity=".85"/></svg><span class="n"><i class="x"></i>02</span></div>
+          <h3><a href="ai-automation/">AI &amp; Automation</a></h3>
+          <p>Agentes de IA, chatbots y automatización de procesos comerciales. Detectamos dónde pierdes horas y lo automatizamos.</p>
+          
+          
+          <div class="app-row dd-apps" role="list"><span class="app" role="listitem" title="n8n" aria-label="n8n"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-n8n"/></svg></span><span class="app" role="listitem" title="Make" aria-label="Make"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-make"/></svg></span><span class="app" role="listitem" title="Zapier" aria-label="Zapier"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-zapier"/></svg></span><span class="app" role="listitem" title="ChatGPT" aria-label="ChatGPT"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-chatgpt"/></svg></span><span class="app" role="listitem" title="Claude" aria-label="Claude"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-claude"/></svg></span></div>
+        </article>
+        <article class="dd-card" style="--i:2;--ac:225,48,108">
+          <svg class="dd-bg" viewBox="0 0 24 24" fill="none"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="dd-top"><svg class="dd-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="n"><i class="x"></i>03</span></div>
+          <h3><a href="social-media/">Social Media</a></h3>
+          <p>Estrategia, gestión de comunidad y crecimiento en Instagram, TikTok y más.</p>
+          <ul class="dd-pills"><li>Estrategia</li><li>Comunidad</li><li>Instagram</li><li>TikTok</li></ul>
+          
+          <div class="app-row dd-apps" role="list"><span class="app" role="listitem" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ig"/></svg></span><span class="app" role="listitem" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-tt"/></svg></span><span class="app" role="listitem" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-yt"/></svg></span><span class="app" role="listitem" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-fb"/></svg></span></div>
+        </article>
+        <article class="dd-card" style="--i:3;--ac:255,154,0">
+          <svg class="dd-bg" viewBox="0 0 24 24" fill="none"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+          <div class="dd-top"><svg class="dd-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg><span class="n"><i class="x"></i>04</span></div>
+          <h3><a href="brand-design/">Brand &amp; Design</a></h3>
+          <p>Identidad visual, branding, naming, diseño para redes sociales, UI/UX y manuales de marca.</p>
+          <ul class="dd-pills"><li>Identidad visual</li><li>Diseño para redes sociales</li><li>Naming</li><li>UI/UX</li><li>Manual de marca</li></ul>
+          
+          <div class="app-row dd-apps" role="list"><span class="app" role="listitem" title="Illustrator" aria-label="Illustrator"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ai"/></svg></span><span class="app" role="listitem" title="Photoshop" aria-label="Photoshop"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ps"/></svg></span><span class="app" role="listitem" title="After Effects" aria-label="After Effects"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ae"/></svg></span><span class="app" role="listitem" title="InDesign" aria-label="InDesign"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-id"/></svg></span><span class="app" role="listitem" title="Adobe XD" aria-label="Adobe XD"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-xd"/></svg></span></div>
+        </article>
+        <article class="dd-card" style="--i:4;--ac:153,153,255">
+          <svg class="dd-bg" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9.5L21 7v10l-4-2.5"/></svg>
+          <div class="dd-top"><svg class="dd-ico" width="30" height="30" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4"/><path d="M17 9.5L21 7V17L17 14.5" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="n"><i class="x"></i>05</span></div>
+          <h3><a href="content-production/">Content Production</a></h3>
+          <p>Dirección creativa, producción audiovisual, fotografía, video y edición.</p>
+          
+          
+          <div class="app-row dd-apps" role="list"><span class="app" role="listitem" title="Photoshop" aria-label="Photoshop"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ps"/></svg></span><span class="app" role="listitem" title="Premiere Pro" aria-label="Premiere Pro"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-pr"/></svg></span><span class="app" role="listitem" title="After Effects" aria-label="After Effects"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ae"/></svg></span><span class="app" role="listitem" title="Lightroom" aria-label="Lightroom"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-lr"/></svg></span><span class="app" role="listitem" title="Canva" aria-label="Canva"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-canva"/></svg></span></div>
+        </article>
+        <article class="dd-card" style="--i:5;--ac:66,133,244">
+          <svg class="dd-bg" viewBox="0 0 24 24" fill="none"><path d="M4 17l5-6 4 3 7-8"/><path d="M14 6h6v6"/></svg>
+          <div class="dd-top"><svg class="dd-ico" width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 17L9 11L13 14L20 6" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6H20V12" stroke="currentColor" stroke-opacity=".85" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="n"><i class="x"></i>06</span></div>
+          <h3><a href="growth-marketing/">Growth &amp; Marketing</a></h3>
+          <p>SEO, GEO/AEO, Google Ads, Meta Ads y generación de leads.</p>
+          
+          
+          <div class="app-row dd-apps" role="list"><span class="app" role="listitem" title="Google" aria-label="Google"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-google"/></svg></span><span class="app" role="listitem" title="Meta" aria-label="Meta"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-meta"/></svg></span><span class="app" role="listitem" title="ChatGPT" aria-label="ChatGPT"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-chatgpt"/></svg></span><span class="app" role="listitem" title="Gemini" aria-label="Gemini"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-gemini"/></svg></span><span class="app" role="listitem" title="Claude" aria-label="Claude"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-claude"/></svg></span><span class="app" role="listitem" title="Google Analytics" aria-label="Google Analytics"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#ap-ga"/></svg></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section id="quienes-somos" class="h-sec h-sec--line">
+    <div class="h-wrap">
+      <h2 class="h-title h-title--xl rv" style="max-width:18ch">Construimos lo que las marcas necesitan para avanzar.</h2>
+
+      <div class="h-about">
+        <div class="h-copy rv">
+          <p>LE STUDIO es un estudio independiente de estrategia, creatividad y tecnología.</p>
+          <p>Trabajamos con empresas y marcas que necesitan algo más que un proveedor: un equipo capaz de entender el problema, encontrar la oportunidad y convertirla en una solución.</p>
+          <p>Por eso no empezamos preguntando qué quieres publicar. Empezamos preguntando qué quieres conseguir. A partir de ahí, diseñamos la estrategia, construimos la solución y medimos lo que ocurre.</p>
+        </div>
+        <div class="h-copy rv">
+          <p><strong>No construimos un equipo enorme. Construimos el equipo adecuado para cada proyecto.</strong> Según lo que necesite cada marca, integramos a los especialistas de cada disciplina, siempre bajo la misma dirección y el mismo criterio.</p>
+          <p class="h-sign">Pensamos. Diseñamos. Construimos. Hacemos crecer.</p>
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO (preview con auto-scroll) -->
+  <section id="portafolio" class="h-sec h-sec--line dd-sec">
+    <div class="dd-wrap">
+      <div class="dd-sech dd-sech--proj">
+        <h2 class="dd-h2">Proyectos <button type="button" class="dd-all" onclick="showPortfolioPage()">Ver todos <i>→</i></button></h2>
+        <span class="small" id="portfolio-home-count"></span>
+      </div>
+      <div id="portfolio-home-grid" class="dd-projects"><!--prerender:start-->
+        <a href="/proyectos/legacy-podcast/" class="proj">
+          <div class="dd-ph"><span class="proj-logo"><img src="/assets/badge-legacy.png" alt="Legacy World" loading="lazy"></span></div>
+          <div class="cap"><h3>Legacy World</h3><span>Content Production · Web &amp; Digital Development · Social Media</span></div>
+        </a>
+        <a href="/proyectos/decoplant-branding/" class="proj">
+          <div class="dd-ph"><span class="proj-logo"><img src="/assets/badge-decoplant.png" alt="Decoplant" loading="lazy"></span></div>
+          <div class="cap"><h3>Decoplant</h3><span>Brand &amp; Design</span></div>
+        </a>
+        <a href="/proyectos/mds-redes/" class="proj">
+          <div class="dd-ph"><span class="proj-logo"><img src="/assets/badge-mds.png" alt="Inversiones MDS" loading="lazy"></span></div>
+          <div class="cap"><h3>Inversiones MDS</h3><span>Social Media · Content Production</span></div>
+        </a>
+        <a href="/proyectos/pizzi-redes/" class="proj">
+          <div class="dd-ph"><img src="/assets/proj-pizzi.webp" alt="Pizzi" loading="lazy"></div>
+          <div class="cap"><h3>Pizzi</h3><span>Social Media</span></div>
+        </a>
+        <a href="/proyectos/rdr-identidad/" class="proj">
+          <div class="dd-ph"><span class="proj-logo"><img src="/assets/badge-rdr.png" alt="Multiservicios RDR" loading="lazy"></span></div>
+          <div class="cap"><h3>Multiservicios RDR</h3><span>Brand &amp; Design</span></div>
+        </a>
+        <a href="/proyectos/tecnoclean-identidad/" class="proj">
+          <div class="dd-ph"><span class="proj-logo"><img src="/assets/badge-tecnoclean.png" alt="Corporación Tecnoclean" loading="lazy"></span></div>
+          <div class="cap"><h3>Corporación Tecnoclean</h3><span>Brand &amp; Design</span></div>
+        </a><!--prerender:end--></div>
+    </div>
+  </section>
+
   <!-- TESTIMONIOS -->
-  <section id="resenas" class="h-sec h-sec--line" style="overflow:hidden">
-    <div class="h-wrap tm-head">
-      <h2 class="h-title">Testimonios</h2>
-      <p class="tm-sub">Lo que dicen quienes ya trabajaron con nosotros</p>
+  <section class="h-sec h-sec--line" style="overflow:hidden">
+    <div class="h-wrap">
+      <h2 class="h-title rv" style="max-width:18ch;margin-bottom:56px">Lo que dicen quienes ya trabajaron con nosotros</h2>
     </div>
     <div id="testimonials-static-grid" class="h-wrap grid md:grid-cols-2 lg:grid-cols-4 gap-5"><!--prerender:start-->
       <div class="glass rounded-2xl p-8 flex flex-col ">
@@ -557,39 +602,22 @@
 
   <!-- CTA FINAL / FOOTER -->
   <footer id="contacto" class="h-footer">
-    <div class="rd-cta">
-      <div class="rd-cta-wrap">
-        <p class="rd-kicker"><i class="x"></i> Contacto</p>
-        <h2 class="rd-cta-title">¿Qué quieres <span>construir?</span></h2>
-        <div class="rd-cta-grid">
-          <div class="rd-cta-side">
-            <p class="rd-cta-lead">Cuéntanos qué quieres conseguir. Te respondemos con el siguiente paso en menos de 24 horas.</p>
-            <dl class="rd-contact">
-              <div><dt>Email</dt><dd><a href="mailto:info@lestudio-crea.com">info@lestudio-crea.com</a></dd></div>
-              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">Escríbenos ahora</a></dd></div>
-              <div><dt>Teléfono</dt><dd><a class="js-phone-link" href="tel:+34662490547">+34 662 490 547</a></dd></div>
-              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener" class="ft-link">@lestudio_crea</a></dd></div>
-            </dl>
-          </div>
-          <form id="rd-form" class="rd-form" novalidate>
-            <label class="rd-f"><span>Tu nombre *</span><input type="text" id="rd-name" autocomplete="name" required></label>
-            <label class="rd-f"><span>Email *</span><input type="email" id="rd-email" autocomplete="email" required></label>
-            <label class="rd-f"><span>Teléfono</span><input type="tel" id="rd-phone" autocomplete="tel"></label>
-            <label class="rd-f"><span>Empresa</span><input type="text" id="rd-company" autocomplete="organization"></label>
-            <label class="rd-f rd-f--full"><span>Cuéntanos tu proyecto *</span><textarea id="rd-message" rows="3" required></textarea></label>
-            <input type="text" id="rd-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
-            <label class="rd-terms"><input type="checkbox" id="rd-terms"> <span>Acepto la <a href="privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
-            <p id="rd-msg" class="rd-msg" role="alert" aria-live="polite" hidden></p>
-            <button type="submit" id="rd-send" class="rd-send">Enviar mensaje <i class="x"></i></button>
-          </form>
+    <div class="h-cta">
+      <div class="h-wrap" style="text-align:center">
+        <h2 class="h-title h-title--xl rv" style="margin-inline:auto;max-width:14ch">¿Qué quieres construir?</h2>
+        <p class="h-lead rv" style="margin:24px auto 0">Cuéntanos qué quieres conseguir, qué quieres mejorar o qué está bloqueando el crecimiento de tu negocio. Analizamos el proyecto y te proponemos el siguiente paso.</p>
+        <div class="h-hero-ctas rv">
+          <button onclick="openContactForm('', null, 'audit')" class="btn-primary btn-lg" data-cta="audit">Reservar auditoría gratuita</button>
+          <a href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." class="js-whatsapp-link btn-ghost btn-lg" target="_blank" rel="noopener">Hablar por WhatsApp</a>
         </div>
+        <p class="h-hero-note" style="margin-top:20px">¿Prefieres hablar? Llámanos al <a class="js-phone-link underline underline-offset-4" href="tel:+34662490547">+34 662 490 547</a></p>
       </div>
     </div>
     <div class="ft">
       <div class="ft-wrap">
         <div class="ft-top">
           <div class="ft-brand">
-            <span class="logo-mask rd-stack" style="--logo:url(/assets/logo-stacked.png)"><img src="assets/logo-stacked.png" alt="LE STUDIO" width="782" height="335" /></span>
+            <span class="logo-mask" style="--logo:url(/assets/logo-white.png)"><img src="assets/logo-white.png" alt="LE STUDIO" class="h-8 w-auto" /></span>
             <p>Estrategia, diseño, contenido, desarrollo e IA en un solo equipo, para marcas en España y Venezuela.</p>
             <div class="ft-mail">
               <p>Hablemos</p>
@@ -600,13 +628,12 @@
             <a href="social-media/">Social Media</a><a href="content-production/">Content Production</a><a href="brand-design/">Brand &amp; Design</a><a href="web-development/">Web &amp; Digital Development</a><a href="growth-marketing/">Growth &amp; Marketing</a><a href="ai-automation/">AI &amp; Automation</a>
           </nav>
           <nav class="ft-col" aria-label="Estudio"><h3>Estudio</h3>
-            <a href="index.html#clientes">Clientes</a><a href="index.html#portafolio">Proyectos</a><a href="index.html#faq">Preguntas</a><a href="hosteleria/">Hostelería y comercio local</a>
+            <a href="index.html#quienes-somos">Quiénes somos</a><a href="index.html#portafolio">Trabajo seleccionado</a><a href="index.html#faq">Preguntas</a><a href="hosteleria/">Hostelería y comercio local</a>
           </nav>
           <nav class="ft-col" aria-label="Contacto y legal"><h3>Contacto</h3>
             <a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener" class="ft-link">Instagram</a><a class="js-call-reveal" href="tel:+34662490547">Llamar</a><a href="privacidad/">Privacidad</a>
           </nav>
         </div>
-        <span class="ft-logo logo-mask" style="--logo:url(/assets/logo-white.png)" aria-hidden="true"><img src="assets/logo-white.png" alt="" width="1105" height="147" loading="lazy"></span>
         <div class="ft-bottom">
           <p>© 2026 LE STUDIO. Todos los derechos reservados.</p>
           <p>España · Venezuela</p>
@@ -811,7 +838,7 @@
       <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M5 1L1 5L5 9M1 5H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Volver al inicio
     </button>
-    <h1 class="font-display text-4xl md:text-5xl mb-5">Proyectos</h1>
+    <h1 class="font-display text-4xl md:text-5xl mb-5">Trabajo seleccionado</h1>
     <p class="text-white/60 leading-relaxed max-w-xl mb-8">Una selección de proyectos en los que estrategia, creatividad y tecnología trabajan juntas.</p>
     <div id="portfolio-filters" class="fbar"></div>
     <div id="portfolio-gallery-grid" class="plist"></div>
@@ -983,11 +1010,9 @@
 
 <script src="assets/config.js?v=1"></script>
 <script src="assets/app.js?v=17" defer></script>
-<script src="assets/i18n.js?v=16" defer></script>
-<script src="assets/leadpop.js?v=2" defer></script>
+<script src="assets/i18n.js?v=15" defer></script>
+<script src="assets/intro.js?v=4" defer></script>
+<script src="assets/leadpop.js?v=1" defer></script>
 <script src="assets/progress.js?v=1" defer></script>
-<script src="assets/ddx.js?v=3" defer></script>
-<script src="assets/rd.js?v=1" defer></script>
-<script src="assets/h.js?v=1" defer></script>
 </body>
 </html>
