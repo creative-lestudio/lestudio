@@ -634,8 +634,17 @@
     const grid = document.getElementById('portfolio-home-grid');
     if(!grid) return;
     const all = getUniqueClientEntries();
-    const shown = all.slice(0, 6);
-    grid.innerHTML = shown.map(portfolioTileHTML).join('');
+    // Orden editorial: primero los proyectos prioritarios con portada real
+    const order = ['pizzi', 'legacy', 'decoplant', 'mds', 'rdr', 'tecnoclean', 'urbantex'];
+    const picked = order.map(b => all.find(e => e.badge === b)).filter(Boolean);
+    const shown = picked.slice(0, 5).map(portfolioTileHTML);
+    // Venezuela Food: web real de LE STUDIO (captura existente), enlaza a la demo publicada
+    shown.splice(4, 0, `
+        <a href="https://creative-lestudio.github.io/venezuela-food/" class="proj" target="_blank" rel="noopener">
+          <div class="dd-ph"><img src="/assets/web-venezuelafood.jpg" alt="Venezuela Food" loading="lazy" /></div>
+          <div class="cap"><h3>Venezuela Food</h3><span>Web &amp; Digital Development</span></div>
+        </a>`);
+    grid.innerHTML = shown.join('');
     const cnt = document.getElementById('portfolio-home-count');
     if(cnt) cnt.textContent = '(' + all.length + ')';
   }
