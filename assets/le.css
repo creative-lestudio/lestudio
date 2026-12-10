@@ -1,7 +1,7 @@
 /* LE STUDIO · sistema editorial
    Azul #032A67 · Off-white #FEFEFE · Negro #000 · Naranja #E8520E (solo acentos) */
 :root{
-  --le-blue:#032A67; --le-paper:#FEFEFE; --le-black:#000; --le-accent:#E8520E;
+  --le-blue:#032A67; --le-bg:#000; --le-paper:#FEFEFE; --le-black:#000; --le-accent:#E8520E;
   --le-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --le-m:clamp(16px,2.2vw,32px);            /* margen lateral */
   --le-gap:clamp(10px,1vw,16px);            /* separacion entre imagenes */
@@ -11,10 +11,10 @@
 }
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html[data-theme="dark"]{--ink:254 254 254;--paper:3 42 103}
-body{background:var(--le-blue);font-family:var(--le-font)}
+html[data-theme="dark"]{--ink:254 254 254;--paper:0 0 0}
+body{background:var(--le-bg);font-family:var(--le-font)}
 #site-header,#nav-dock,#clientes,#diagnostico{display:none!important}
-#home-view{background:var(--le-blue);color:var(--le-paper);font-family:var(--le-font);font-weight:300}
+#home-view{background:var(--le-bg);color:var(--le-paper);font-family:var(--le-font);font-weight:300}
 #home-view h1,#home-view h2,#home-view h3{font-family:var(--le-font)}
 .logo-mask{background:currentColor}
 .logo-mask img{opacity:0;display:block}
@@ -32,7 +32,7 @@ body{background:var(--le-blue);font-family:var(--le-font)}
 .le-nav-l a:hover::after,.le-nav-r>a:hover::after,.le-nav a.is-active::after{transform:scaleX(1)}
 .le-logo{display:block;width:84px;line-height:0;opacity:0;pointer-events:none;transition:opacity var(--le-t)}
 .le-nav.on .le-logo{opacity:1;pointer-events:auto}
-.le-nav.on[data-tone="dark"]{background:var(--le-blue)}.le-nav.on[data-tone="light"]{background:var(--le-paper)}.le-nav.on[data-tone="black"]{background:var(--le-black)}
+.le-nav.on[data-tone="dark"]{background:var(--le-bg)}.le-nav.on[data-tone="light"]{background:var(--le-paper)}.le-nav.on[data-tone="black"]{background:var(--le-black)}
 .le-logo .logo-mask{display:block;width:100%}.le-logo .logo-mask img{width:100%;height:auto}
 .le-lang{display:inline-flex;gap:2px;font-size:.8rem}
 .le-lang button{background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;opacity:.55;padding:2px 5px!important;font:inherit;font-weight:300;cursor:pointer;min-height:0!important;height:auto!important;border-radius:0!important}
@@ -42,7 +42,7 @@ body{background:var(--le-blue);font-family:var(--le-font)}
 .le-burger span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform var(--le-t) var(--le-ease),top var(--le-t) var(--le-ease)}
 .le-burger span:first-child{top:18px}.le-burger span:last-child{top:26px}
 .le-nav.open .le-burger span:first-child{top:22px;transform:rotate(45deg)}.le-nav.open .le-burger span:last-child{top:22px;transform:rotate(-45deg)}
-.le-panel{position:fixed;inset:64px 0 0 0;background:var(--le-blue);color:var(--le-paper);padding:32px var(--le-m);display:flex;flex-direction:column;gap:6px}
+.le-panel{position:fixed;inset:64px 0 0 0;background:var(--le-bg);color:var(--le-paper);padding:32px var(--le-m);display:flex;flex-direction:column;gap:6px}
 .le-panel[hidden]{display:none}
 .le-panel a{color:inherit;text-decoration:none;font-size:clamp(2.4rem,11vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1.05;text-transform:none}
 .le-panel .le-lang{margin-top:auto;font-size:1rem}
@@ -55,7 +55,7 @@ body{background:var(--le-blue);font-family:var(--le-font)}
 }
 
 /* ---------- 01 Presentación ---------- */
-.le-hero{position:relative;min-height:100svh;padding:0 var(--le-m);background:var(--le-blue);color:var(--le-paper);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--le-gap)}
+.le-hero{position:relative;min-height:100svh;padding:0 var(--le-m);background:var(--le-bg);color:var(--le-paper);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:var(--le-gap)}
 .le-biglogo{grid-column:1/-1;grid-row:1;align-self:start;margin-top:clamp(84px,12vh,130px);width:min(100%,66vw);display:block;color:var(--le-paper)}
 .le-biglogo .logo-mask{display:block;width:100%}.le-biglogo .logo-mask img{width:100%;height:auto}
 .le-meta{grid-column:2;grid-row:1;justify-self:start;margin:clamp(84px,12vh,130px) 0 0;font-size:clamp(.95rem,1.15vw,1.15rem);line-height:1.35;letter-spacing:-.01em;position:absolute;right:var(--le-m);text-align:right;top:0}
@@ -81,7 +81,7 @@ body{background:var(--le-blue);font-family:var(--le-font)}
 @media(max-width:900px){.le-what{grid-template-columns:1fr;row-gap:40px}}
 
 /* ---------- 03 Proyectos ---------- */
-.le-proj{background:var(--le-blue);color:var(--le-paper);padding:var(--le-sec) var(--le-m) 0}
+.le-proj{background:var(--le-bg);color:var(--le-paper);padding:var(--le-sec) var(--le-m) 0}
 .le-sech{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,4vw,56px)}
 .le-sech h2,.le-sech>span{margin:0;font-weight:700;font-size:clamp(3rem,9vw,10rem);line-height:.9;letter-spacing:-.05em;color:var(--le-paper)}
 .le-sech>span{font-weight:300}
@@ -101,7 +101,7 @@ body{background:var(--le-blue);font-family:var(--le-font)}
 @media(max-width:600px){#portafolio #portfolio-home-grid{grid-template-columns:1fr!important}.le-sech{align-items:flex-start}}
 
 /* ---------- Clientes (estático) ---------- */
-.le-clients{background:var(--le-blue);color:var(--le-paper);padding:0 var(--le-m) var(--le-sec);border-top:1px solid rgb(254 254 254/.25);padding-top:clamp(28px,3vw,44px)}
+.le-clients{background:var(--le-bg);color:var(--le-paper);padding:0 var(--le-m) var(--le-sec);border-top:1px solid rgb(254 254 254/.25);padding-top:clamp(28px,3vw,44px)}
 .le-clients h2{margin:0 0 clamp(24px,3vw,40px);font-weight:300;font-size:clamp(.9rem,1.1vw,1.05rem);text-transform:uppercase;letter-spacing:.02em}
 .le-clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(22px,3vw,48px) var(--le-gap);align-items:center}
 .le-clients li{display:flex;justify-content:center;align-items:center;height:clamp(34px,4vw,56px);color:var(--le-paper);opacity:.85}
@@ -137,7 +137,7 @@ html.le-js .le-r.in{opacity:1;transform:none}
 /* =====================================================
    Páginas interiores (body.le)
    ===================================================== */
-body.le{background:var(--le-blue);color:var(--le-paper);font-family:var(--le-font);font-weight:300}
+body.le{background:var(--le-bg);color:var(--le-paper);font-family:var(--le-font);font-weight:300}
 body.le #site-header,body.le #nav-dock{display:none!important}
 body.le main{padding-top:64px}
 body.le h1,body.le h2,body.le h3{font-family:var(--le-font)}
@@ -213,8 +213,10 @@ body.le .btn-primary:not(.le-x){background:var(--le-paper)!important;color:var(-
 body.le a.btn-ghost{border-color:rgb(254 254 254/.5)}
 body.le::before,body.le::after,body.le .h-glow{display:none!important;background:none!important}
 body.le{background-image:none!important}
-html:has(body.le){background:var(--le-blue)}
+html:has(body.le){background:var(--le-bg)}
 body.le .js-whatsapp-link:not(.ft-link),body.le a[href^="https://wa.me"]:not(.ft-link){background:var(--le-paper)!important;color:var(--le-blue)!important;box-shadow:none!important;-webkit-text-fill-color:var(--le-blue)!important}
 body.le a[href*="instagram.com/lestudio"]:not(.ft-link):not(.icon-btn){background:none!important;box-shadow:none!important;color:inherit!important}
 .le-sech h1{margin:0;font-weight:700;font-size:clamp(3rem,9vw,10rem);line-height:.9;letter-spacing:-.05em;color:var(--le-paper)}
 body.le .js-whatsapp-link:not(.ft-link),body.le a[href^="https://wa.me"]:not(.ft-link){background-image:none!important;border:0!important}
+body.le a.sv-btn,body.le a.btn-primary.sv-btn,body.le a.js-whatsapp-link.btn-primary{background:var(--le-paper)!important;background-image:none!important;color:var(--le-blue)!important;-webkit-text-fill-color:var(--le-blue)!important;box-shadow:none!important;border:0!important}
+body.le .js-whatsapp-link.btn-primary:not(.icon-btn):not(.ft-link):not(.dock-btn),body.le a[href^="https://wa.me"].btn-primary:not(.icon-btn):not(.ft-link){background:var(--le-paper)!important;background-image:none!important;color:var(--le-blue)!important;-webkit-text-fill-color:var(--le-blue)!important}
