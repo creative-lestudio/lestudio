@@ -579,7 +579,12 @@
 
   // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
   const portfolioCovers = {
-    pizzi: "/assets/proj-pizzi.webp"
+    pizzi: "/assets/proj-pizzi.webp",
+    legacy: "/assets/proj-legacy.webp",
+    tecnoclean: "/assets/proj-tecnoclean.webp",
+    decoplant: "/assets/brand-decoplant.jpg",
+    rdr: "/assets/brand-rdr.jpg",
+    mds: "/assets/reel-mds-1.jpg"
   };
   // Tarjeta de la portada: foto vertical + nombre y servicios debajo
   function portfolioTileHTML(entry){
@@ -631,7 +636,7 @@
     const shown = all.slice(0, 6);
     grid.innerHTML = shown.map(portfolioTileHTML).join('');
     const cnt = document.getElementById('portfolio-home-count');
-    if(cnt) cnt.textContent = shown.length + ' ' + t2('de', 'of') + ' ' + all.length;
+    if(cnt) cnt.textContent = '(' + all.length + ')';
   }
   renderHomePortfolio();
 
