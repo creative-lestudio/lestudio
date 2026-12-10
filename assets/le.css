@@ -107,7 +107,7 @@ body{background:var(--le-bg);font-family:var(--le-font)}
 #portafolio #portfolio-home-grid .proj .cap span{display:block;text-align:left!important;margin-top:2px;font-weight:300;font-size:clamp(.85rem,1vw,1rem);color:rgb(254 254 254/.65);letter-spacing:-.01em}
 #portafolio #portfolio-home-grid .proj:hover .cap h3{color:var(--le-accent)}
 .le-more{padding:clamp(72px,10vw,150px) 0 var(--le-sec);text-align:center;color:var(--le-paper)}
-@media(max-width:800px){#portafolio #portfolio-home-grid{grid-template-columns:1fr!important;gap:48px!important}#portafolio #portfolio-home-grid .proj{grid-column:1/-1!important;margin-top:0!important}#portafolio #portfolio-home-grid .proj:nth-child(even){width:84%;justify-self:end}}
+@media(max-width:600px){#portafolio #portfolio-home-grid{grid-template-columns:1fr!important;gap:48px!important}#portafolio #portfolio-home-grid .proj{grid-column:1/-1!important;margin-top:0!important}#portafolio #portfolio-home-grid .proj:nth-child(even){width:84%;justify-self:end}}
 
 /* ---------- Clientes (estático) ---------- */
 .le-clients{background:var(--le-bg);color:var(--le-paper);padding:0 var(--le-m) var(--le-sec);border-top:1px solid rgb(254 254 254/.25);padding-top:clamp(28px,3vw,44px)}
