@@ -581,7 +581,8 @@
   const portfolioCovers = {
     pizzi: "/assets/proj-pizzi.webp",
     legacy: "/assets/proj-legacy.webp",
-    tecnoclean: "/assets/proj-tecnoclean.webp",
+    tecnoclean: "/assets/brand-tecnoclean.jpg",
+    urbantex: "/assets/reel-urbantex-1.jpg",
     decoplant: "/assets/brand-decoplant.jpg",
     rdr: "/assets/brand-rdr.jpg",
     mds: "/assets/reel-mds-1.jpg"

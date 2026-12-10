@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head>
+<html lang="en" data-theme="dark" class="le-js"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
-<meta name="theme-color" content="#021024">
+<script>document.documentElement.setAttribute("data-theme","dark")</script>
+<meta name="theme-color" content="#032A67">
 <title>Web de pedidos, redes y fidelización para restaurantes y comercios | LE STUDIO</title>
 <meta name="description" content="Creamos la web de pedidos, gestionamos las redes y montamos la tarjeta de sellos digital de tu restaurante o comercio local en España y Venezuela. Empieza con una auditoría gratuita de 30 minutos.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,8 +26,21 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lestudio-crea.com/"},{"@type":"ListItem","position":2,"name":"Hospitality and local business","item":"https://lestudio-crea.com/en/hosteleria/"}]}</script>
 <link rel="stylesheet" href="/assets/styles.css?v=22">
 <link rel="stylesheet" href="/assets/tailwind.css?v=5">
+<link rel="stylesheet" href="/assets/le.css?v=2">
 </head>
-<body class="antialiased">
+<body class="le antialiased">
+<header class="le-nav on" id="le-nav" data-tone="dark">
+  <nav class="le-nav-in" aria-label="Principal">
+    <div class="le-nav-l"><a href="/en/proyectos/" data-s="proyectos">Work</a><a href="/en/servicios/" data-s="servicios">Services</a></div>
+    <a href="/en/" class="le-logo" id="le-logo" aria-label="LE STUDIO, inicio"><span class="logo-mask" style="--logo:url(/assets/logo-white.png)"><img src="/assets/logo-white.png" alt="LE STUDIO" width="900" height="392"></span></a>
+    <div class="le-nav-r"><a href="/en/estudio/" data-s="estudio">Studio</a><a href="#contacto" data-s="contacto">Contact</a><div class="lang-switch le-lang" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div></div>
+    <button class="le-burger" id="le-burger" aria-label="Open menu" aria-expanded="false" aria-controls="le-panel"><span></span><span></span></button>
+  </nav>
+  <div class="le-panel" id="le-panel" hidden="">
+    <a href="/en/proyectos/">Work</a><a href="/en/servicios/">Services</a><a href="/en/estudio/">Studio</a><a href="#contacto">Contact</a>
+    <div class="lang-switch le-lang" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div>
+  </div>
+</header>
 
 <header id="site-header" class="sticky top-0 z-50 backdrop-blur-xl bg-[#021024]/70 border-b border-white/10">
   <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
@@ -211,46 +224,19 @@
 </main>
 
 <!-- CTA FINAL / FOOTER -->
-  <footer id="contacto" class="border-t border-white/10">
-    <div class="max-w-4xl mx-auto px-6 md:px-10 py-24 md:py-32 text-center">
-      <h2 class="font-display text-4xl md:text-5xl mb-6">What do you want to build?</h2>
-      <p class="text-white/60 max-w-xl mx-auto mb-10 leading-relaxed">Tell us what you want to achieve, what you want to improve or what's blocking your business's growth. We'll analyze the project and propose the next step.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <button onclick="openContactForm('', null, 'audit')" class="btn-primary w-full sm:w-auto text-center font-semibold px-8 py-3.5 rounded-full" data-cta="audit">Book a free audit →</button>
-        <a href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." class="js-whatsapp-link btn-ghost w-full sm:w-auto text-center font-semibold px-8 py-3.5 rounded-full inline-flex items-center justify-center gap-2" target="_blank" rel="noopener">
-          Chat on WhatsApp →
-        </a>
-      </div>
-      <p class="h-hero-note" style="margin-top:20px">Prefer to talk? Call us on <a class="js-phone-link underline underline-offset-4" href="tel:+34662490547">+34 662 490 547</a></p>
+  <footer id="contacto" class="le-foot" data-tone="black">
+    <div class="le-cta">
+      <h2 class="le-big le-r">Your next big idea starts here.</h2>
+      <a class="le-mail le-r" href="mailto:info@lestudio-crea.com">info@lestudio-crea.com <i aria-hidden="true">↗</i></a>
+      <p class="le-cta-sub le-r"><button type="button" onclick="openContactForm('', null, 'quote')">Send a message</button><a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">WhatsApp</a></p>
     </div>
-    <div class="ft">
-      <div class="ft-wrap">
-        <div class="ft-top">
-          <div class="ft-brand">
-            <span class="logo-mask" style="--logo:url(/assets/logo-white.png)"><img src="/assets/logo-white.png" alt="LE STUDIO" class="h-8 w-auto"></span>
-            <p>Strategy, design, content, development and AI in one team, for brands in Spain and Venezuela.</p>
-            <div class="ft-mail">
-              <p>Let's talk</p>
-              <a href="mailto:info@lestudio-crea.com" class="ft-email font-display">info@lestudio-crea.com <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <nav class="ft-col" aria-label="Services"><h3>Services</h3>
-            <a href="/en/social-media/">Social Media</a><a href="/en/content-production/">Content Production</a><a href="/en/brand-design/">Brand &amp; Design</a><a href="/en/web-development/">Web &amp; Digital Development</a><a href="/en/growth-marketing/">Growth &amp; Marketing</a><a href="/en/ai-automation/">AI &amp; Automation</a>
-          </nav>
-          <nav class="ft-col" aria-label="Estudio"><h3>Estudio</h3>
-            <a href="/en/#quienes-somos">About us</a><a href="/en/#portafolio">Selected work</a><a href="/en/#faq">Questions</a><a href="/en/hosteleria/">Hospitality and local business</a>
-          </nav>
-          <nav class="ft-col" aria-label="Contact and legal"><h3>Contact</h3>
-            <a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener" class="ft-link">Instagram</a><a class="js-call-reveal" href="tel:+34662490547">Call</a><a href="/en/privacidad/">Privacy</a>
-          </nav>
-        </div>
-        <div class="ft-bottom">
-          <p>© 2026 LE STUDIO. All rights reserved.</p>
-          <p>Spain · Venezuela</p>
-        </div>
-      </div>
+    <div class="le-cols le-r">
+      <nav aria-label="Menu"><h3>Menu</h3><a href="/en/proyectos/">Work</a><a href="/en/servicios/">Services</a><a href="/en/estudio/">Studio</a><a href="#contacto">Contact</a></nav>
+      <nav aria-label="Services"><h3>Services</h3><a href="/en/brand-design/">Brand &amp; Design</a><a href="/en/social-media/">Social Media</a><a href="/en/content-production/">Content Production</a><a href="/en/web-development/">Web &amp; Digital Development</a><a href="/en/growth-marketing/">Growth &amp; Marketing</a><a href="/en/ai-automation/">AI &amp; Automation</a></nav>
+      <nav aria-label="Social"><h3>Social</h3><a class="ft-link" href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener">Instagram</a><a class="js-call-reveal ft-link" href="tel:+34662490547">Phone</a></nav>
     </div>
-
+    <span class="le-foot-logo logo-mask" style="--logo:url(/assets/logo-white.png)" aria-hidden="true"><img src="/assets/logo-white.png" alt="" width="900" height="392" loading="lazy"></span>
+    <div class="le-bottom"><p>© 2026 LE STUDIO.</p><a href="/en/privacidad/">Privacy policy</a><p>Valencia, Spain</p></div>
   </footer>
 
 <!-- ===================== CUSTOM PLAN MODAL ===================== -->
@@ -356,5 +342,6 @@
 <script src="/assets/config.js?v=1"></script>
 <script src="/assets/app.js?v=17" defer=""></script>
 <script src="/assets/i18n.js?v=15" defer=""></script>
+<script src="/assets/le.js?v=2" defer=""></script>
 
 </body></html>

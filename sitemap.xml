@@ -109,6 +109,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/content-production/"/>
   </url>
   <url>
+    <loc>https://lestudio-crea.com/estudio/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/estudio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/estudio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/estudio/"/>
+  </url>
+  <url>
+    <loc>https://lestudio-crea.com/en/estudio/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/estudio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/estudio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/estudio/"/>
+  </url>
+  <url>
     <loc>https://lestudio-crea.com/growth-marketing/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -431,6 +449,24 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/proyectos/winners-producto/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/proyectos/winners-producto/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/proyectos/winners-producto/"/>
+  </url>
+  <url>
+    <loc>https://lestudio-crea.com/servicios/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/servicios/"/>
+  </url>
+  <url>
+    <loc>https://lestudio-crea.com/en/servicios/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/servicios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/servicios/"/>
   </url>
   <url>
     <loc>https://lestudio-crea.com/social-media/</loc>

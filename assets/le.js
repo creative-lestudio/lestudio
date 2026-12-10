@@ -8,15 +8,17 @@
     secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)t=s.getAttribute('data-tone')});
     nav.setAttribute('data-tone',t);
     var hb=hero?hero.getBoundingClientRect().bottom:0;
-    nav.classList.toggle('on',hb<120);
+    nav.classList.toggle('on',hero?hb<120:true);
   }
   addEventListener('scroll',tone,{passive:true});addEventListener('resize',tone);tone();
   /* enlace activo */
   var links=[].slice.call(d.querySelectorAll('.le-nav-l a,.le-nav-r>a'));
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('data-s')===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id==='portafolio'?'proyectos':e.target.id;links.forEach(function(a){a.classList.toggle('is-active',a.getAttribute('data-s')===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
     ['servicios','portafolio','contacto'].forEach(function(id){var el=d.getElementById(id);el&&io.observe(el)});
   }
+  var path=location.pathname.replace(/^\/en\//,'/');
+  links.forEach(function(a){var k=a.getAttribute('data-s');if(k&&k!=='contacto'&&path.indexOf('/'+k+'/')===0){a.classList.add('is-active');a.setAttribute('aria-current','page')}});
   /* menu movil accesible */
   function setOpen(o){nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');panel.hidden=!o;d.documentElement.style.overflow=o?'hidden':''}
   burger&&burger.addEventListener('click',function(){setOpen(!nav.classList.contains('open'))});
