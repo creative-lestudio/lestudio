@@ -67,7 +67,7 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch(err){}
     const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', next === 'dark' ? '#000000' : '#f2f2f0');
+    if(meta) meta.setAttribute('content', next === 'dark' ? '#021024' : '#ffffff');
     trackEvent('theme_toggle', { theme: next });
   });
 
@@ -189,12 +189,7 @@
 
   // Sección "Han confiado en nosotros": dos carruseles grandes en sentidos opuestos, con el logo en blanco.
   function renderClientRows(){
-    const clientProjects = { mds:"mds-redes", legacy:"legacy-world-web", pizzi:"pizzi-redes", urbantex:"urbantex-identidad", rdr:"rdr-identidad", tecnoclean:"tecnoclean-identidad", decoplant:"decoplant-branding", hps:"hps-asesoria", synergy:"synergy-fichas", winners:"winners-producto" };
-    const tile = (c) => {
-      const inner = `<span class="logo-mask" style="--logo:url(${marqueeLogos[c.logo]})"><img src="${marqueeLogos[c.logo]}" alt="${c.name}" width="160" height="64" loading="lazy" decoding="async" /></span>`;
-      const pr = clientProjects[c.logo];
-      return pr ? `<a class="cl-tile cl-link" href="proyectos/${pr}/" draggable="false" aria-label="Ver proyecto de ${c.name}">${inner}</a>` : `<div class="cl-tile">${inner}</div>`;
-    };
+    const tile = (c) => `<div class="cl-tile"><span class="logo-mask" style="--logo:url(${marqueeLogos[c.logo]})"><img src="${marqueeLogos[c.logo]}" alt="${c.name}" width="160" height="64" loading="lazy" decoding="async" /></span></div>`;
     const half = Math.ceil(clients.length / 2);
     const rows = [clients.slice(0, half), clients.slice(half).concat(clients.slice(0, 1))];
     rows.forEach((row, i) => {
@@ -584,12 +579,7 @@
 
   // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
   const portfolioCovers = {
-    pizzi: "/assets/proj-pizzi.webp",
-    legacy: "/assets/proj-legacy.webp",
-    tecnoclean: "/assets/proj-tecnoclean.webp",
-    decoplant: "/assets/brand-decoplant.jpg",
-    rdr: "/assets/brand-rdr.jpg",
-    mds: "/assets/reel-mds-1.jpg"
+    pizzi: "/assets/proj-pizzi.webp"
   };
   // Tarjeta de la portada: foto vertical + nombre y servicios debajo
   function portfolioTileHTML(entry){
@@ -619,11 +609,26 @@
     filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paintPortfolio(filterEl, listEl, b.dataset.f); };
   }
 
+  // Imagen flotante que sigue al cursor sobre cada fila (solo con ratón)
+  (function(){
+    if(!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    let fl = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const loop = () => { x += (tx - x) * .16; y += (ty - y) * .16; fl.style.transform = 'translate(' + x + 'px,' + y + 'px)'; raf = requestAnimationFrame(loop); };
+    document.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY - 110; });
+    document.addEventListener('mouseover', (e) => {
+      const row = e.target.closest && e.target.closest('.prow');
+      if(!row){ if(fl) fl.classList.remove('show'); cancelAnimationFrame(raf); return; }
+      if(!fl){ fl = document.createElement('div'); fl.className = 'pfloat'; fl.setAttribute('aria-hidden', 'true'); fl.innerHTML = '<img alt="">'; document.body.appendChild(fl); }
+      fl.querySelector('img').src = row.dataset.img; fl.classList.add('show');
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    });
+  })();
+
   function renderHomePortfolio(){
     const grid = document.getElementById('portfolio-home-grid');
     if(!grid) return;
     const all = getUniqueClientEntries();
-    const shown = all.slice(0, 12);
+    const shown = all.slice(0, 6);
     grid.innerHTML = shown.map(portfolioTileHTML).join('');
     const cnt = document.getElementById('portfolio-home-count');
     if(cnt) cnt.textContent = shown.length + ' ' + t2('de', 'of') + ' ' + all.length;
@@ -2211,7 +2216,7 @@
 
     paintPortfolio(document.getElementById('portfolio-filters'), document.getElementById('portfolio-gallery-grid'), 'Todos');
 
-    document.title = 'Proyectos — LE STUDIO';
+    document.title = 'Trabajo seleccionado — LE STUDIO';
     window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
     if(location.hash.slice(1) !== 'portafolio'){
       history.pushState({portfolio: true}, '', '#portafolio');

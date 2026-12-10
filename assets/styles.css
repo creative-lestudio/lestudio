@@ -39,7 +39,7 @@
   }
   /* ---------- Tema claro: fondo blanco y letras azules ---------- */
   html[data-theme="light"]{
-    --ink: 14 14 14;
+    --ink: 5 38 89;
     --paper: 255 255 255;
     --sh: 5 38 89;
     --shk: .24;
@@ -533,7 +533,7 @@
   html.intro-on{ overflow:hidden; }
   html.intro-on .hero-in{ animation-play-state:paused; }
   #intro{ display:none; position:fixed; inset:0; z-index:300; overflow:hidden; opacity:1; transition:opacity .8s ease;
-    background:#000; }
+    background:linear-gradient(135deg,#021024 0%,#052659 55%,#011638 100%); }
   html.intro-on #intro{ display:block; }
   #intro.out{ opacity:0; pointer-events:none; }
   .intro-glow{ position:absolute; left:50%; top:50%; width:min(1100px,140vw); aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(closest-side, rgba(40,110,230,.34), transparent 70%); pointer-events:none; }
@@ -1040,56 +1040,3 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 .hx-stage{ max-width:560px; }
 .hx-title{ font-size:clamp(2.5rem,5vw,5.4rem); }
 @media (max-width:900px){ .hx-wrap{ grid-template-columns:1fr; } }
-
-/* ==========================================================================
-   Fondo sólido y superficies sólidas (sin degradados ni "liquid glass")
-   Oscuro: negro azulado #05070e · Claro: blanco roto
-   ========================================================================== */
-:root{
-  --paper:0 0 0; --page-bg:#000000; --page-glow-a:transparent; --page-glow-b:transparent;
-  --surface:#0d0d0d; --surface-2:#161616;
-  --header-bg:#000000; --menu-bg:#0d0d0d; --modal-bg:#0d0d0d;
-}
-html[data-theme="light"]{
-  --paper:242 242 240; --page-bg:#f2f2f0; --page-glow-a:transparent; --page-glow-b:transparent;
-  --surface:#ffffff; --surface-2:#fbfaf6;
-  --header-bg:#f6f4ee; --menu-bg:#ffffff; --modal-bg:#ffffff;
-}
-html{ background:var(--page-bg); }
-body{ background:var(--page-bg); background-attachment:scroll; }
-body::before,.h-glow,.hx-orb{ display:none !important; }
-.glass,.liquid-glass,.liquid-glass-menu,.ai-box,.h-card,.sv-card,.sv-step,.pf-card,.faq-item,.h-stat,.bb-item,.modal-overlay > .glass{
-  background:var(--surface) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
-}
-.hover-lift:hover,.pf-card:hover,.h-card:hover{ background:var(--surface-2) !important; }
-.modal-overlay{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(2,16,40,.8); }
-html[data-theme="light"] .modal-overlay{ background:rgba(5,38,89,.45); }
-.hx-svc a,.dd-pop,.vc-views{ -webkit-backdrop-filter:none; backdrop-filter:none; }
-/* Campos de formulario sólidos */
-.glass input:not([type=checkbox]):not([type=radio]),.glass textarea,.glass select,.modal-overlay input:not([type=checkbox]):not([type=radio]),.modal-overlay textarea,.modal-overlay select,.ai-input textarea{
-  background:var(--surface-2); }
-html:not([data-theme="light"]) .glass input:not([type=checkbox]):not([type=radio]),html:not([data-theme="light"]) .glass textarea,html:not([data-theme="light"]) .glass select,html:not([data-theme="light"]) .modal-overlay input:not([type=checkbox]):not([type=radio]),html:not([data-theme="light"]) .modal-overlay textarea,html:not([data-theme="light"]) .modal-overlay select{ background:#06306f; }
-
-/* Logotipo horizontal */
-#site-header .logo-mask img{ height:20px!important; width:auto!important; }
-@media (min-width:768px){ #site-header .logo-mask img{ height:24px!important; } }
-.ft-brand .logo-mask img{ height:22px!important; width:auto!important; }
-.ft-logo{ display:block; width:100%; margin-top:clamp(40px,6vw,90px); }
-.ft-logo img{ width:100%!important; height:auto!important; }
-
-/* Coherencia: botones y etiquetas de las páginas de servicio */
-.sv-btn, a.sv-btn{ background:rgb(var(--ink))!important; background-image:none!important; color:rgb(var(--paper))!important; box-shadow:none!important; border:0!important; }
-.sv-btn:hover{ background:#ff5a1f!important; color:#fff!important; }
-.sv-eyebrow{ text-transform:none!important; letter-spacing:.01em!important; font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif!important; font-size:14px!important; }
-.sv-eyebrow span{ background:#ff5a1f!important; }
-a.sv-btn.js-whatsapp-link:not(.icon-btn):not(.ft-link):not(.dock-btn), a.sv-btn[href^="https://wa.me"]:not(.icon-btn):not(.ft-link){ background:rgb(var(--ink))!important; background-image:none!important; color:rgb(var(--paper))!important; box-shadow:none!important; }
-a.sv-btn.js-whatsapp-link:not(.icon-btn):not(.ft-link):not(.dock-btn):hover, a.sv-btn[href^="https://wa.me"]:not(.icon-btn):not(.ft-link):hover{ background:#ff5a1f!important; color:#fff!important; box-shadow:none!important; }
-
-/* Cabecera plana, mínima (referencia: portafolios de autor) */
-#site-header{ top:0!important; width:100%!important; margin:0!important; border-radius:0!important; background:var(--page-bg)!important; border:0!important; box-shadow:none!important; backdrop-filter:none!important; }
-#site-header > div:first-child{ height:56px!important; max-width:none!important; padding-left:20px!important; padding-right:20px!important; }
-#site-header nav{ font-size:14px!important; font-weight:500; gap:22px!important; }
-#site-header .btn-primary, #site-header .btn-sm{ padding:9px 16px!important; font-size:14px!important; }
-#mobile-menu{ border-radius:0!important; }
-#site-header .logo-mask img{ height:17px!important; }
-@media (min-width:768px){ #site-header .logo-mask img{ height:19px!important; } }
