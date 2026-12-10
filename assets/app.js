@@ -565,25 +565,88 @@
     'Winners League Unimet': 'Más de 200 uniformes para toda la liga.'
   };
 
+  // Lista de proyectos en filas (estilo editorial): nombre grande, servicios y una línea de resumen.
   function portfolioCardHTML(entry){
+    const cat = entry.tags.join(' · ');
     return `
-        <button onclick="showProject('${entry.slug}')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="${portfolioBadges[entry.badge]}" alt="${entry.client}" loading="lazy" />
-          </div>
-          <div class="pf-body">
-            <h3 class="font-display">${entry.client}</h3>
-            <p class="pf-blurb">${clientBlurb[entry.client] || ''}</p>
-            <div class="pf-tags">${entry.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>
-            <span class="pf-cta">Ver caso <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </button>`;
+        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="prow" data-img="${portfolioBadges[entry.badge]}">
+          <img class="thumb" src="${portfolioBadges[entry.badge]}" alt="" loading="lazy" />
+          <h3><i class="x"></i><span>${entry.client}</span></h3>
+          <em class="cat">${cat}</em>
+          <span class="yr">${clientBlurb[entry.client] || ''}</span>
+        </a>`;
   }
+
+  // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
+  const portfolioCovers = {
+    pizzi: "/assets/proj-pizzi.webp",
+    legacy: "/assets/proj-legacy.webp",
+    tecnoclean: "/assets/brand-tecnoclean.jpg",
+    urbantex: "/assets/reel-urbantex-1.jpg",
+    decoplant: "/assets/brand-decoplant.jpg",
+    rdr: "/assets/brand-rdr.jpg",
+    mds: "/assets/reel-mds-1.jpg"
+  };
+  // Tarjeta de la portada: foto vertical + nombre y servicios debajo
+  function portfolioTileHTML(entry){
+    const cover = portfolioCovers[entry.badge];
+    const media = cover
+      ? `<img src="${cover}" alt="${entry.client}" loading="lazy" />`
+      : `<span class="proj-logo"><img src="${portfolioBadges[entry.badge]}" alt="${entry.client}" loading="lazy" /></span>`;
+    return `
+        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="proj">
+          <div class="dd-ph">${media}</div>
+          <div class="cap"><h3>${entry.client}</h3><span>${entry.tags.join(' · ')}</span></div>
+        </a>`;
+  }
+
+  // Filtros con contador + lista; sirve igual para la portada y para la página de portafolio.
+  function paintPortfolio(filterEl, listEl, active){
+    const entries = getUniqueClientEntries();
+    const tags = entries.reduce((acc, e) => { e.tags.forEach(t => { if(!acc.includes(t)) acc.push(t); }); return acc; }, []);
+    const filters = ['Todos'].concat(tags);
+    const countOf = (f) => f === 'Todos' ? entries.length : entries.filter(e => e.tags.includes(f)).length;
+    const n = countOf(active);
+    filterEl.innerHTML = '<div class="filters" role="group" aria-label="Filtrar proyectos">' +
+      filters.map(f => `<button type="button" class="chip${f === active ? ' on' : ''}" data-f="${f}" aria-pressed="${f === active}">${f}<sup>${countOf(f)}</sup></button>`).join('') +
+      '</div><p class="fcount small" aria-live="polite">' + n + ' ' + (n === 1 ? 'proyecto' : 'proyectos') + '</p>';
+    listEl.innerHTML = entries.filter(e => active === 'Todos' || e.tags.includes(active)).map(portfolioCardHTML).join('');
+    listEl.querySelectorAll('.prow').forEach((r, i) => { r.style.setProperty('--i', i); r.classList.add('show'); });
+    filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paintPortfolio(filterEl, listEl, b.dataset.f); };
+  }
+
+  // Imagen flotante que sigue al cursor sobre cada fila (solo con ratón)
+  (function(){
+    if(!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    let fl = null, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const loop = () => { x += (tx - x) * .16; y += (ty - y) * .16; fl.style.transform = 'translate(' + x + 'px,' + y + 'px)'; raf = requestAnimationFrame(loop); };
+    document.addEventListener('mousemove', (e) => { tx = e.clientX + 24; ty = e.clientY - 110; });
+    document.addEventListener('mouseover', (e) => {
+      const row = e.target.closest && e.target.closest('.prow');
+      if(!row){ if(fl) fl.classList.remove('show'); cancelAnimationFrame(raf); return; }
+      if(!fl){ fl = document.createElement('div'); fl.className = 'pfloat'; fl.setAttribute('aria-hidden', 'true'); fl.innerHTML = '<img alt="">'; document.body.appendChild(fl); }
+      fl.querySelector('img').src = row.dataset.img; fl.classList.add('show');
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    });
+  })();
 
   function renderHomePortfolio(){
     const grid = document.getElementById('portfolio-home-grid');
     if(!grid) return;
-    grid.innerHTML = getUniqueClientEntries().slice(0, 6).map(portfolioCardHTML).join('');
+    const all = getUniqueClientEntries();
+    // Orden editorial: primero los proyectos prioritarios con portada real
+    const order = ['pizzi', 'legacy', 'decoplant', 'mds', 'rdr', 'tecnoclean', 'urbantex'];
+    const picked = order.map(b => all.find(e => e.badge === b)).filter(Boolean);
+    const shown = picked.slice(0, 5).map(portfolioTileHTML);
+    // Venezuela Food: web real de LE STUDIO (captura existente), enlaza a la demo publicada
+    shown.splice(4, 0, `
+        <a href="https://creative-lestudio.github.io/venezuela-food/" class="proj" target="_blank" rel="noopener">
+          <div class="dd-ph"><img src="/assets/web-venezuelafood.jpg" alt="Venezuela Food" loading="lazy" /></div>
+          <div class="cap"><h3>Venezuela Food</h3><span>Web &amp; Digital Development</span></div>
+        </a>`);
+    grid.innerHTML = shown.join('');
+    const cnt = document.getElementById('portfolio-home-count');
+    if(cnt) cnt.textContent = '(' + all.length + ')';
   }
   renderHomePortfolio();
 
@@ -2166,16 +2229,7 @@
     closeMobile();
     closeDropdown();
 
-    const entries = getUniqueClientEntries();
-    const filters = ['Todos'].concat(entries.reduce((acc, e) => { e.tags.forEach(t => { if(!acc.includes(t)) acc.push(t); }); return acc; }, []));
-    const filterEl = document.getElementById('portfolio-filters');
-    const gridEl = document.getElementById('portfolio-gallery-grid');
-    const paint = (active) => {
-      filterEl.innerHTML = filters.map(f => `<button type="button" data-f="${f}" class="pf-chip${f === active ? ' is-active' : ''}">${f}</button>`).join('');
-      gridEl.innerHTML = entries.filter(e => active === 'Todos' || e.tags.includes(active)).map(portfolioCardHTML).join('');
-    };
-    filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paint(b.dataset.f); };
-    paint('Todos');
+    paintPortfolio(document.getElementById('portfolio-filters'), document.getElementById('portfolio-gallery-grid'), 'Todos');
 
     document.title = 'Trabajo seleccionado — LE STUDIO';
     window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
