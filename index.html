@@ -199,7 +199,7 @@
 <link rel="stylesheet" href="assets/styles.css?v=22">
 <link rel="stylesheet" href="assets/ddm.css?v=1">
 <link rel="stylesheet" href="assets/tailwind.css?v=5">
-<link rel="stylesheet" href="assets/le.css?v=5">
+<link rel="stylesheet" href="assets/le.css?v=7">
 <script>document.documentElement.setAttribute("data-theme","dark")</script>
 <script>try{if(!sessionStorage.getItem("intro_seen")&&!/[?&](nointro|utm_|gclid|fbclid)/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)!==0)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},16000)}}catch(e){}</script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
@@ -262,13 +262,13 @@
 <!-- ===================== NAV (liquid glass) ===================== -->
 <header class="le-nav" id="le-nav" data-tone="dark">
   <nav class="le-nav-in" aria-label="Principal">
-    <div class="le-nav-l"><a href="proyectos/" data-s="proyectos">Proyectos</a><a href="servicios/" data-s="servicios">Servicios</a></div>
+    <div class="le-nav-l"><a href="proyectos/" data-s="proyectos">Proyectos</a></div>
     <a href="./" class="le-logo" id="le-logo" aria-label="LE STUDIO, inicio"><span class="logo-mask" style="--logo:url(/assets/logo-white.png)"><img src="assets/logo-white.png" alt="LE STUDIO" width="900" height="392"></span></a>
-    <div class="le-nav-r"><a href="estudio/" data-s="estudio">Estudio</a><a href="#contacto" data-s="contacto">Contacto</a><div class="lang-switch le-lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+    <div class="le-nav-r"><a href="servicios/" data-s="servicios">Servicios</a><a href="#contacto" data-s="contacto">Contacto</a></div>
     <button class="le-burger" id="le-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="le-panel"><span></span><span></span></button>
   </nav>
   <div class="le-panel" id="le-panel" hidden>
-    <a href="proyectos/">Proyectos</a><a href="servicios/">Servicios</a><a href="estudio/">Estudio</a><a href="#contacto">Contacto</a>
+    <a href="proyectos/">Proyectos</a><a href="servicios/">Servicios</a><a href="#contacto">Contacto</a>
     <div class="lang-switch le-lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
@@ -363,9 +363,9 @@
   <section class="le-hero" id="inicio" data-tone="dark">
     <!-- Fondo opcional: assets/hero-bg.jpg o hero-bg.mp4 -->
     <a href="#" class="le-biglogo" aria-label="LE STUDIO" onclick="window.scrollTo(0,0);return false;"><span class="logo-mask" style="--logo:url(/assets/logo-white.png)"><img src="/assets/logo-white.png" alt="LE STUDIO" width="900" height="392"></span></a>
-    <p class="le-meta">Creative &amp; Technology Studio<br>Valencia, España</p>
-    <h1 class="le-claim">Creatividad y tecnología para marcas que quieren crecer.</h1>
-    <p class="le-desc">Somos un estudio creativo y tecnológico que conecta estrategia, diseño, contenido y desarrollo digital para construir marcas, experiencias y soluciones preparadas para crecer.</p>
+    <h1 class="le-claim">Estudio creativo y tecnológico en Valencia.</h1>
+    <p class="le-desc">Creatividad y tecnología para marcas que quieren crecer.</p>
+    <a class="le-scroll" href="#estudio" aria-label="Desplazarse hacia abajo">Scroll <i aria-hidden="true">↓</i></a>
   </section>
 
   <!-- HAN CONFIADO EN NOSOTROS -->
@@ -400,12 +400,10 @@
   </section>
 
   <!-- SERVICIOS / BENTO -->
-  <section id="servicios" class="le-what" data-tone="light">
-    <h2 class="le-big">Pensamos.<br>Diseñamos.<br>Construimos.<br>Hacemos crecer.</h2>
-    <div class="le-what-r">
-      <p>Conectamos estrategia, diseño, contenido y desarrollo en un solo equipo, para que cada decisión creativa tenga una base técnica y cada solución tecnológica tenga criterio de marca.</p>
-      <a class="le-link" href="servicios/">Ver servicios <i aria-hidden="true">↗</i></a>
-    </div>
+  <section id="estudio" class="le-intro" data-tone="dark">
+    <p class="le-eyebrow">Estudio / 01</p>
+    <h2 class="le-intro-t">Conectamos creatividad y tecnología <span>para construir marcas, experiencias digitales y soluciones preparadas para crecer.</span></h2>
+    <a class="le-link" href="servicios/">Descubre qué hacemos <i aria-hidden="true">↗</i></a>
   </section>
 
   <!-- QUIÉNES SOMOS -->
@@ -466,7 +464,7 @@
       <nav aria-label="Social"><h3>Social</h3><a class="ft-link" href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener">Instagram</a><a class="js-call-reveal ft-link" href="tel:+34662490547">Teléfono</a></nav>
     </div>
     <span class="le-foot-logo logo-mask" style="--logo:url(/assets/logo-white.png)" aria-hidden="true"><img src="assets/logo-white.png" alt="" width="900" height="392" loading="lazy"></span>
-    <div class="le-bottom"><p>© 2026 LE STUDIO.</p><a href="privacidad/">Política de privacidad</a><p>Valencia, España</p></div>
+    <div class="le-bottom"><p>© 2026 LE STUDIO.</p><a href="privacidad/">Política de privacidad</a><p>Valencia, España</p><div class="lang-switch le-lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
   </footer>
 </main>
 
@@ -840,6 +838,6 @@
 <script src="assets/intro.js?v=4" defer></script>
 <script src="assets/leadpop.js?v=1" defer></script>
 <script src="assets/progress.js?v=1" defer></script>
-<script src="assets/le.js?v=1" defer></script>
+<script src="assets/le.js?v=3" defer></script>
 </body>
 </html>

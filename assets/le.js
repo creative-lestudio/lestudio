@@ -27,7 +27,7 @@
   addEventListener('resize',function(){if(innerWidth>900&&nav.classList.contains('open'))setOpen(false)});
   /* aparicion breve */
   if(!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&'IntersectionObserver' in window){
-    var els=[].slice.call(d.querySelectorAll('.le-big,.le-what-r,.le-sech,.le-clients ul,.le-mail,.le-cta-sub,.le-cols'));
+    var els=[].slice.call(d.querySelectorAll('.le-eyebrow,.le-intro-t,.le-intro .le-link,.le-sech,.le-clients ul,.le-mail,.le-cta-sub,.le-cols'));
     d.documentElement.classList.add('le-js');
     var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.12});
     els.forEach(function(el){el.classList.add('le-r');o.observe(el)});
