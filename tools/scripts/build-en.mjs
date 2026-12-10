@@ -15,7 +15,7 @@ const SITE = 'https://lestudio-crea.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 // ---------- páginas que tienen versión en inglés ----------
-const EXCLUDE = new Set(['resena', 'en', 'node_modules', 'tools', 'assets', 'docs']);
+const EXCLUDE = new Set(['resena', 'en', 'node_modules', 'tools', 'assets', 'docs', 'biblioteca']);
 const pages = ['']; // '' = home
 for (const d of readdirSync(root)) {
   if (EXCLUDE.has(d) || !statSync(join(root, d)).isDirectory()) continue;
@@ -54,7 +54,7 @@ const server = createServer((req, res) => {
 const port = server.address().port;
 
 // ---------- 3) captura en inglés ----------
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 for (const p of pages) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.addInitScript(() => { try { sessionStorage.setItem('intro_seen', '1'); sessionStorage.setItem('lang', 'en'); localStorage.removeItem('theme'); } catch (e) {} window.__BUILD_EN__ = true; });
