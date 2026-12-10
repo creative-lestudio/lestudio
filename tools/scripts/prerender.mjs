@@ -26,7 +26,7 @@ const jobs = [
     .map((s) => ({ page: `${s}/index.html`, ids: ['service-work'] })),
 ];
 
-const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const browser = await chromium.launch();
 for (const { page: file, ids } of jobs) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.addInitScript(() => { try { sessionStorage.setItem('intro_seen', '1'); } catch (e) {} });
