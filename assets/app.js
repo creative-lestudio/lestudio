@@ -569,35 +569,12 @@
   function portfolioCardHTML(entry){
     const cat = entry.tags.join(' · ');
     return `
-        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="prow" data-img="${portfolioBadges[entry.badge]}">
+        <button type="button" onclick="showProject('${entry.slug}')" class="prow" data-img="${portfolioBadges[entry.badge]}">
           <img class="thumb" src="${portfolioBadges[entry.badge]}" alt="" loading="lazy" />
           <h3><i class="x"></i><span>${entry.client}</span></h3>
           <em class="cat">${cat}</em>
           <span class="yr">${clientBlurb[entry.client] || ''}</span>
-        </a>`;
-  }
-
-  // Foto de portada por proyecto (se añaden aquí a medida que llegan; mientras tanto se usa el logo)
-  const portfolioCovers = {
-    pizzi: "/assets/proj-pizzi.webp",
-    legacy: "/assets/proj-legacy.webp",
-    tecnoclean: "/assets/brand-tecnoclean.jpg",
-    urbantex: "/assets/reel-urbantex-1.jpg",
-    decoplant: "/assets/brand-decoplant.jpg",
-    rdr: "/assets/brand-rdr.jpg",
-    mds: "/assets/reel-mds-1.jpg"
-  };
-  // Tarjeta de la portada: foto vertical + nombre y servicios debajo
-  function portfolioTileHTML(entry){
-    const cover = portfolioCovers[entry.badge];
-    const media = cover
-      ? `<img src="${cover}" alt="${entry.client}" loading="lazy" />`
-      : `<span class="proj-logo"><img src="${portfolioBadges[entry.badge]}" alt="${entry.client}" loading="lazy" /></span>`;
-    return `
-        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="proj">
-          <div class="dd-ph">${media}</div>
-          <div class="cap"><h3>${entry.client}</h3><span>${entry.tags.join(' · ')}</span></div>
-        </a>`;
+        </button>`;
   }
 
   // Filtros con contador + lista; sirve igual para la portada y para la página de portafolio.
@@ -633,20 +610,9 @@
   function renderHomePortfolio(){
     const grid = document.getElementById('portfolio-home-grid');
     if(!grid) return;
-    const all = getUniqueClientEntries();
-    // Orden editorial: primero los proyectos prioritarios con portada real
-    const order = ['pizzi', 'legacy', 'decoplant', 'mds', 'rdr', 'tecnoclean', 'urbantex'];
-    const picked = order.map(b => all.find(e => e.badge === b)).filter(Boolean);
-    const shown = picked.slice(0, 5).map(portfolioTileHTML);
-    // Venezuela Food: web real de LE STUDIO (captura existente), enlaza a la demo publicada
-    shown.splice(4, 0, `
-        <a href="https://creative-lestudio.github.io/venezuela-food/" class="proj" target="_blank" rel="noopener">
-          <div class="dd-ph"><img src="/assets/web-venezuelafood.jpg" alt="Venezuela Food" loading="lazy" /></div>
-          <div class="cap"><h3>Venezuela Food</h3><span>Web &amp; Digital Development</span></div>
-        </a>`);
-    grid.innerHTML = shown.join('');
-    const cnt = document.getElementById('portfolio-home-count');
-    if(cnt) cnt.textContent = '(' + all.length + ')';
+    const filt = document.getElementById('portfolio-home-filters');
+    if(filt) paintPortfolio(filt, grid, 'Todos');
+    else grid.innerHTML = getUniqueClientEntries().map(portfolioCardHTML).join('');
   }
   renderHomePortfolio();
 
