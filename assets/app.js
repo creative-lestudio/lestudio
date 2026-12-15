@@ -166,6 +166,7 @@
     { name: "DFratelli", logo: "dfratelli" },
     { name: "Winners League Unimet", logo: "winners" },
     { name: "Caracas Mary", logo: "wm" },
+    { name: "Kia", logo: "kia" },
   ];
 
   const marqueeLogos = {
@@ -184,7 +185,8 @@
     repite: "/assets/marquee-repite.png",
     "925": "/assets/marquee-925.png",
     dfratelli: "/assets/marquee-dfratelli.png",
-    wm: "/assets/marquee-wm.png"
+    wm: "/assets/marquee-wm.png",
+    kia: "/assets/marquee-kia.png"
   };
 
   // Sección "Han confiado en nosotros": dos carruseles grandes en sentidos opuestos, con el logo en blanco.
@@ -636,8 +638,9 @@
     return `
         <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
           <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" />
-            <div class="pj-chip"><h3>${entry.client}</h3><p>${entry.tags.join(' · ')}</p></div>
+            <div class="pj-chip"><p>${entry.tags.join(' · ')}</p></div>
           </div>
+          <div class="pj-c"><h3>${entry.client}</h3></div>
         </a>`;
   }
 
