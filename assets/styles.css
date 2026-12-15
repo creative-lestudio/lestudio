@@ -1322,3 +1322,19 @@ body h1, body h2, body .h-title, body .pj-title, body .cf-title, body .ab-label,
 
 /* Sin menú inferior (isla de iconos) */
 #nav-dock, .nav-dock{ display:none !important; }
+
+/* ===== Hero y menú con la tipografía de la referencia (todo menos el logo) ===== */
+body .vh .vh-title{ text-transform:none !important; font-size:clamp(2.1rem,4vw,3.7rem) !important; font-weight:500 !important; letter-spacing:-.045em !important; word-spacing:0 !important; line-height:1.02 !important; max-width:17ch; }
+.nvbar-links{ gap:clamp(22px,2.8vw,46px); }
+.nvbar-links a, .nvbar-links button.nvbar-dd{ font-size:clamp(1rem,1.35vw,1.3rem); font-weight:400; letter-spacing:-.01em; opacity:1; }
+.vh-scroll{ font-size:clamp(1rem,1.35vw,1.3rem); letter-spacing:-.01em; opacity:1; }
+
+/* ===== Títulos grandes que ocupan toda la pantalla, en minúsculas/capitalizado (sin mayúscula continua) ===== */
+body h1, body h2, body .h-title, body .pj-title, body .cf-title, body .ab-label, body .vh-title{ text-transform:none !important; }
+body section.ab-sec h2.ab-label,
+body .sv-sec h2.h-title,
+body .pj-full h2.pj-title,
+body .pj-full h1.pj-title{ font-size:calc((100vw - 3rem) / 4.2) !important; line-height:.92 !important; letter-spacing:-.05em !important; font-weight:300 !important; margin:0 0 clamp(20px,3vw,40px); white-space:nowrap; }
+body .cf h2.cf-title{ font-size:9.5vw !important; line-height:.95 !important; letter-spacing:-.05em !important; font-weight:300 !important; }
+body .vh .vh-title{ font-size:clamp(2.4rem,7.4vw,7.4rem) !important; max-width:100% !important; line-height:1 !important; letter-spacing:-.05em !important; font-weight:500 !important; }
+@media (max-width:640px){ body .vh .vh-title{ font-size:11vw !important; } }
