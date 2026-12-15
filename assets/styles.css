@@ -1287,3 +1287,38 @@ html:not([data-theme="light"]) #mobile-menu, html:not([data-theme="light"]) .nvb
 .cf{ padding-top:clamp(40px,5vw,72px); padding-bottom:clamp(40px,5vw,72px); }
 .sv-sec .h-lead{ margin-bottom:clamp(24px,3vw,40px); }
 .ab-sec{ padding-top:clamp(40px,5vw,72px); }
+
+/* ===== Ronda de correcciones ===== */
+/* Menú: sin desplegable, enlaces pegados arriba a la derecha */
+.nvbar-links{ margin-right:0; }
+.ft-bottom .lang-switch{ margin-left:auto; }
+.ft-bottom .lang-switch + .theme-toggle{ margin-left:14px; }
+.ft-bottom .lang-switch button{ font-size:.9rem; }
+/* About = mismo tamaño que el texto de Servicios */
+.ab-text{ font-size:clamp(1.05rem,1.4vw,1.25rem); line-height:1.55; letter-spacing:0; max-width:58ch; }
+.ab-sec h2.ab-label{ margin-bottom:clamp(16px,2vw,24px); }
+/* Servicios: filas compactas que aparecen al deslizar */
+.sv-row{ padding:clamp(14px,1.6vw,22px) clamp(18px,2vw,28px); }
+.sv-main h3{ font-size:clamp(1.15rem,1.6vw,1.5rem); margin-bottom:4px; }
+.sv-main p{ font-size:.95rem; }
+.sv-btn{ padding:9px 20px; }
+.sv-list{ gap:clamp(8px,1vw,12px); }
+.sv-row.sv-pre{ opacity:0; transform:translateY(36px); }
+.sv-row.sv-pre.sv-in{ opacity:1; transform:none; transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay:calc(var(--i,0) * 90ms); }
+/* Proyectos: más aire, sin cristal, servicio pequeño a la derecha */
+.pj-grid, .pj-grid.is-filtered{ gap:clamp(36px,4.5vw,72px) clamp(20px,2.4vw,40px); }
+.pj-chip{ display:none; }
+.pj-c{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:14px; }
+.pj-s{ margin:0; font-size:.8rem; opacity:.8; text-align:right; }
+/* Títulos en mayúsculas */
+body h1, body h2, body .h-title, body .pj-title, body .cf-title, body .ab-label, body .vh-title{ text-transform:uppercase !important; }
+/* Título del hero, estilo editorial */
+.vh .vh-title{ font-size:clamp(2.2rem,5vw,4.6rem) !important; font-weight:600 !important; letter-spacing:-.045em !important; word-spacing:0 !important; line-height:.98 !important; max-width:15ch; }
+
+/* Menú superior: efecto de inversión (modo de fusión "diferencia") para que se lea sobre cualquier fondo o texto */
+#site-header.nvbar{ mix-blend-mode:difference; color:#fff; }
+#site-header.nvbar .logo-mask{ background:#fff; }
+#site-header.nvbar:has(#mobile-menu:not(.hidden)){ mix-blend-mode:normal; }
+
+/* Sin menú inferior (isla de iconos) */
+#nav-dock, .nav-dock{ display:none !important; }
