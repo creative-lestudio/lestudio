@@ -166,6 +166,7 @@
     { name: "DFratelli", logo: "dfratelli" },
     { name: "Winners League Unimet", logo: "winners" },
     { name: "Caracas Mary", logo: "wm" },
+    { name: "Kia", logo: "kia" },
   ];
 
   const marqueeLogos = {
@@ -184,7 +185,8 @@
     repite: "/assets/marquee-repite.png",
     "925": "/assets/marquee-925.png",
     dfratelli: "/assets/marquee-dfratelli.png",
-    wm: "/assets/marquee-wm.png"
+    wm: "/assets/marquee-wm.png",
+    kia: "/assets/marquee-kia.png"
   };
 
   // Sección "Han confiado en nosotros": dos carruseles grandes en sentidos opuestos, con el logo en blanco.
