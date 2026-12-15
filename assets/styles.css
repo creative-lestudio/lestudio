@@ -1143,7 +1143,7 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 
 /* ===== Correcciones: menú fijo, idioma minimal, sin mayúsculas, títulos unificados ===== */
 #site-header.nvbar{ position:sticky; top:0; z-index:60; transition:background .3s ease; }
-#site-header.nvbar.is-solid{ background:rgb(var(--paper)); }
+#site-header.nvbar.is-solid{ background:transparent; }
 html.nav-hide #site-header.nvbar{ max-height:none; opacity:1; overflow:visible; pointer-events:auto; }
 .lang-switch{ padding:0; border:0; background:none; border-radius:0; gap:0; }
 .lang-switch button{ padding:4px 0; border-radius:0; background:none; font-weight:400; font-size:.85rem; letter-spacing:.02em; opacity:.5; color:inherit; }
