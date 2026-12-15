@@ -1350,3 +1350,12 @@ body section.ab-sec h2.ab-label, body .sv-sec h2.h-title, body .pj-full h2.pj-ti
 .ab-text, .sv-sec .h-lead{ letter-spacing:-.015em !important; word-spacing:.08em !important; }
 h1, h2, h3, .sv-main h3, .pj-c h3{ word-spacing:.08em; }
 .nvbar-links a, .vh-scroll{ word-spacing:.05em; }
+
+/* ===== Títulos de sección: tamaño anterior (unificado) ===== */
+body section.ab-sec h2.ab-label, body .sv-sec h2.h-title, body .pj-full h2.pj-title, body .pj-full h1.pj-title, body .cf h2.cf-title{
+  font-size:clamp(2.4rem,5vw,4rem) !important; line-height:1.04 !important; letter-spacing:-.045em !important; white-space:normal; margin:0 0 clamp(16px,2vw,28px); }
+/* ===== Título del hero: medium, más junto ===== */
+body .vh .vh-title{ font-weight:500 !important; font-size:clamp(2.3rem,6.6vw,6.6rem) !important; line-height:.94 !important; letter-spacing:-.06em !important; word-spacing:.04em !important; max-width:14ch !important; }
+@media (max-width:640px){ body .vh .vh-title{ font-size:11.5vw !important; } }
+body .vh .vh-title{ letter-spacing:-.05em !important; word-spacing:.07em !important; line-height:.95 !important; }
+body section.ab-sec h2.ab-label, body .sv-sec h2.h-title, body .pj-full h2.pj-title, body .pj-full h1.pj-title, body .cf h2.cf-title{ letter-spacing:-.035em !important; }
