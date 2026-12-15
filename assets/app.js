@@ -565,27 +565,72 @@
     'Winners League Unimet': 'Más de 200 uniformes para toda la liga.'
   };
 
-  function portfolioCardHTML(entry){
-    return `
-        <button onclick="showProject('${entry.slug}')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="${portfolioBadges[entry.badge]}" alt="${entry.client}" loading="lazy" />
-          </div>
-          <div class="pf-body">
-            <h3 class="font-display">${entry.client}</h3>
-            <p class="pf-blurb">${clientBlurb[entry.client] || ''}</p>
-            <div class="pf-tags">${entry.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>
-            <span class="pf-cta">Ver caso <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </button>`;
+  // Cada cliente se muestra con una "construcción" distinta según el tipo de proyecto:
+  // web (marco de navegador), reel/redes (vertical), marca (identidad) y logo (portada pendiente).
+  const pjMeta = {
+    'Legacy World':           { kind: 'web',   span: 8,  cover: '/assets/web-legacy.jpg' },
+    'Inversiones MDS':        { kind: 'reel',  span: 4,  cover: '/assets/reel-mds-1.jpg' },
+    'Decoplant':              { kind: 'brand', span: 6,  cover: '/assets/brand-decoplant.jpg' },
+    'Multiservicios RDR':     { kind: 'brand', span: 6,  cover: '/assets/brand-rdr.jpg' },
+    'Pizzi':                  { kind: 'reel',  span: 4,  cover: '/assets/profile-pizzi.jpg' },
+    'Corporación Tecnoclean': { kind: 'brand', span: 8,  cover: '/assets/brand-tecnoclean.jpg' },
+    'Urbantex':               { kind: 'reel',  span: 4,  cover: '/assets/reel-urbantex-1.jpg' },
+    'HPS':                    { kind: 'logo',  span: 4,  cover: '/assets/badge-hps.png' },
+    'Synergy':                { kind: 'logo',  span: 4,  cover: '/assets/badge-synergy.png' },
+    'Winners League Unimet':  { kind: 'logo',  span: 12, cover: '/assets/badge-winners.png' }
+  };
+  function sortedPortfolioEntries(){
+    const order = Object.keys(pjMeta);
+    return getUniqueClientEntries().slice().sort((a, b) => {
+      const ia = order.indexOf(a.client), ib = order.indexOf(b.client);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
   }
 
-  function renderHomePortfolio(){
-    const grid = document.getElementById('portfolio-home-grid');
-    if(!grid) return;
-    grid.innerHTML = getUniqueClientEntries().slice(0, 6).map(portfolioCardHTML).join('');
+  function portfolioCardHTML(entry, i){
+    const m = pjMeta[entry.client] || { kind: 'logo', span: 6, cover: portfolioBadges[entry.badge] };
+    const n = String((i || 0) + 1).padStart(2, '0');
+    const frame = m.kind === 'web' ? '<span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
+    return `
+        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
+          <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" /></div>
+          <div class="pj-c">
+            <span class="pj-n">${n}</span>
+            <h3>${entry.client}</h3>
+            <p class="pj-t">${entry.tags.join(' · ')}</p>
+            <p class="pj-d">${clientBlurb[entry.client] || ''}</p>
+            <span class="pj-go">Ver proyecto <i aria-hidden="true">↗</i></span>
+          </div>
+        </a>`;
   }
-  renderHomePortfolio();
+
+  // Dibuja todas las cuadrículas [data-pj-grid] (inicio y /proyectos/). Con data-limit muestra solo los primeros N.
+  // Si hay un contenedor [data-pj-filters] en la misma sección, añade filtros por servicio.
+  function renderProjectGrids(){
+    document.querySelectorAll('[data-pj-grid]').forEach(grid => {
+      const all = sortedPortfolioEntries();
+      const limit = parseInt(grid.dataset.limit || '0', 10);
+      const list = limit ? all.slice(0, limit) : all;
+      const scope = grid.closest('section, main') || document;
+      const countEl = scope.querySelector('[data-pj-count]');
+      const filterEl = scope.querySelector('[data-pj-filters]');
+      const paint = (active) => {
+        const shown = list.filter(e => active === 'Todos' || e.tags.includes(active));
+        grid.classList.toggle('is-filtered', active !== 'Todos');
+        grid.innerHTML = shown.map(portfolioCardHTML).join('');
+        if(countEl) countEl.textContent = '(' + (active === 'Todos' ? all.length : shown.length) + ')';
+        if(filterEl) filterEl.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('is-active', b.dataset.f === active));
+      };
+      if(filterEl){
+        const tags = all.reduce((acc, e) => { e.tags.forEach(t => { if(!acc.includes(t)) acc.push(t); }); return acc; }, []);
+        const count = (t) => all.filter(e => e.tags.includes(t)).length;
+        filterEl.innerHTML = ['Todos'].concat(tags).map(f => `<button type="button" data-f="${f}" class="pf-chip${f === 'Todos' ? ' is-active' : ''}">${f} <sup>${f === 'Todos' ? all.length : count(f)}</sup></button>`).join('');
+        filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paint(b.dataset.f); };
+      }
+      paint('Todos');
+    });
+  }
+  renderProjectGrids();
 
   // ---------- Testimonials, sourced directly from real project data ----------
   function starsHTML(count){
@@ -1038,6 +1083,43 @@
       document.getElementById('contact-error-panel').classList.remove('hidden');
     }
   }
+
+  // ---------- Formulario de contacto del pie (en todas las páginas) ----------
+  // Mismos campos, validación y envío que el formulario emergente (usa submitLead).
+  async function submitFooterContact(ev){
+    if(ev) ev.preventDefault();
+    const $ = (id) => document.getElementById(id);
+    const name = $('cf-name').value.trim();
+    const email = $('cf-email').value.trim();
+    const phone = $('cf-phone').value.trim();
+    const company = $('cf-company').value.trim();
+    const service = $('cf-service').value;
+    const message = $('cf-message').value.trim();
+    const terms = $('cf-terms').checked;
+    const tr = (t) => (window.I18N ? I18N.tr(t) : t);
+    const box = $('cf-error');
+    const fail = (msg, el) => {
+      box.textContent = tr(msg); box.classList.remove('hidden');
+      document.querySelectorAll('#contact-inline [aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+      if(el){ el.setAttribute('aria-invalid', 'true'); el.focus(); }
+    };
+    if(!name) return fail('Por favor, dinos tu nombre.', $('cf-name'));
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail('Introduce un email válido para poder responderte.', $('cf-email'));
+    if(!message) return fail('Cuéntanos brevemente qué necesitas.', $('cf-message'));
+    if(!terms) return fail('Necesitamos que aceptes la política de privacidad para poder responderte.', $('cf-terms'));
+    box.classList.add('hidden');
+    const btn = $('cf-submit');
+    btn.disabled = true; btn.textContent = tr('Enviando...');
+    const result = await submitLead({ name, email, phone, company, service, message, _gotcha: $('cf-gotcha').value || '' });
+    btn.disabled = false; btn.textContent = tr('Enviar mensaje');
+    if(result.ok){
+      $('cf-form').classList.add('hidden');
+      $('cf-ok').classList.remove('hidden');
+    } else {
+      $('cf-fail').classList.remove('hidden');
+    }
+  }
+  window.submitFooterContact = submitFooterContact;
 
 
   // ---------- Services data ----------
@@ -2166,18 +2248,19 @@
     closeMobile();
     closeDropdown();
 
-    const entries = getUniqueClientEntries();
+    const entries = sortedPortfolioEntries();
     const filters = ['Todos'].concat(entries.reduce((acc, e) => { e.tags.forEach(t => { if(!acc.includes(t)) acc.push(t); }); return acc; }, []));
     const filterEl = document.getElementById('portfolio-filters');
     const gridEl = document.getElementById('portfolio-gallery-grid');
     const paint = (active) => {
       filterEl.innerHTML = filters.map(f => `<button type="button" data-f="${f}" class="pf-chip${f === active ? ' is-active' : ''}">${f}</button>`).join('');
+      gridEl.className = 'pj-grid' + (active !== 'Todos' ? ' is-filtered' : '');
       gridEl.innerHTML = entries.filter(e => active === 'Todos' || e.tags.includes(active)).map(portfolioCardHTML).join('');
     };
     filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paint(b.dataset.f); };
     paint('Todos');
 
-    document.title = 'Trabajo seleccionado — LE STUDIO';
+    document.title = 'Proyectos — LE STUDIO';
     window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
     if(location.hash.slice(1) !== 'portafolio'){
       history.pushState({portfolio: true}, '', '#portafolio');
@@ -2323,6 +2406,7 @@
     if(p.testimonial){
       const t = p.testimonial;
       testEl.innerHTML = `
+        <h2 class="font-display text-2xl md:text-3xl mb-6">Testimonios</h2>
         <div class="glass rounded-3xl p-8 md:p-10">
           <div class="flex gap-1 mb-5" role="img" aria-label="${t.rating || 5} de 5 estrellas">
             ${'<svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>'.repeat(t.rating || 5)}
