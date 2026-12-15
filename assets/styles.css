@@ -1183,3 +1183,14 @@ h1:not(.intro-line), h2:not(.intro-line):not([class*="text-[12px]"]), .vh-title{
 .pj-t, .pj-d{ grid-column:2; }
 .pj-d{ font-size:.92rem; }
 @media (max-width:1023px){ .pj-grid, .pj-grid.is-filtered{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* ===== Hero estilo editorial: logo grande, todo pegado a los bordes ===== */
+.nvbar-in, #site-header.nvbar > div:first-child{ height:104px; padding-left:clamp(14px,1.6vw,24px); padding-right:clamp(14px,1.6vw,24px); }
+.nvbar-logo .logo-mask img, #site-header .nvbar-logo img{ height:clamp(48px,5vw,68px); width:auto; }
+.nvbar-links{ gap:clamp(20px,2.6vw,44px); margin-right:clamp(20px,2.6vw,44px); }
+.nvbar-links a, .nvbar-links button.nvbar-dd{ font-size:1.05rem; }
+.vh{ margin-top:-104px; }
+.vh-wrap{ max-width:none; padding:0 clamp(14px,1.6vw,24px) clamp(20px,3vw,36px); display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+.vh-title{ max-width:20ch; }
+.vh-scroll{ color:#fff; text-decoration:none; font-size:1.05rem; white-space:nowrap; opacity:.9; }
+@media (max-width:640px){ #site-header.nvbar > div:first-child{ padding-left:14px; padding-right:10px; } }
