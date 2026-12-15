@@ -1140,3 +1140,23 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 @media (max-width:640px){ #site-header.nvbar{ top:0; margin-top:0; width:100%; border-radius:0; } #site-header.nvbar > div:first-child{ padding-left:20px; padding-right:12px; } }
 .nvbar-links{ margin-left:auto; margin-right:clamp(12px,2vw,32px); }
 @media(max-width:1023px){ #site-header.nvbar .nvbar-in > .flex{ margin-left:auto; } }
+
+/* ===== Correcciones: menú fijo, idioma minimal, sin mayúsculas, títulos unificados ===== */
+#site-header.nvbar{ position:sticky; top:0; z-index:60; transition:background .3s ease; }
+#site-header.nvbar.is-solid{ background:rgb(var(--paper)); }
+html.nav-hide #site-header.nvbar{ max-height:none; opacity:1; overflow:visible; pointer-events:auto; }
+.lang-switch{ padding:0; border:0; background:none; border-radius:0; gap:0; }
+.lang-switch button{ padding:4px 0; border-radius:0; background:none; font-weight:400; font-size:.85rem; letter-spacing:.02em; opacity:.5; color:inherit; }
+.lang-switch button + button::before{ content:"/"; margin:0 6px; opacity:.6; }
+.lang-switch button.is-active{ background:none; color:inherit; opacity:1; }
+.lang-switch button:hover{ opacity:1; }
+.ft-bottom .theme-toggle{ width:32px; height:32px; margin-left:auto; }
+body *, body *::before, body *::after{ text-transform:none !important; }
+/* títulos: un solo estilo y tamaño */
+h1:not(.intro-line), h2:not(.intro-line):not([class*="text-[12px]"]), .h-title, .h-title--xl, .hx-title, .pj-title, .cf-title{
+  font-family:var(--font-display); font-weight:500; font-size:clamp(2.4rem,5vw,4rem) !important; line-height:1.04 !important; letter-spacing:-.04em !important; word-spacing:0 !important; text-wrap:balance; }
+.pj-title sup,.pj-count{ font-size:.28em !important; }
+/* subtítulos: un solo estilo y tamaño */
+.h-lead, .hx-lead, .hx-sub{
+  font-size:clamp(1.05rem,1.4vw,1.25rem) !important; line-height:1.55 !important; letter-spacing:0 !important; font-weight:400 !important; color:var(--mist-2); }
+.hx-sub{ margin-top:.8em; max-width:46ch; }
