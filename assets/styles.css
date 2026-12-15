@@ -1194,3 +1194,24 @@ h1:not(.intro-line), h2:not(.intro-line):not([class*="text-[12px]"]), .vh-title{
 .vh-title{ max-width:20ch; }
 .vh-scroll{ color:#fff; text-decoration:none; font-size:1.05rem; white-space:nowrap; opacity:.9; }
 @media (max-width:640px){ #site-header.nvbar > div:first-child{ padding-left:14px; padding-right:10px; } }
+
+/* ===== Fondo sólido ===== */
+html{ --page-bg:rgb(var(--paper)); --page-glow-a:transparent; --page-glow-b:transparent; }
+html, body{ background:rgb(var(--paper)); }
+body::before, body::after, .h-glow, .hx-orb{ display:none !important; background-image:none; }
+/* ===== Clientes: solo logos homogéneos, blanco al 80 % ===== */
+.cl-sec{ border-top:0; padding:clamp(48px,6vw,88px) 0 clamp(24px,3vw,48px); }
+.cl-sec .cl-rows{ margin-top:0; gap:clamp(8px,1vw,16px); }
+.cl-tile{ width:clamp(150px,15vw,210px); height:clamp(72px,7vw,100px); padding:0; border:0; border-radius:0; background:none !important; box-shadow:none; }
+.cl-tile .logo-mask{ width:clamp(104px,10vw,148px); height:clamp(36px,3.6vw,52px); max-width:none; opacity:.8; }
+.cl-tile .logo-mask img{ width:100%; height:100%; max-height:none; max-width:none; }
+.cl-tile:hover .logo-mask{ transform:none; }
+/* ===== About ===== */
+.ab-sec{ padding:clamp(56px,8vw,120px) clamp(14px,1.6vw,24px) clamp(72px,10vw,150px); }
+.ab-text{ margin:0; max-width:none; font-size:clamp(1.7rem,3.6vw,3.4rem); line-height:1.15; letter-spacing:-.035em; font-weight:300; color:rgb(var(--ink)); text-wrap:pretty; }
+/* ===== Proyectos 3x3, solo nombre y servicio ===== */
+.pj-grid, .pj-grid.is-filtered{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pj-d, .pj-go{ display:none; }
+.pj-c{ padding-top:12px; }
+.pj-t{ grid-row:2; font-size:.95rem; }
+@media (max-width:1023px){ .pj-grid, .pj-grid.is-filtered{ grid-template-columns:repeat(2,minmax(0,1fr)); } }

@@ -598,8 +598,6 @@
             <span class="pj-n">${n}</span>
             <h3>${entry.client}</h3>
             <p class="pj-t">${entry.tags.join(' · ')}</p>
-            <p class="pj-d">${clientBlurb[entry.client] || ''}</p>
-            <span class="pj-go">Ver proyecto <i aria-hidden="true">↗</i></span>
           </div>
         </a>`;
   }
