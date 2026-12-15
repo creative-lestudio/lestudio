@@ -7,7 +7,10 @@
 <meta name="theme-color" content="#021024">
 <title>LE STUDIO — Creative, Digital &amp; AI Studio</title>
 <meta name="description" content="LE STUDIO es un estudio de estrategia, creatividad y tecnología. Diseñamos marcas, producimos contenido, desarrollamos productos digitales y aplicamos IA para ayudar a empresas a crecer.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://lestudio-crea.com/">
 <link rel="alternate" hreflang="es" href="https://lestudio-crea.com/">
 <link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/">
@@ -197,7 +200,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/styles.css?v=25">
+<link rel="stylesheet" href="assets/styles.css?v=27">
 <link rel="stylesheet" href="assets/tailwind.css?v=5">
 <script>try{if(!sessionStorage.getItem("intro_seen")&&!/[?&](nointro|utm_|gclid|fbclid)/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)!==0)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},16000)}}catch(e){}</script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
@@ -343,23 +346,11 @@
 <main id="home-view">
 
   <!-- HERO -->
-  <section class="h-hero hx">
-    <div class="h-glow" aria-hidden="true"></div>
-    <div class="hx-orb hx-o1" aria-hidden="true"></div><div class="hx-orb hx-o2" aria-hidden="true"></div>
-    <div class="hx-wrap">
-      <div class="hx-copy">
-        <h1 class="font-display hx-title hero-in" style="--d:.05s">Tu equipo de crecimiento digital. <span class="hx-sub">Generamos sistemas para elevar todo el ecosistema de tu marca.</span></h1>
-        <p class="hx-lead hero-in" style="--d:.12s">Una marca no crece con una pieza aislada: crece cuando todas trabajan juntas. Combinamos estrategia, diseño, contenido, desarrollo, marketing e IA alrededor de tu objetivo, para restaurantes, comercios y pymes en España y Venezuela.</p>
-        <div class="hx-ctas hero-in" style="--d:.2s">
-          <button onclick="openContactForm('', null, 'quote')" class="btn-primary btn-lg" data-cta="hero_propuesta">Pedir propuesta</button>
-          <a href="#portafolio" class="btn-ghost btn-lg" data-cta="hero_proyectos">Ver proyectos</a>
-        </div>
-        <p class="hx-note hero-in" style="--d:.28s">Respuesta en menos de 24 h · O llámanos al <a class="js-phone-link underline underline-offset-4" href="tel:+34662490547">+34 662 490 547</a></p>
-      </div>
-      <div class="h-stage hx-stage hero-in" style="--d:.15s">
-        <div id="sys" class="sys" role="img" aria-label="Seis disciplinas conectadas alrededor de tu objetivo"></div>
-        <p class="sys-cap" id="sys-cap" aria-live="polite"></p>
-      </div>
+  <section class="vh" aria-label="Presentación">
+    <video class="vh-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+    <div class="vh-scrim" aria-hidden="true"></div>
+    <div class="vh-wrap">
+      <h1 class="vh-title hero-in" style="--d:.05s">Estudio digital y creativo en España, Estados Unidos y Venezuela</h1>
     </div>
   </section>
 
@@ -507,7 +498,7 @@
         <h2 class="pj-title rv">Proyectos <span class="pj-count" data-pj-count aria-label="Número de proyectos"></span></h2>
         <p class="h-lead rv" style="max-width:34ch;margin:0">Una selección de proyectos en los que estrategia, creatividad y tecnología trabajan juntas.</p>
       </div>
-      <div id="portfolio-home-grid" class="pj-grid" data-pj-grid data-limit="6"><!--prerender:start-->
+      <div id="portfolio-home-grid" class="pj-grid" data-pj-grid data-limit="4"><!--prerender:start-->
         <a href="/proyectos/legacy-podcast/" class="pj pj-web" style="--span:8">
           <div class="pj-m"><span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/web-legacy.jpg" alt="Legacy World" loading="lazy"></div>
           <div class="pj-c">
@@ -543,26 +534,6 @@
           <div class="pj-c">
             <span class="pj-n">04</span>
             <h3>Multiservicios RDR</h3>
-            <p class="pj-t">Brand &amp; Design</p>
-            <p class="pj-d">Identidad visual completa.</p>
-            <span class="pj-go">Ver proyecto <i aria-hidden="true">↗</i></span>
-          </div>
-        </a>
-        <a href="/proyectos/pizzi-redes/" class="pj pj-reel" style="--span:4">
-          <div class="pj-m"><img src="/assets/profile-pizzi.jpg" alt="Pizzi" loading="lazy"></div>
-          <div class="pj-c">
-            <span class="pj-n">05</span>
-            <h3>Pizzi</h3>
-            <p class="pj-t">Social Media</p>
-            <p class="pj-d">Manejo de redes sociales en Instagram.</p>
-            <span class="pj-go">Ver proyecto <i aria-hidden="true">↗</i></span>
-          </div>
-        </a>
-        <a href="/proyectos/tecnoclean-identidad/" class="pj pj-brand" style="--span:8">
-          <div class="pj-m"><img src="/assets/brand-tecnoclean.jpg" alt="Corporación Tecnoclean" loading="lazy"></div>
-          <div class="pj-c">
-            <span class="pj-n">06</span>
-            <h3>Corporación Tecnoclean</h3>
             <p class="pj-t">Brand &amp; Design</p>
             <p class="pj-d">Identidad visual completa.</p>
             <span class="pj-go">Ver proyecto <i aria-hidden="true">↗</i></span>
