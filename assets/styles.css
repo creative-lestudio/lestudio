@@ -1,17 +1,17 @@
 /* Tipografía: Helvetica Neue (Light) del propio dispositivo; si no está instalada (Windows/Android),
    se usa Inter alojada en el sitio con los mismos pesos. JetBrains Mono para las etiquetas. */
-@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:300; font-display:swap; src:local('Helvetica Neue Light'), local('HelveticaNeue-Light'), local('Helvetica Light'), local('Helvetica-Light'), url(fonts/inter.woff2) format('woff2'); }
-@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:400; font-display:swap; src:local('Helvetica Neue'), local('HelveticaNeue'), local('Helvetica'), url(fonts/inter.woff2) format('woff2'); }
-@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:500; font-display:swap; src:local('Helvetica Neue Medium'), local('HelveticaNeue-Medium'), url(fonts/inter.woff2) format('woff2'); }
-@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:600; font-display:swap; src:local('Helvetica Neue Medium'), local('HelveticaNeue-Medium'), url(fonts/inter.woff2) format('woff2'); }
-@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:700; font-display:swap; src:local('Helvetica Neue Bold'), local('HelveticaNeue-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), url(fonts/inter.woff2) format('woff2'); }
+@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:300; font-display:swap; src:local('Neue Haas Grotesk Display Pro 45 Light'), local('NeueHaasDisplay-Light'), local('Neue Haas Display Light'), local('Helvetica Neue Light'), local('HelveticaNeue-Light'), local('Helvetica Light'), local('Helvetica-Light'), url(fonts/inter.woff2) format('woff2'); }
+@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:400; font-display:swap; src:local('Neue Haas Grotesk Display Pro 55 Roman'), local('NeueHaasDisplay-Roman'), local('Neue Haas Display Roman'), local('Neue Haas Display'), local('Helvetica Neue'), local('HelveticaNeue'), local('Helvetica'), url(fonts/inter.woff2) format('woff2'); }
+@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:500; font-display:swap; src:local('Neue Haas Grotesk Display Pro 65 Medium'), local('NeueHaasDisplay-Mediu'), local('Neue Haas Display Medium'), local('Helvetica Neue Medium'), local('HelveticaNeue-Medium'), url(fonts/inter.woff2) format('woff2'); }
+@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:600; font-display:swap; src:local('Neue Haas Grotesk Display Pro 65 Medium'), local('NeueHaasDisplay-Mediu'), local('Neue Haas Display Medium'), local('Helvetica Neue Medium'), local('HelveticaNeue-Medium'), url(fonts/inter.woff2) format('woff2'); }
+@font-face{ font-family:'LS Sans'; font-style:normal; font-weight:700; font-display:swap; src:local('Neue Haas Grotesk Display Pro 75 Bold'), local('NeueHaasDisplay-Bold'), local('Neue Haas Display Bold'), local('Helvetica Neue Bold'), local('HelveticaNeue-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'), url(fonts/inter.woff2) format('woff2'); }
 @font-face{ font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url(fonts/jetbrains-mono.woff2) format('woff2'); }
 :root{
     --navy-deep:#021024;
     --navy-mid:#052659;
     --navy-low:#011638;
     --gold: rgb(var(--ink));   /* sin colores de resaltado: todo en la tinta del tema */
-    --font-display: 'LS Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-display: 'LS Sans', 'Neue Haas Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --font-body: 'LS Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
@@ -1322,3 +1322,19 @@ body h1, body h2, body .h-title, body .pj-title, body .cf-title, body .ab-label,
 
 /* Sin menú inferior (isla de iconos) */
 #nav-dock, .nav-dock{ display:none !important; }
+
+/* ===== Hero y menú con la tipografía de la referencia (todo menos el logo) ===== */
+body .vh .vh-title{ text-transform:none !important; font-size:clamp(2.1rem,4vw,3.7rem) !important; font-weight:500 !important; letter-spacing:-.045em !important; word-spacing:0 !important; line-height:1.02 !important; max-width:17ch; }
+.nvbar-links{ gap:clamp(22px,2.8vw,46px); }
+.nvbar-links a, .nvbar-links button.nvbar-dd{ font-size:clamp(1rem,1.35vw,1.3rem); font-weight:400; letter-spacing:-.01em; opacity:1; }
+.vh-scroll{ font-size:clamp(1rem,1.35vw,1.3rem); letter-spacing:-.01em; opacity:1; }
+
+/* ===== Títulos grandes que ocupan toda la pantalla, en minúsculas/capitalizado (sin mayúscula continua) ===== */
+body h1, body h2, body .h-title, body .pj-title, body .cf-title, body .ab-label, body .vh-title{ text-transform:none !important; }
+body section.ab-sec h2.ab-label,
+body .sv-sec h2.h-title,
+body .pj-full h2.pj-title,
+body .pj-full h1.pj-title{ font-size:calc((100vw - 3rem) / 4.2) !important; line-height:.92 !important; letter-spacing:-.05em !important; font-weight:300 !important; margin:0 0 clamp(20px,3vw,40px); white-space:nowrap; }
+body .cf h2.cf-title{ font-size:9.5vw !important; line-height:.95 !important; letter-spacing:-.05em !important; font-weight:300 !important; }
+body .vh .vh-title{ font-size:clamp(2.4rem,7.4vw,7.4rem) !important; max-width:100% !important; line-height:1 !important; letter-spacing:-.05em !important; font-weight:500 !important; }
+@media (max-width:640px){ body .vh .vh-title{ font-size:11vw !important; } }
