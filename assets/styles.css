@@ -1092,7 +1092,6 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 .pj:hover .pj-go{ opacity:1; } .pj:hover .pj-go i{ transform:translate(3px,-3px); }
 .pj-t{ grid-row:2; grid-column:2 / 4; margin:0; font-style:italic; font-size:.95rem; opacity:.7; }
 .pj-d{ grid-row:3; grid-column:2 / 4; margin:6px 0 0; font-size:1rem; line-height:1.45; max-width:46ch; color:var(--mist-1,inherit); }
-@media(max-width:800px){ .pj{ grid-column:1 / -1 !important; } .pj-reel .pj-m{ aspect-ratio:1/1; } }
 .pj-more{ margin-top:clamp(40px,6vw,80px); }
 .pj-more a{ display:inline-flex; gap:.5em; align-items:center; padding:14px 26px; border:1px solid rgb(var(--ink) / .6); border-radius:999px; color:inherit; text-decoration:none; transition:background .3s,color .3s; }
 .pj-more a:hover{ background:rgb(var(--ink)); color:rgb(var(--paper)); }
@@ -1160,3 +1159,27 @@ h1:not(.intro-line), h2:not(.intro-line):not([class*="text-[12px]"]), .h-title, 
 .h-lead, .hx-lead, .hx-sub{
   font-size:clamp(1.05rem,1.4vw,1.25rem) !important; line-height:1.55 !important; letter-spacing:0 !important; font-weight:400 !important; color:var(--mist-2); }
 .hx-sub{ margin-top:.8em; max-width:46ch; }
+
+/* ===== Hero con vídeo de fondo ===== */
+.vh{ position:relative; margin-top:-84px; min-height:100svh; display:flex; align-items:flex-end; overflow:hidden; background:#000; }
+.vh-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.vh-scrim{ position:absolute; inset:0; background:rgba(0,0,0,.38); }
+.vh-wrap{ position:relative; width:100%; max-width:1280px; margin:0 auto; padding:0 clamp(24px,4vw,56px) clamp(48px,8vh,96px); text-align:left; }
+.vh-title{ margin:0; max-width:18ch; color:#fff; }
+@media (prefers-reduced-motion:reduce){ .vh-video{ display:none; } .vh{ background:#000 url(hero-poster.jpg) center/cover; } }
+/* ===== Títulos y subtítulos en light ===== */
+h1, h2, h3, .h-title, .h-title--xl, .hx-title, .pj-title, .cf-title, .pj-c h3, .h-lead, .hx-lead, .hx-sub, .vh-title{ font-weight:300 !important; }
+h1:not(.intro-line), h2:not(.intro-line):not([class*="text-[12px]"]), .vh-title{ letter-spacing:-.05em !important; }
+/* ===== Proyectos: fotos verticales 3:4, una al lado de la otra ===== */
+.pj-grid, .pj-grid.is-filtered{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(32px,4vw,56px) clamp(12px,1.4vw,22px); grid-auto-flow:row; }
+.pj, .pj-grid.is-filtered .pj{ grid-column:auto; }
+.pj .pj-m, .pj-web .pj-m, .pj-brand .pj-m, .pj-reel .pj-m, .pj-logo .pj-m{ aspect-ratio:3/4; padding:0; border:0; }
+.pj-bar{ display:none; }
+.pj-m img{ object-position:center top; }
+.pj-logo .pj-m img{ object-fit:contain; padding:18%; }
+.pj-c{ grid-template-columns:auto 1fr; border-bottom:0; padding-bottom:0; }
+.pj-c h3{ font-size:clamp(1.1rem,1.6vw,1.5rem); }
+.pj-go{ grid-row:4; grid-column:2; margin-top:8px; }
+.pj-t, .pj-d{ grid-column:2; }
+.pj-d{ font-size:.92rem; }
+@media (max-width:1023px){ .pj-grid, .pj-grid.is-filtered{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
