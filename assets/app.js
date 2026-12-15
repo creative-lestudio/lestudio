@@ -637,10 +637,8 @@
     const frame = m.kind === 'web' ? '<span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
     return `
         <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
-          <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" />
-            <div class="pj-chip"><p>${entry.tags.join(' · ')}</p></div>
-          </div>
-          <div class="pj-c"><h3>${entry.client}</h3></div>
+          <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" /></div>
+          <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${entry.tags.join(' · ')}</p></div>
         </a>`;
   }
 
@@ -2702,19 +2700,32 @@
   // ---------- Dropdown (click support for touch/keyboard, hover handled by CSS) ----------
   const servTogg = document.getElementById('servicios-toggle');
   const servPanel = document.getElementById('servicios-panel');
-  servTogg.addEventListener('click', () => {
-    const open = servPanel.classList.toggle('force-open');
-    servTogg.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', (e) => {
-    if(!e.target.closest('.dropdown-group')){
-      closeDropdown();
-    }
-  });
+  if(servTogg && servPanel){
+    servTogg.addEventListener('click', () => {
+      const open = servPanel.classList.toggle('force-open');
+      servTogg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if(!e.target.closest('.dropdown-group')){
+        closeDropdown();
+      }
+    });
+  }
   function closeDropdown(){
+    if(!servPanel || !servTogg) return;
     servPanel.classList.remove('force-open');
     servTogg.setAttribute('aria-expanded', 'false');
   }
+
+  // ---------- Servicios: las filas aparecen con animación al deslizar ----------
+  (function initServiceReveal(){
+    const rows = document.querySelectorAll('.sv-row');
+    if(!rows.length || prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('sv-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
+    rows.forEach((r, i) => { r.classList.add('sv-pre'); r.style.setProperty('--i', i % 3); io.observe(r); });
+  })();
 
   // Run once everything above is initialized, so a direct/refreshed link like
   // #social-media, #portafolio or #proyecto-legacy-podcast (or the back/forward buttons)
