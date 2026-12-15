@@ -635,11 +635,8 @@
     const frame = m.kind === 'web' ? '<span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
     return `
         <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
-          <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" /></div>
-          <div class="pj-c">
-            <span class="pj-n">${n}</span>
-            <h3>${entry.client}</h3>
-            <p class="pj-t">${entry.tags.join(' · ')}</p>
+          <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" />
+            <div class="pj-chip"><h3>${entry.client}</h3><p>${entry.tags.join(' · ')}</p></div>
           </div>
         </a>`;
   }
