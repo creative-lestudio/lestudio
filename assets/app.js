@@ -190,12 +190,8 @@
   // Sección "Han confiado en nosotros": dos carruseles grandes en sentidos opuestos, con el logo en blanco.
   function renderClientRows(){
     const tile = (c) => `<div class="cl-tile"><span class="logo-mask" style="--logo:url(${marqueeLogos[c.logo]})"><img src="${marqueeLogos[c.logo]}" alt="${c.name}" width="160" height="64" loading="lazy" decoding="async" /></span></div>`;
-    const half = Math.ceil(clients.length / 2);
-    const rows = [clients.slice(0, half), clients.slice(half).concat(clients.slice(0, 1))];
-    rows.forEach((row, i) => {
-      const html = row.map(tile).join('');
-      ['a', 'b'].forEach(k => { const el = document.getElementById('cl-' + (i + 1) + k); if(el) el.innerHTML = html; });
-    });
+    const html = clients.map(tile).join('');
+    ['a', 'b'].forEach(k => { const el = document.getElementById('cl-1' + k); if(el) el.innerHTML = html; });
   }
   renderClientRows();
 
@@ -273,7 +269,53 @@
     }, true);
   }
   initDragMarquee('cl-wrap-1', 'cl-track-1', 0.6);
-  initDragMarquee('cl-wrap-2', 'cl-track-2', -0.6);
+
+  // ---------- About: las letras se rellenan de blanco a medida que se desliza ----------
+  (function initAboutFill(){
+    const el = document.querySelector('.ab-text');
+    if(!el) return;
+    let chars = [], lastOn = -1;
+    function build(){
+      if(chars.length && el.querySelector('.ch')) return;
+      const txt = el.textContent.trim();
+      el.setAttribute('aria-label', txt);
+      el.innerHTML = '';
+      chars = [];
+      txt.split(/\s+/).forEach((w, wi, arr) => {
+        const word = document.createElement('span');
+        word.className = 'ab-w';
+        word.setAttribute('aria-hidden', 'true');
+        w.split('').forEach(c => {
+          const s = document.createElement('span');
+          s.className = 'ch';
+          s.textContent = c;
+          word.appendChild(s);
+          chars.push(s);
+        });
+        el.appendChild(word);
+        if(wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+      lastOn = -1;
+    }
+    function update(){
+      if(!el.querySelector('.ch')) { chars = []; }
+      build();
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      let p = prefersReducedMotion ? 1 : (vh * 0.85 - r.top) / (r.height * 0.9 + vh * 0.1);
+      p = Math.max(0, Math.min(1, p));
+      const on = Math.round(p * chars.length);
+      if(on === lastOn) return;
+      for(let i = Math.min(on, lastOn < 0 ? 0 : lastOn); i < Math.max(on, lastOn < 0 ? chars.length : lastOn); i++) chars[i].classList.toggle('on', i < on);
+      lastOn = on;
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+    // si se cambia de idioma, el texto se reconstruye en el siguiente desplazamiento
+    new MutationObserver(() => { if(!el.querySelector('.ch')) { chars = []; update(); } }).observe(el, { childList: true });
+  })();
 
   // ---------- Portfolio (color logos + real descriptions) ----------
   // ---------- Reseñas reales de clientes ----------
