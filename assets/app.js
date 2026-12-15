@@ -2613,6 +2613,8 @@
     const root = document.documentElement;
     // El dock está disponible en cuanto se baja un poco, suba o baje la persona.
     root.classList.toggle('scrolled', currentY > 80);
+    const hd = document.getElementById('site-header');
+    if(hd) hd.classList.toggle('is-solid', currentY > 20);
     // El menú superior (con el logo) se mantiene siempre visible en todas las páginas.
     const shouldHide = false;
     const now = performance.now();

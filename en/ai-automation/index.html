@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://lestudio-crea.com/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"AI & Automation","name":"AI & Automation — LE STUDIO","description":"We design artificial intelligence and automation systems that reduce repetitive tasks, speed up processes and let teams spend more time on what really matters. It isn't about adding AI because it's trendy: we analyze how your company works and apply technology where it can truly make an impact.","provider":{"@type":"ProfessionalService","name":"LE STUDIO","url":"https://lestudio-crea.com/"},"url":"https://lestudio-crea.com/en/ai-automation/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which processes can be automated?","acceptedAnswer":{"@type":"Answer","text":"Any repetitive task based on clear rules: lead follow-up, frequent replies, sending documents, updating data between systems, and many more."}},{"@type":"Question","name":"Can you create a custom AI agent?","acceptedAnswer":{"@type":"Answer","text":"Yes, trained with real information from your business so it answers and acts consistently with how you work."}},{"@type":"Question","name":"Can chatbots use our company's information?","acceptedAnswer":{"@type":"Answer","text":"Yes, that's exactly the point: that they answer with your real data, not with generic answers disconnected from your business."}},{"@type":"Question","name":"Can you connect AI with our CRM?","acceptedAnswer":{"@type":"Answer","text":"Yes, CRM integrations are one of the most common foundations of these projects, so information flows without having to enter it twice."}},{"@type":"Question","name":"Can AI serve customers automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, with escalation to a human when the query calls for it — we never leave your customer without an answer or trapped in a loop."}},{"@type":"Question","name":"Can you automate internal processes?","acceptedAnswer":{"@type":"Answer","text":"Yes, and not only customer-facing: also administrative, operational or internal reporting processes."}},{"@type":"Question","name":"How do we know which processes are worth automating?","acceptedAnswer":{"@type":"Answer","text":"We start with an audit of your current operation to identify where there's the most friction and where automation really saves time, instead of adding unnecessary complexity."}}]}</script>
-<link rel="stylesheet" href="/assets/styles.css?v=23">
+<link rel="stylesheet" href="/assets/styles.css?v=24">
 <link rel="stylesheet" href="/assets/tailwind.css?v=5">
 </head>
 <body class="antialiased">
@@ -76,7 +76,7 @@
     </nav>
 
     <div class="flex items-center gap-4">
-      <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div><button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button>
+      <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div>
       <button id="mobile-toggle" class="lg:hidden p-2 -mr-2" aria-label="Open menu">
         <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1H22M0 8H22M0 15H22" stroke="currentColor" stroke-width="1.6"></path></svg>
       </button>
@@ -85,7 +85,6 @@
 
   <!-- mobile menu -->
   <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#021024]/95 px-6 py-6 space-y-5 text-white/85">
-    <div class="lang-switch lang-switch--menu" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div><button type="button" class="theme-toggle theme-toggle--menu" data-theme-toggle="" aria-label="Switch between light and dark theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button>
     <p class="text-xs uppercase tracking-wider text-white/40">Services</p>
     <a href="/en/social-media/" class="block">Social Media</a>
     <a href="/en/content-production/" class="block">Content Production</a>
@@ -274,6 +273,7 @@
         <div class="ft-bottom">
           <p>© 2026 LE STUDIO. All rights reserved.</p>
           <p>Spain · Venezuela</p>
+          <button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button>
         </div>
       </div>
     </div>
@@ -381,7 +381,7 @@
 
 
 <script src="/assets/config.js?v=1"></script>
-<script src="/assets/app.js?v=18" defer=""></script>
+<script src="/assets/app.js?v=19" defer=""></script>
 <script src="/assets/i18n.js?v=15" defer=""></script>
 
 </body></html>
