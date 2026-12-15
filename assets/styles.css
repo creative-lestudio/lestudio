@@ -1040,3 +1040,103 @@ h3.font-display, .font-display{ letter-spacing:-.04em; }
 .hx-stage{ max-width:560px; }
 .hx-title{ font-size:clamp(2.5rem,5vw,5.4rem); }
 @media (max-width:900px){ .hx-wrap{ grid-template-columns:1fr; } }
+
+/* =====================================================
+   Menú superior: solo texto, sin caja ni efecto cristal
+   ===================================================== */
+.nvbar{ position:relative; z-index:50; background:transparent; border:0; color:rgb(var(--ink)); }
+.nvbar-in{ display:flex; align-items:center; justify-content:space-between; gap:24px; height:84px; padding:0 clamp(20px,3vw,44px); }
+.nvbar-logo{ display:block; line-height:0; flex-shrink:0; }
+.nvbar-logo .logo-mask img{ height:38px; width:auto; }
+.nvbar-links{ display:none; align-items:center; gap:clamp(24px,3vw,44px); }
+@media(min-width:1024px){ .nvbar-links{ display:flex; } }
+.nvbar-links a,.nvbar-links button.nvbar-dd{ color:inherit; text-decoration:none; background:none; border:0; padding:6px 0; font:inherit; font-size:.95rem; font-weight:400; letter-spacing:.02em; text-transform:uppercase; cursor:pointer; position:relative; display:inline-flex; align-items:center; gap:6px; opacity:.9; transition:opacity .25s ease; }
+.nvbar-links a:hover,.nvbar-links button.nvbar-dd:hover{ opacity:1; }
+.nvbar-links a::after,.nvbar-links button.nvbar-dd::after{ content:""; position:absolute; left:0; right:0; bottom:2px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .3s ease; }
+.nvbar-links a:hover::after,.nvbar-links button.nvbar-dd:hover::after{ transform:scaleX(1); }
+.nvbar-tools{ display:flex; align-items:center; gap:14px; margin-left:clamp(8px,1.5vw,24px); }
+.nvbar .dropdown-group{ position:relative; }
+.nvbar .dropdown-panel .liquid-glass-menu{ background:rgb(var(--paper)) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; border:1px solid rgb(var(--ink) / .18) !important; border-radius:0 !important; }
+.nvbar .dropdown-panel a{ border-radius:0 !important; }
+.nvbar #mobile-toggle{ display:flex; }
+@media(min-width:1024px){ .nvbar #mobile-toggle{ display:none; } }
+.nvbar #mobile-menu{ position:absolute; left:0; right:0; top:100%; background:rgb(var(--paper)); border:0; border-top:1px solid rgb(var(--ink) / .12); backdrop-filter:none; }
+.nvbar #mobile-menu a{ text-transform:uppercase; letter-spacing:.02em; }
+
+/* =====================================================
+   Proyectos: portafolio con construcción según tipo
+   ===================================================== */
+.pj-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:clamp(28px,4vw,52px); }
+.pj-title{ margin:0; font-family:var(--font-display); font-weight:500; font-size:clamp(3rem,9vw,9rem); line-height:.9; letter-spacing:-.05em; }
+.pj-title sup,.pj-count{ font-size:.28em; letter-spacing:0; vertical-align:top; font-weight:400; margin-left:.25em; }
+.pj-count{ font-size:clamp(1.2rem,2.4vw,2.2rem); letter-spacing:-.03em; font-weight:400; }
+.pj-grid{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:clamp(40px,5vw,80px) clamp(14px,1.6vw,26px); grid-auto-flow:dense; }
+.pj{ grid-column:span var(--span,6); display:flex; flex-direction:column; color:rgb(var(--ink)); text-decoration:none; }
+.pj-grid.is-filtered .pj{ grid-column:span 6; }
+.pj-m{ position:relative; overflow:hidden; background:rgb(var(--ink) / .06); }
+.pj-m img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s var(--ease,ease); }
+.pj:hover .pj-m img{ transform:scale(1.035); }
+.pj-brand .pj-m{ aspect-ratio:4/3; }
+.pj-reel .pj-m{ aspect-ratio:4/5; }
+.pj-reel .pj-m img{ object-position:center top; }
+.pj-logo .pj-m{ aspect-ratio:16/10; }
+.pj-web .pj-m{ aspect-ratio:16/10; padding-top:26px; background:rgb(var(--ink) / .1); border:1px solid rgb(var(--ink) / .2); }
+.pj-web .pj-m img{ object-position:center top; }
+.pj-bar{ position:absolute; top:0; left:0; right:0; height:26px; display:flex; align-items:center; gap:6px; padding-left:12px; background:rgb(var(--ink) / .12); }
+.pj-bar i{ width:8px; height:8px; border-radius:50%; background:rgb(var(--ink) / .45); display:block; }
+.pj-c{ display:grid; grid-template-columns:auto 1fr auto; column-gap:14px; row-gap:4px; align-items:baseline; padding-top:16px; margin-top:0; border-bottom:1px solid rgb(var(--ink) / .25); padding-bottom:18px; }
+.pj-n{ grid-row:1; grid-column:1; font-size:.85rem; opacity:.55; }
+.pj-c h3{ grid-row:1; grid-column:2; margin:0; font-family:var(--font-display); font-weight:500; font-size:clamp(1.35rem,2.2vw,2.3rem); letter-spacing:-.04em; line-height:1.05; }
+.pj-go{ grid-row:1; grid-column:3; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; opacity:.7; transition:opacity .25s; }
+.pj-go i{ font-style:normal; display:inline-block; transition:transform .3s ease; }
+.pj:hover .pj-go{ opacity:1; } .pj:hover .pj-go i{ transform:translate(3px,-3px); }
+.pj-t{ grid-row:2; grid-column:2 / 4; margin:0; font-style:italic; font-size:.95rem; opacity:.7; }
+.pj-d{ grid-row:3; grid-column:2 / 4; margin:6px 0 0; font-size:1rem; line-height:1.45; max-width:46ch; color:var(--mist-1,inherit); }
+@media(max-width:800px){ .pj{ grid-column:1 / -1 !important; } .pj-reel .pj-m{ aspect-ratio:1/1; } }
+.pj-more{ margin-top:clamp(40px,6vw,80px); }
+.pj-more a{ display:inline-flex; gap:.5em; align-items:center; padding:14px 26px; border:1px solid rgb(var(--ink) / .6); border-radius:999px; color:inherit; text-decoration:none; transition:background .3s,color .3s; }
+.pj-more a:hover{ background:rgb(var(--ink)); color:rgb(var(--paper)); }
+.pf-chip sup{ font-size:.7em; opacity:.6; margin-left:2px; }
+
+/* Testimonios dentro de cada proyecto */
+.pj-testi-title{ font-family:var(--font-display); }
+
+/* =====================================================
+   Formulario de contacto del pie
+   ===================================================== */
+.cf{ padding:clamp(72px,10vw,140px) clamp(20px,3vw,44px); border-top:1px solid rgb(var(--ink) / .12); }
+.cf-in{ max-width:80rem; margin:0 auto; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,6vw,96px); }
+.cf-title{ margin:0 0 clamp(24px,3vw,44px); font-family:var(--font-display); font-weight:500; font-size:clamp(3rem,8vw,8rem); line-height:.9; letter-spacing:-.05em; }
+.cf-data{ display:grid; gap:20px; }
+.cf-data dt{ font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; opacity:.55; margin-bottom:4px; }
+.cf-data dd{ margin:0; font-size:1.15rem; }
+.cf-data a{ color:inherit; text-decoration:underline; text-underline-offset:5px; }
+.cf-form{ display:grid; grid-template-columns:1fr 1fr; gap:26px 24px; align-content:start; }
+.cf-f{ display:flex; flex-direction:column; gap:6px; }
+.cf-f.full{ grid-column:1 / -1; }
+.cf-f label{ font-size:.85rem; opacity:.7; }
+.cf-f input[type=text],.cf-f input[type=email],.cf-f input[type=tel],.cf-f select,.cf-f textarea{ width:100%; background:transparent; border:0; border-bottom:1px solid rgb(var(--ink) / .4); border-radius:0; padding:10px 0; color:inherit; font:inherit; font-size:1.05rem; outline:none; transition:border-color .25s; }
+.cf-f select option{ background:rgb(var(--paper)); color:rgb(var(--ink)); }
+.cf-f textarea{ min-height:120px; resize:vertical; }
+.cf-f input:focus,.cf-f select:focus,.cf-f textarea:focus{ border-bottom-color:rgb(var(--ink)); }
+.cf-f [aria-invalid="true"]{ border-bottom-color:#ff6b6b; }
+.cf-terms{ grid-column:1 / -1; display:flex; gap:10px; align-items:flex-start; font-size:.85rem; opacity:.75; line-height:1.4; }
+.cf-terms input{ margin-top:3px; }
+.cf-terms a{ text-decoration:underline; text-underline-offset:4px; }
+.cf-err{ grid-column:1 / -1; margin:0; font-size:.9rem; color:#ff8a8a; }
+.cf-send{ grid-column:1 / -1; justify-self:start; display:inline-flex; gap:.5em; align-items:center; padding:16px 34px; border-radius:999px; border:1px solid rgb(var(--ink)); background:rgb(var(--ink)); color:rgb(var(--paper)); font:inherit; font-weight:600; cursor:pointer; transition:opacity .25s; }
+.cf-send:hover{ opacity:.85; } .cf-send:disabled{ opacity:.5; cursor:wait; }
+.cf-state{ grid-column:1 / -1; }
+.cf-state h3{ margin:0 0 8px; font-family:var(--font-display); font-weight:500; font-size:clamp(1.8rem,3vw,2.6rem); letter-spacing:-.03em; }
+.cf-state p{ opacity:.75; margin:0 0 20px; }
+.cf .hp-field{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+@media(max-width:900px){ .cf-in{ grid-template-columns:1fr; } }
+@media(max-width:560px){ .cf-form{ grid-template-columns:1fr; } }
+
+/* Anula la cabecera flotante anterior (caja con efecto cristal) */
+#site-header.nvbar{ top:0; width:100%; margin:0; border-radius:0; background:transparent; border:0; box-shadow:none; max-height:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+#site-header.nvbar > div:first-child{ height:84px; max-width:none; padding-left:clamp(20px,3vw,44px); padding-right:clamp(20px,3vw,44px); }
+#site-header.nvbar #mobile-menu{ border-radius:0; }
+@media (max-width:640px){ #site-header.nvbar{ top:0; margin-top:0; width:100%; border-radius:0; } #site-header.nvbar > div:first-child{ padding-left:20px; padding-right:12px; } }
+.nvbar-links{ margin-left:auto; margin-right:clamp(12px,2vw,32px); }
+@media(max-width:1023px){ #site-header.nvbar .nvbar-in > .flex{ margin-left:auto; } }

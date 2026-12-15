@@ -33,7 +33,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to hire all the services?","acceptedAnswer":{"@type":"Answer","text":"No. Each project combines only the pieces it needs. You can start with a single discipline and add others when it makes sense."}},{"@type":"Question","name":"How do we start?","acceptedAnswer":{"@type":"Answer","text":"You tell us what you want to achieve or what's holding you back. We analyze the project and propose the next step within 24 hours."}},{"@type":"Question","name":"Who will I work with day to day?","acceptedAnswer":{"@type":"Answer","text":"With a team tailored to your project. We bring in specialists from each discipline, always under the same direction and the same standards."}},{"@type":"Question","name":"How do we measure results?","acceptedAnswer":{"@type":"Answer","text":"We start from a concrete goal and measure what happens after the solution goes live, to learn and optimize continuously."}},{"@type":"Question","name":"What is GEO/AEO?","acceptedAnswer":{"@type":"Answer","text":"It's the work that makes your brand appear and be accurately cited in the answers of AI search engines such as ChatGPT, Perplexity or Google AI Overviews, on top of traditional SEO."}},{"@type":"Question","name":"Can I automate processes in my business with AI?","acceptedAnswer":{"@type":"Answer","text":"Yes. We design AI agents, chatbots and sales-process automations. First we detect where there are repetitive tasks worth automating."}}]}</script>
 
-<link rel="stylesheet" href="/assets/styles.css?v=22">
+<link rel="stylesheet" href="/assets/styles.css?v=23">
 <link rel="stylesheet" href="/assets/tailwind.css?v=5">
 <script>try{if(!sessionStorage.getItem("intro_seen")&&!/[?&](nointro|utm_|gclid|fbclid)/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)!==0)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},16000)}}catch(e){}</script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
@@ -94,15 +94,16 @@
   </div>
 </div>
 <!-- ===================== HEADER ===================== -->
-<header id="site-header" class="sticky top-0 z-50 backdrop-blur-xl bg-[#021024]/70 border-b border-white/10">
-  <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-    <a href="#" onclick="goHome(); return false;" class="shrink-0">
+<header id="site-header" class="nvbar">
+  <div class="nvbar-in">
+    <a href="#" onclick="goHome(); return false;" class="nvbar-logo" aria-label="LE STUDIO, inicio">
       <span class="logo-mask" style="--logo:url(/assets/logo-white.png)"><img src="/assets/logo-white.png" alt="LE STUDIO" class="h-8 md:h-9 w-auto"></span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-10 text-[15px] text-white/80">
+    <nav class="nvbar-links" aria-label="Principal">
+      <a href="#quienes-somos">About</a>
       <div class="dropdown-group relative">
-        <button id="servicios-toggle" class="flex items-center gap-1.5 hover:text-white transition-colors" aria-expanded="false" aria-controls="servicios-panel">
+        <button id="servicios-toggle" class="nvbar-dd" aria-expanded="false" aria-controls="servicios-panel">
           Services
           <svg width="10" height="6" viewBox="0 0 10 6" fill="none" class="mt-0.5 opacity-70"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>
         </button>
@@ -135,13 +136,12 @@
           </div>
         </div>
       </div>
-      <a href="#quienes-somos" class="hover:text-white transition-colors">About us</a>
-      <a href="#portafolio" onclick="showPortfolioPage(); return false;" class="hover:text-white transition-colors">Selected work</a>
+      <a href="/en/proyectos/">Projects</a>
+      <a href="#contacto">Contact</a>
     </nav>
 
     <div class="flex items-center gap-4">
       <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="es" class="" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="true" class="is-active">EN</button></div><button type="button" class="theme-toggle" data-theme-toggle="" aria-label="Switch between light and dark theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button>
-      <a href="#contacto" class="hidden md:inline-block btn-primary text-sm font-semibold px-5 py-2.5 rounded-full">Contact us</a>
       <button id="mobile-toggle" class="lg:hidden p-2 -mr-2" aria-label="Open menu">
         <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1H22M0 8H22M0 15H22" stroke="currentColor" stroke-width="1.6"></path></svg>
       </button>
@@ -159,9 +159,9 @@
     <a href="/en/growth-marketing/" class="block">Growth &amp; Marketing</a>
     <a href="/en/ai-automation/" class="block">AI &amp; Automation</a>
     <div class="h-px bg-white/10"></div>
-    <a href="#quienes-somos" onclick="closeMobile()" class="block">About us</a>
-    <a href="#portafolio" onclick="showPortfolioPage(); closeMobile(); return false;" class="block">Selected work</a>
-    <a href="#contacto" onclick="closeMobile()" class="block btn-primary text-center rounded-full py-3 font-semibold">Contact us</a>
+    <a href="#quienes-somos" onclick="closeMobile()" class="block">About</a>
+    <a href="/en/proyectos/" class="block">Projects</a>
+    <a href="#contacto" onclick="closeMobile()" class="block">Contact</a>
   </div>
 </header>
 
@@ -171,7 +171,7 @@
     <a class="dock-btn" data-nav="home" data-tooltip="Home" aria-label="Home" href="/en/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11L12 4L21 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 10V19H19V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     <a class="dock-btn" data-nav="servicios" data-tooltip="Services" aria-label="Services" href="/en/#servicios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"></rect></svg></a>
     <a class="dock-btn" data-nav="quienes-somos" data-tooltip="About us" aria-label="About us" href="/en/#quienes-somos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><circle cx="17" cy="8" r="2.4" stroke="currentColor" stroke-width="1.4"></circle><path d="M15.5 15.3c2.6.4 4.5 2 4.5 4.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></a>
-    <a class="dock-btn" data-nav="portafolio" data-tooltip="Selected work" aria-label="Selected work" href="/en/#portafolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></a>
+    <a class="dock-btn" data-nav="portafolio" data-tooltip="Projects" aria-label="Projects" href="/en/#portafolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8a2 2 0 012-2h4l2 2h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></a>
     <a class="dock-btn" data-nav="contacto" data-tooltip="Contact" aria-label="Contact" href="/en/#contacto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H8l-4 4V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></a>
   </div>
 </div>
@@ -393,183 +393,117 @@
 
   <!-- PORTAFOLIO (preview con auto-scroll) -->
   <section id="portafolio" class="h-sec h-sec--line">
-    <div class="h-wrap h-row-head">
-      <div>
-        <h2 class="h-title rv">Selected work</h2>
-        <p class="h-lead rv">A selection of projects in which strategy, creativity and technology work together.</p>
-      </div>
-      <button onclick="showPortfolioPage()" class="btn-ghost btn-lg rv" style="flex-shrink:0">View full portfolio</button>
-    </div>
     <div class="h-wrap">
-      <div id="portfolio-home-grid" class="pf-grid">
-        <button onclick="showProject('legacy-podcast')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="/assets/badge-legacy.png" alt="Legacy World" loading="lazy">
+      <div class="pj-head">
+        <h2 class="pj-title rv">Projects <span class="pj-count" data-pj-count="" aria-label="Número de proyectos">(10)</span></h2>
+        <p class="h-lead rv" style="max-width:34ch;margin:0">A selection of projects in which strategy, creativity and technology work together.</p>
+      </div>
+      <div id="portfolio-home-grid" class="pj-grid" data-pj-grid="" data-limit="6">
+        <a href="/en/proyectos/legacy-podcast/" class="pj pj-web" style="--span:8">
+          <div class="pj-m"><span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/web-legacy.jpg" alt="Legacy World" loading="lazy"></div>
+          <div class="pj-c">
+            <span class="pj-n">01</span>
+            <h3>Legacy World</h3>
+            <p class="pj-t">Content Production · Web &amp; Digital Development · Social Media</p>
+            <p class="pj-d">Podcast, online store and social media for a single brand.</p>
+            <span class="pj-go">View project <i aria-hidden="true">↗</i></span>
           </div>
-          <div class="pf-body">
-            <h3 class="font-display">Legacy World</h3>
-            <p class="pf-blurb">Podcast, online store and social media for a single brand.</p>
-            <div class="pf-tags"><span class="tag-pill">Content Production</span><span class="tag-pill">Web &amp; Digital Development</span><span class="tag-pill">Social Media</span></div>
-            <span class="pf-cta">View case <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </a>
+        <a href="/en/proyectos/mds-redes/" class="pj pj-reel" style="--span:4">
+          <div class="pj-m"><img src="/assets/reel-mds-1.jpg" alt="Inversiones MDS" loading="lazy"></div>
+          <div class="pj-c">
+            <span class="pj-n">02</span>
+            <h3>Inversiones MDS</h3>
+            <p class="pj-t">Social Media · Content Production</p>
+            <p class="pj-d">A real audience and organic leads from its Instagram.</p>
+            <span class="pj-go">View project <i aria-hidden="true">↗</i></span>
           </div>
-        </button>
-        <button onclick="showProject('decoplant-branding')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="/assets/badge-decoplant.png" alt="Decoplant" loading="lazy">
+        </a>
+        <a href="/en/proyectos/decoplant-branding/" class="pj pj-brand" style="--span:6">
+          <div class="pj-m"><img src="/assets/brand-decoplant.jpg" alt="Decoplant" loading="lazy"></div>
+          <div class="pj-c">
+            <span class="pj-n">03</span>
+            <h3>Decoplant</h3>
+            <p class="pj-t">Brand &amp; Design</p>
+            <p class="pj-d">Naming and visual identity for two business lines.</p>
+            <span class="pj-go">View project <i aria-hidden="true">↗</i></span>
           </div>
-          <div class="pf-body">
-            <h3 class="font-display">Decoplant</h3>
-            <p class="pf-blurb">Naming and visual identity for two business lines.</p>
-            <div class="pf-tags"><span class="tag-pill">Brand &amp; Design</span></div>
-            <span class="pf-cta">View case <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </a>
+        <a href="/en/proyectos/rdr-identidad/" class="pj pj-brand" style="--span:6">
+          <div class="pj-m"><img src="/assets/brand-rdr.jpg" alt="Multiservicios RDR" loading="lazy"></div>
+          <div class="pj-c">
+            <span class="pj-n">04</span>
+            <h3>Multiservicios RDR</h3>
+            <p class="pj-t">Brand &amp; Design</p>
+            <p class="pj-d">Identidad visual completa.</p>
+            <span class="pj-go">View project <i aria-hidden="true">↗</i></span>
           </div>
-        </button>
-        <button onclick="showProject('mds-redes')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="/assets/badge-mds.png" alt="Inversiones MDS" loading="lazy">
+        </a>
+        <a href="/en/proyectos/pizzi-redes/" class="pj pj-reel" style="--span:4">
+          <div class="pj-m"><img src="/assets/profile-pizzi.jpg" alt="Pizzi" loading="lazy"></div>
+          <div class="pj-c">
+            <span class="pj-n">05</span>
+            <h3>Pizzi</h3>
+            <p class="pj-t">Social Media</p>
+            <p class="pj-d">Social media management on Instagram.</p>
+            <span class="pj-go">View project <i aria-hidden="true">↗</i></span>
           </div>
-          <div class="pf-body">
-            <h3 class="font-display">Inversiones MDS</h3>
-            <p class="pf-blurb">A real audience and organic leads from its Instagram.</p>
-            <div class="pf-tags"><span class="tag-pill">Social Media</span><span class="tag-pill">Content Production</span></div>
-            <span class="pf-cta">View case <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        </a>
+        <a href="/en/proyectos/tecnoclean-identidad/" class="pj pj-brand" style="--span:8">
+          <div class="pj-m"><img src="/assets/brand-tecnoclean.jpg" alt="Corporación Tecnoclean" loading="lazy"></div>
+          <div class="pj-c">
+            <span class="pj-n">06</span>
+            <h3>Corporación Tecnoclean</h3>
+            <p class="pj-t">Brand &amp; Design</p>
+            <p class="pj-d">Identidad visual completa.</p>
+            <span class="pj-go">View project <i aria-hidden="true">↗</i></span>
           </div>
-        </button>
-        <button onclick="showProject('pizzi-redes')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="/assets/badge-pizzi.png" alt="Pizzi" loading="lazy">
-          </div>
-          <div class="pf-body">
-            <h3 class="font-display">Pizzi</h3>
-            <p class="pf-blurb">Social media management on Instagram.</p>
-            <div class="pf-tags"><span class="tag-pill">Social Media</span></div>
-            <span class="pf-cta">View case <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          </div>
-        </button>
-        <button onclick="showProject('rdr-identidad')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="/assets/badge-rdr.png" alt="Multiservicios RDR" loading="lazy">
-          </div>
-          <div class="pf-body">
-            <h3 class="font-display">Multiservicios RDR</h3>
-            <p class="pf-blurb">Identidad visual completa.</p>
-            <div class="pf-tags"><span class="tag-pill">Brand &amp; Design</span></div>
-            <span class="pf-cta">View case <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          </div>
-        </button>
-        <button onclick="showProject('tecnoclean-identidad')" class="pf-card glass hover-lift text-left">
-          <div class="pf-media">
-            <img src="/assets/badge-tecnoclean.png" alt="Corporación Tecnoclean" loading="lazy">
-          </div>
-          <div class="pf-body">
-            <h3 class="font-display">Corporación Tecnoclean</h3>
-            <p class="pf-blurb">Identidad visual completa.</p>
-            <div class="pf-tags"><span class="tag-pill">Brand &amp; Design</span></div>
-            <span class="pf-cta">View case <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 14L14 6M7 6h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-          </div>
-        </button></div>
+        </a></div>
+      <div class="pj-more"><a href="/en/proyectos/">See all projects <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
   <!-- TESTIMONIOS -->
-  <section class="h-sec h-sec--line" style="overflow:hidden">
-    <div class="h-wrap">
-      <h2 class="h-title rv" style="max-width:18ch;margin-bottom:56px">What people who have worked with us say</h2>
-    </div>
-    <div id="testimonials-static-grid" class="h-wrap grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="glass rounded-2xl p-8 flex flex-col ">
-        <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars"><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg></div>
-        <p class="text-white/75 leading-relaxed mb-6">Very efficient, they captured the essence of the brand we were looking for perfectly</p>
-        <div class="mt-auto">
-          <p class="font-medium text-white text-sm">Diana Patiño</p>
-          <p class="text-white/45 text-xs mt-0.5">Founder, Suministros Daponte, C.A / Decoplant</p>
-          <p class="text-white/35 text-[11px] mt-2 uppercase tracking-wide">Brand &amp; Design</p>
-        </div>
-      </div>
-      <div class="glass rounded-2xl p-8 flex flex-col ">
-        <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars"><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg></div>
-        <p class="text-white/75 leading-relaxed mb-6">Excellent work, very creative, and I'd recommend them 100%</p>
-        <div class="mt-auto">
-          <p class="font-medium text-white text-sm">Jhonny Civitillo</p>
-          <p class="text-white/45 text-xs mt-0.5">Founder, CEO, HPS</p>
-          <p class="text-white/35 text-[11px] mt-2 uppercase tracking-wide">Brand &amp; Design</p>
-        </div>
-      </div>
-      <div class="glass rounded-2xl p-8 flex flex-col ">
-        <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars"><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg></div>
-        <p class="text-white/75 leading-relaxed mb-6">A very professional and responsible service</p>
-        <div class="mt-auto">
-          <p class="font-medium text-white text-sm">Andrés Roa</p>
-          <p class="text-white/45 text-xs mt-0.5">Manager, Multiservicios RDR78</p>
-          <p class="text-white/35 text-[11px] mt-2 uppercase tracking-wide">Brand &amp; Design</p>
-        </div>
-      </div>
-      <div class="glass rounded-2xl p-8 flex flex-col ">
-        <div class="flex gap-1 mb-5" aria-label="5 out of 5 stars"><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg><svg class="star" width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"></path></svg></div>
-        <p class="text-white/75 leading-relaxed mb-6">Great experience</p>
-        <div class="mt-auto">
-          <p class="font-medium text-white text-sm">Miguel Sanchis</p>
-          <p class="text-white/45 text-xs mt-0.5">Vice president, Winners League Unimet</p>
-          <p class="text-white/35 text-[11px] mt-2 uppercase tracking-wide">Brand &amp; Design</p>
-        </div>
-      </div></div>
-    <div id="testimonials-marquee-wrap" class="marquee-wrap hidden overflow-hidden">
-      <div class="marquee-track gap-5 px-6" id="testimonials-marquee-track">
-        <div class="flex gap-5" id="testimonials-marquee-a"></div>
-        <div class="flex gap-5" id="testimonials-marquee-b"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="h-sec h-sec--line">
-    <div class="h-wrap h-faq">
-      <div>
-        <h2 class="h-title rv">Frequently asked questions</h2>
-        <p class="h-lead rv">Don't see yours? Write to us and we'll reply within 24 hours.</p>
-      </div>
-      <div class="space-y-3 rv">
-        <details class="faq-item group">
-          <summary class="faq-question list-none"><span>Do I have to hire all the services?</span><svg class="faq-chevron" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-          <div class="faq-answer" style="max-height:none;padding-bottom:20px;">No. Each project combines only the pieces it needs. You can start with a single discipline and add others when it makes sense.</div>
-        </details>
-        <details class="faq-item group">
-          <summary class="faq-question list-none"><span>How do we start?</span><svg class="faq-chevron" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-          <div class="faq-answer" style="max-height:none;padding-bottom:20px;">You tell us what you want to achieve or what's holding you back. We analyze the project and propose the next step within 24 hours.</div>
-        </details>
-        <details class="faq-item group">
-          <summary class="faq-question list-none"><span>Who will I work with day to day?</span><svg class="faq-chevron" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-          <div class="faq-answer" style="max-height:none;padding-bottom:20px;">With a team tailored to your project. We bring in specialists from each discipline, always under the same direction and the same standards.</div>
-        </details>
-        <details class="faq-item group">
-          <summary class="faq-question list-none"><span>How do we measure results?</span><svg class="faq-chevron" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-          <div class="faq-answer" style="max-height:none;padding-bottom:20px;">We start from a concrete goal and measure what happens after the solution goes live, to learn and optimize continuously.</div>
-        </details>
-        <details class="faq-item group">
-          <summary class="faq-question list-none"><span>What is GEO/AEO?</span><svg class="faq-chevron" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-          <div class="faq-answer" style="max-height:none;padding-bottom:20px;">It's the work that makes your brand appear and be accurately cited in the answers of AI search engines such as ChatGPT, Perplexity or Google AI Overviews, on top of traditional SEO.</div>
-        </details>
-        <details class="faq-item group">
-          <summary class="faq-question list-none"><span>Can I automate processes in my business with AI?</span><svg class="faq-chevron" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
-          <div class="faq-answer" style="max-height:none;padding-bottom:20px;">Yes. We design AI agents, chatbots and sales-process automations. First we detect where there are repetitive tasks worth automating.</div>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA FINAL / FOOTER -->
   <footer id="contacto" class="h-footer">
-    <div class="h-cta">
-      <div class="h-wrap" style="text-align:center">
-        <h2 class="h-title h-title--xl rv" style="margin-inline:auto;max-width:14ch">What do you want to build?</h2>
-        <p class="h-lead rv" style="margin:24px auto 0">Tell us what you want to achieve, what you want to improve or what's blocking your business's growth. We'll analyze the project and propose the next step.</p>
-        <div class="h-hero-ctas rv">
-          <button onclick="openContactForm('', null, 'audit')" class="btn-primary btn-lg" data-cta="audit">Book a free audit</button>
-          <a href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." data-msg="Hola, quiero contarles sobre mi proyecto." class="js-whatsapp-link btn-ghost btn-lg" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <section class="cf" aria-labelledby="cf-title">
+      <div class="cf-in">
+        <div>
+          <h2 class="cf-title" id="cf-title">Contact</h2>
+          <dl class="cf-data">
+            <div><dt>Email</dt><dd><a href="mailto:info@lestudio-crea.com">info@lestudio-crea.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a class="js-phone-link" href="tel:+34662490547">+34 662 490 547</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">Write to us</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener" class="ft-link">@lestudio_crea</a></dd></div>
+          </dl>
         </div>
-        <p class="h-hero-note" style="margin-top:20px">Prefer to talk? Call us on <a class="js-phone-link underline underline-offset-4" href="tel:+34662490547">+34 662 490 547</a></p>
+        <div id="contact-inline">
+          <form id="cf-form" class="cf-form" novalidate="" onsubmit="submitFooterContact(event)">
+            <div class="cf-f"><label for="cf-name">Your name *</label><input type="text" id="cf-name" autocomplete="name"></div>
+            <div class="cf-f"><label for="cf-company">Company</label><input type="text" id="cf-company" autocomplete="organization"></div>
+            <div class="cf-f"><label for="cf-email">Email *</label><input type="email" id="cf-email" autocomplete="email"></div>
+            <div class="cf-f"><label for="cf-phone">Phone</label><input type="tel" id="cf-phone" autocomplete="tel"></div>
+            <div class="cf-f full"><label for="cf-service">Service</label>
+              <select id="cf-service">
+                <option value="Social Media">Social Media</option>
+                <option value="Content Production">Content Production</option>
+                <option value="Brand &amp; Design">Brand &amp; Design</option>
+                <option value="Web &amp; Digital Development">Web &amp; Digital Development</option>
+                <option value="Growth &amp; Marketing">Growth &amp; Marketing</option>
+                <option value="AI &amp; Automation">AI &amp; Automation</option>
+                <option value="No estoy seguro" selected="">I'm not sure</option>
+              </select></div>
+            <div class="cf-f full"><label for="cf-message">Tell us about your project *</label><textarea id="cf-message" rows="4"></textarea></div>
+            <input type="text" name="_gotcha" id="cf-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">
+            <label class="cf-terms"><input type="checkbox" id="cf-terms"><span>I have read and accept the <a href="/en/privacidad/" target="_blank" rel="noopener">privacy policy</a> and that LE STUDIO may contact me to reply to my request.</span></label>
+            <p id="cf-error" class="cf-err hidden" role="alert" aria-live="assertive"></p>
+            <button id="cf-submit" type="submit" class="cf-send">Send message</button>
+          </form>
+          <div id="cf-ok" class="cf-state hidden"><h3>We received your project.</h3><p>We'll reply within 24 hours.</p></div>
+          <div id="cf-fail" class="cf-state hidden"><h3>We couldn't send it.</h3><p>Write to us directly on WhatsApp or by email and we'll sort it out right away.</p><a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a></div>
+        </div>
       </div>
-    </div>
+    </section>
     <div class="ft">
       <div class="ft-wrap">
         <div class="ft-top">
@@ -585,7 +519,7 @@
             <a href="/en/social-media/">Social Media</a><a href="/en/content-production/">Content Production</a><a href="/en/brand-design/">Brand &amp; Design</a><a href="/en/web-development/">Web &amp; Digital Development</a><a href="/en/growth-marketing/">Growth &amp; Marketing</a><a href="/en/ai-automation/">AI &amp; Automation</a>
           </nav>
           <nav class="ft-col" aria-label="Estudio"><h3>Estudio</h3>
-            <a href="/en/#quienes-somos">About us</a><a href="/en/#portafolio">Selected work</a><a href="/en/#faq">Questions</a><a href="/en/hosteleria/">Hospitality and local business</a>
+            <a href="/en/#quienes-somos">About us</a><a href="/en/proyectos/">Projects</a><a href="/en/preguntas-frecuentes/">Frequently asked questions</a><a href="/en/hosteleria/">Hospitality and local business</a>
           </nav>
           <nav class="ft-col" aria-label="Contact and legal"><h3>Contact</h3>
             <a data-msg="Hola, quiero contarles sobre mi proyecto." href="https://wa.me/584241859724?text=Hola%2C%20quiero%20contarles%20sobre%20mi%20proyecto." class="js-whatsapp-link ft-link" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/lestudio_crea/" target="_blank" rel="noopener" class="ft-link">Instagram</a><a class="js-call-reveal" href="tel:+34662490547">Call</a><a href="/en/privacidad/">Privacy</a>
@@ -966,7 +900,7 @@
 </div>
 
 <script src="/assets/config.js?v=1"></script>
-<script src="/assets/app.js?v=17" defer=""></script>
+<script src="/assets/app.js?v=18" defer=""></script>
 <script src="/assets/i18n.js?v=15" defer=""></script>
 <script src="/assets/intro.js?v=4" defer=""></script>
 
