@@ -611,17 +611,18 @@
 
   // Cada cliente se muestra con una "construcción" distinta según el tipo de proyecto:
   // web (marco de navegador), reel/redes (vertical), marca (identidad) y logo (portada pendiente).
+  // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
-    'Legacy World':           { kind: 'web',   span: 8,  cover: '/assets/web-legacy.jpg' },
-    'Inversiones MDS':        { kind: 'reel',  span: 4,  cover: '/assets/reel-mds-1.jpg' },
-    'Decoplant':              { kind: 'brand', span: 6,  cover: '/assets/brand-decoplant.jpg' },
-    'Multiservicios RDR':     { kind: 'brand', span: 6,  cover: '/assets/brand-rdr.jpg' },
-    'Pizzi':                  { kind: 'reel',  span: 4,  cover: '/assets/profile-pizzi.jpg' },
-    'Corporación Tecnoclean': { kind: 'brand', span: 8,  cover: '/assets/brand-tecnoclean.jpg' },
-    'Urbantex':               { kind: 'reel',  span: 4,  cover: '/assets/reel-urbantex-1.jpg' },
-    'HPS':                    { kind: 'logo',  span: 4,  cover: '/assets/badge-hps.png' },
-    'Synergy':                { kind: 'logo',  span: 4,  cover: '/assets/badge-synergy.png' },
-    'Winners League Unimet':  { kind: 'logo',  span: 12, cover: '/assets/badge-winners.png' }
+    'Legacy World':           { kind: 'web',   span: 8,  logo: 'legacy',     color: '#022a68' },
+    'Inversiones MDS':        { kind: 'reel',  span: 4,  logo: 'mds',        color: '#4c8696' },
+    'Decoplant':              { kind: 'brand', span: 6,  logo: 'decoplant',  color: '#3e3832' },
+    'Multiservicios RDR':     { kind: 'brand', span: 6,  logo: 'rdr',        color: '#3359c9' },
+    'Pizzi':                  { kind: 'reel',  span: 4,  logo: 'pizzi',      color: '#97031e' },
+    'Corporación Tecnoclean': { kind: 'brand', span: 8,  logo: 'tecnoclean', color: '#2c4ca6' },
+    'Urbantex':               { kind: 'reel',  span: 4,  logo: 'urbantex',   color: '#a45b31' },
+    'HPS':                    { kind: 'logo',  span: 4,  logo: 'hps',        color: '#2f2f2f' },
+    'Synergy':                { kind: 'logo',  span: 4,  logo: 'synergy',    color: '#2f2f2f' },
+    'Winners League Unimet':  { kind: 'logo',  span: 12, logo: 'winners',    color: '#b25419' }
   };
   function sortedPortfolioEntries(){
     const order = Object.keys(pjMeta);
@@ -632,12 +633,11 @@
   }
 
   function portfolioCardHTML(entry, i){
-    const m = pjMeta[entry.client] || { kind: 'logo', span: 6, cover: portfolioBadges[entry.badge] };
-    const n = String((i || 0) + 1).padStart(2, '0');
-    const frame = m.kind === 'web' ? '<span class="pj-bar" aria-hidden="true"><i></i><i></i><i></i></span>' : '';
+    const m = pjMeta[entry.client] || { kind: 'logo', span: 6, logo: null, color: '#2f2f2f' };
+    const logoUrl = m.logo ? marqueeLogos[m.logo] : '';
     return `
         <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
-          <div class="pj-m">${frame}<img src="${m.cover}" alt="${entry.client}" loading="lazy" /></div>
+          <div class="pj-m" style="background:${m.color}"><span class="pj-mk" role="img" aria-label="${entry.client}" style="--logo:url(${logoUrl})"></span></div>
           <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${entry.tags.join(' · ')}</p></div>
         </a>`;
   }
@@ -2717,15 +2717,6 @@
     servTogg.setAttribute('aria-expanded', 'false');
   }
 
-  // ---------- Servicios: las filas aparecen con animación al deslizar ----------
-  (function initServiceReveal(){
-    const rows = document.querySelectorAll('.sv-row');
-    if(!rows.length || prefersReducedMotion || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('sv-in'); io.unobserve(en.target); } });
-    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-    rows.forEach((r, i) => { r.classList.add('sv-pre'); r.style.setProperty('--i', i % 3); io.observe(r); });
-  })();
 
   // Run once everything above is initialized, so a direct/refreshed link like
   // #social-media, #portafolio or #proyecto-legacy-podcast (or the back/forward buttons)
