@@ -460,20 +460,19 @@
     //   testimonial -> { quote, name, role, company, rating }
     // ----------------------------------------------------------------------
     'kia-contenido': {
-      draft: true,   // BORRADOR OCULTO: falta contexto, reto, solución y cita del cliente
-      name: 'Kia Centro Marca — Contenido viral',
-      client: 'Kia Centro Marca',
+      name: 'Kia Centromarca — Contenido',
+      client: 'Kia Centromarca',
       badge: 'kia',
       tags: ['Content Production'],
       service: 'content-production',
-      embedType: 'link',
-      linkUrl: 'https://www.tiktok.com/@kiacentromarca',
-      linkLabel: 'Ver @kiacentromarca en TikTok',
-      metrics: [
-        { value: '128,1K', label: 'vistas en el vídeo del Suzuki Jimny' },
-        { value: '111,6K', label: 'vistas en el vídeo del Kia Picanto' }
-      ],
-      metricsNote: 'Cifras públicas de TikTok a noviembre de 2026.',
+    },
+    'nueveventicinco-web': {
+      name: 'nueveventicinco — E-commerce',
+      client: 'nueveventicinco',
+      badge: '925',
+      tags: ['Web & Digital Development'],
+      label: 'Website Development · E-commerce',
+      service: 'web-development',
     },
     'mds-contenido': {
       name: 'Inversiones MDS — Contenido',
@@ -620,10 +619,12 @@
   // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
     'legacy-contenido':       { logo: 'legacy',     color: '#022a68', video: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg' },
+    'kia-contenido':          { logo: 'kia',        color: '#06141f' },
     'mds-redes':              { logo: 'mds',        color: '#4c8696', img: 'assets/projects/mds-cover.jpg' },
     'decoplant-branding':     { logo: 'decoplant',  color: '#3e3832' },
     'legacy-podcast':         { logo: 'legacy',     color: '#022a68', img: 'assets/projects/legacy-podcast.jpg' },
     'pizzi-redes':            { logo: 'pizzi',      color: '#97031e', img: 'assets/projects/pizzi-cover.jpg' },
+    'nueveventicinco-web':    { logo: '925',        color: '#520e0d', img: 'assets/projects/925-cover.jpg' },
     'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#2c4ca6' },
     'legacy-world-web':       { logo: 'legacy',     color: '#022a68' },
     'urbantex-identidad':     { logo: 'urbantex',   color: '#a45b31' },
