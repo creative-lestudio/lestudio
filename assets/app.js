@@ -150,23 +150,23 @@
 
   // ---------- Marquee content (logos only, equal size & spacing) ----------
   const clients = [
-    { name: "Inversiones MDS", logo: "mds" },
+    { name: "Kia", logo: "kia" },
+    { name: "HPS", logo: "hps" },
     { name: "Legacy World", logo: "legacy" },
-    { name: "Pizzi", logo: "pizzi" },
     { name: "Urbantex", logo: "urbantex" },
-    { name: "Grupo Urbanísima", logo: "urbanisima" },
-    { name: "Multiservicios RDR", logo: "rdr" },
-    { name: "Corporación Tecnoclean", logo: "tecnoclean" },
-    { name: "Inprecasa", logo: "inprecasa" },
-    { name: "Repite", logo: "repite" },
-    { name: "Decoplant", logo: "decoplant" },
     { name: "925", logo: "925" },
     { name: "Synergy", logo: "synergy" },
-    { name: "HPS", logo: "hps" },
+    { name: "Inprecasa", logo: "inprecasa" },
+    { name: "Inversiones MDS", logo: "mds" },
+    { name: "Pizzi", logo: "pizzi" },
+    { name: "Caracas Mary", logo: "wm" },
+    { name: "Multiservicios RDR", logo: "rdr" },
+    { name: "Corporación Tecnoclean", logo: "tecnoclean" },
+    { name: "Decoplant", logo: "decoplant" },
+    { name: "Repite", logo: "repite" },
+    { name: "Grupo Urbanísima", logo: "urbanisima" },
     { name: "DFratelli", logo: "dfratelli" },
     { name: "Winners League Unimet", logo: "winners" },
-    { name: "Caracas Mary", logo: "wm" },
-    { name: "Kia", logo: "kia" },
   ];
 
   const marqueeLogos = {
@@ -270,7 +270,7 @@
       if(moved){ e.stopPropagation(); e.preventDefault(); moved = false; }
     }, true);
   }
-  initDragMarquee('cl-wrap-1', 'cl-track-1', 0.6);
+  initDragMarquee('cl-wrap-1', 'cl-track-1', 1.2);
 
   // ---------- About: las letras se rellenan de blanco a medida que se desliza ----------
   (function initAboutFill(){
