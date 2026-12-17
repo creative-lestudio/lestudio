@@ -235,6 +235,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/proyectos/hps-asesoria/"/>
   </url>
   <url>
+    <loc>https://lestudio-crea.com/proyectos/legacy-branding/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/proyectos/legacy-branding/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/proyectos/legacy-branding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/proyectos/legacy-branding/"/>
+  </url>
+  <url>
+    <loc>https://lestudio-crea.com/en/proyectos/legacy-branding/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/proyectos/legacy-branding/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/proyectos/legacy-branding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/proyectos/legacy-branding/"/>
+  </url>
+  <url>
+    <loc>https://lestudio-crea.com/proyectos/legacy-contenido/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/proyectos/legacy-contenido/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/proyectos/legacy-contenido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/proyectos/legacy-contenido/"/>
+  </url>
+  <url>
+    <loc>https://lestudio-crea.com/en/proyectos/legacy-contenido/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lestudio-crea.com/proyectos/legacy-contenido/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lestudio-crea.com/en/proyectos/legacy-contenido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lestudio-crea.com/proyectos/legacy-contenido/"/>
+  </url>
+  <url>
     <loc>https://lestudio-crea.com/proyectos/legacy-podcast/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>

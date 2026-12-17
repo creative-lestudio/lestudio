@@ -1465,3 +1465,5 @@ body .pp-tile.pp-two{ place-items:stretch; } .pp-two .pp-mk{ width:min(30vw,380p
 .pp-ep{ margin:0; } .pp-ep figcaption{ font-size:.9rem; opacity:.6; padding-top:10px; }
 .pp-note{ margin:clamp(14px,2vw,26px) 0 0; font-size:clamp(1.05rem,1.45vw,1.4rem); font-weight:300; }
 @media (max-width:800px){ .pp-eps{ grid-template-columns:1fr; } }
+.pj .pj-m .pj-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.pj .pj-m.has-img{ background-size:cover; background-position:center; background-repeat:no-repeat; }

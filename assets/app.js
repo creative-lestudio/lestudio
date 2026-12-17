@@ -339,6 +339,7 @@
       client: 'Legacy World',
       badge: 'legacy',
       tags: ['Content Production'],
+      label: 'Podcast Production',
       service: 'content-production',
       embedType: 'youtube',
       thumb: '/assets/video-podcast-1.jpg',
@@ -354,6 +355,20 @@
         { value: '2,3K', label: 'vistas del episodio 2 en YouTube' }
       ],
       metricsNote: 'Cifras públicas de YouTube y TikTok a noviembre de 2026.',
+    },
+    'legacy-contenido': {
+      name: 'Legacy World — Contenido',
+      client: 'Legacy World',
+      badge: 'legacy',
+      tags: ['Content Production'],
+      service: 'content-production',
+    },
+    'legacy-branding': {
+      name: 'Legacy World — Branding',
+      client: 'Legacy World',
+      badge: 'legacy',
+      tags: ['Brand & Design'],
+      service: 'brand-design',
     },
     'legacy-world-web': {
       name: 'Legacy World — Sitio Web',
@@ -578,21 +593,12 @@
   // Legacy World) still get grouped into a single portfolio entry, with all their
   // project tags combined. Clicking opens the first project; a tab switcher inside
   // lets people flip to the sibling project(s).
+  // Un proyecto = una ficha. Cada servicio de una misma marca se muestra por separado.
   function getUniqueClientEntries(){
-    const seen = [];
-    const bySlug = {};
-    Object.keys(projects).forEach(slug => {
+    return Object.keys(projects).filter(slug => !projects[slug].draft).map(slug => {
       const p = projects[slug];
-      if(p.draft) return;   // los casos en borrador no se muestran hasta que se completen
-      let entry = bySlug[p.client];
-      if(!entry){
-        entry = { slug, client: p.client, badge: p.badge, tags: [] };
-        bySlug[p.client] = entry;
-        seen.push(entry);
-      }
-      p.tags.forEach(t => { if(!entry.tags.includes(t)) entry.tags.push(t); });
+      return { slug, client: p.client, badge: p.badge, tags: p.tags.slice(), label: p.label || '' };
     });
-    return seen;
   }
 
   // Una línea por cliente para que cada tarjeta se lea de un vistazo.
@@ -613,34 +619,43 @@
   // web (marco de navegador), reel/redes (vertical), marca (identidad) y logo (portada pendiente).
   // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
-    'Legacy World':           { kind: 'web',   span: 8,  logo: 'legacy',     color: '#022a68', img: 'assets/projects/legacy-web.jpg', fit: true },
-    'Inversiones MDS':        { kind: 'reel',  span: 4,  logo: 'mds',        color: '#4c8696', img: 'assets/projects/mds-cover.jpg' },
-    'Decoplant':              { kind: 'brand', span: 6,  logo: 'decoplant',  color: '#3e3832' },
-    'Multiservicios RDR':     { kind: 'brand', span: 6,  logo: 'rdr',        color: '#3359c9' },
-    'Pizzi':                  { kind: 'reel',  span: 4,  logo: 'pizzi',      color: '#97031e', img: 'assets/projects/pizzi-cover.jpg' },
-    'Corporación Tecnoclean': { kind: 'brand', span: 8,  logo: 'tecnoclean', color: '#2c4ca6' },
-    'Urbantex':               { kind: 'reel',  span: 4,  logo: 'urbantex',   color: '#a45b31' },
-    'HPS':                    { kind: 'logo',  span: 4,  logo: 'hps',        color: '#2f2f2f' },
-    'Synergy':                { kind: 'logo',  span: 4,  logo: 'synergy',    color: '#2f2f2f' },
-    'Winners League Unimet':  { kind: 'logo',  span: 12, logo: 'winners',    color: '#b25419' }
+    'legacy-contenido':       { logo: 'legacy',     color: '#022a68', video: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg' },
+    'mds-redes':              { logo: 'mds',        color: '#4c8696', img: 'assets/projects/mds-cover.jpg' },
+    'decoplant-branding':     { logo: 'decoplant',  color: '#3e3832' },
+    'legacy-podcast':         { logo: 'legacy',     color: '#022a68', img: 'assets/projects/legacy-podcast.jpg' },
+    'pizzi-redes':            { logo: 'pizzi',      color: '#97031e', img: 'assets/projects/pizzi-cover.jpg' },
+    'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#2c4ca6' },
+    'legacy-world-web':       { logo: 'legacy',     color: '#022a68' },
+    'urbantex-identidad':     { logo: 'urbantex',   color: '#a45b31' },
+    'rdr-identidad':          { logo: 'rdr',        color: '#3359c9' },
+    'legacy-branding':        { logo: 'legacy',     color: '#022a68' },
+    'hps-asesoria':           { logo: 'hps',        color: '#2f2f2f' },
+    'synergy-fichas':         { logo: 'synergy',    color: '#2f2f2f' },
+    'winners-producto':       { logo: 'winners',    color: '#b25419' },
+    'legacy-redes':           { logo: 'legacy',     color: '#022a68' },
+    'mds-contenido':          { logo: 'mds',        color: '#4c8696' },
+    'urbantex-contenido':     { logo: 'urbantex',   color: '#a45b31' }
   };
   function sortedPortfolioEntries(){
     const order = Object.keys(pjMeta);
     return getUniqueClientEntries().slice().sort((a, b) => {
-      const ia = order.indexOf(a.client), ib = order.indexOf(b.client);
+      const ia = order.indexOf(a.slug), ib = order.indexOf(b.slug);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
   }
 
   function portfolioCardHTML(entry, i){
-    const m = pjMeta[entry.client] || { kind: 'logo', span: 6, logo: null, color: '#2f2f2f' };
+    const m = pjMeta[entry.slug] || { logo: null, color: '#2f2f2f' };
     const logoUrl = m.logo ? marqueeLogos[m.logo] : '';
+    const media = m.video
+      ? `<div class="pj-m has-img" style="background-color:${m.color}"><video class="pj-vid" autoplay muted loop playsinline preload="metadata" poster="/${m.poster}" aria-label="${entry.client}"><source src="/${m.video}" type="video/mp4"></video></div>`
+      : m.img
+        ? `<div class="pj-m has-img" role="img" aria-label="${entry.client}" style="--img:url(/${m.img});background-color:${m.color}"></div>`
+        : `<div class="pj-m" style="background:${m.color}"><span class="pj-mk" role="img" aria-label="${entry.client}" style="--logo:url(${logoUrl})"></span></div>`;
     return `
-        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
-          ${m.img
-            ? `<div class="pj-m has-img${m.fit ? ' fit' : ''}" role="img" aria-label="${entry.client}" style="--img:url(/${m.img});background-color:${m.color}"></div>`
-            : `<div class="pj-m" style="background:${m.color}"><span class="pj-mk" role="img" aria-label="${entry.client}" style="--logo:url(${logoUrl})"></span></div>`}
-          <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${entry.tags.join(' · ')}</p></div>
+        <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj">
+          ${media}
+          <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${entry.label || entry.tags.join(' · ')}</p></div>
         </a>`;
   }
 
