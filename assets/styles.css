@@ -1467,3 +1467,4 @@ body .pp-tile.pp-two{ place-items:stretch; } .pp-two .pp-mk{ width:min(30vw,380p
 @media (max-width:800px){ .pp-eps{ grid-template-columns:1fr; } }
 .pj .pj-m .pj-vid{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .pj .pj-m.has-img{ background-size:cover; background-position:center; background-repeat:no-repeat; }
+.vh-img{ display:block !important; object-position:center 55%; }

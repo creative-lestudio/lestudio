@@ -200,7 +200,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="assets/styles.css?v=57">
+<link rel="stylesheet" href="assets/styles.css?v=58">
 <link rel="stylesheet" href="assets/tailwind.css?v=5">
 <script>try{if(!sessionStorage.getItem("intro_seen")&&!/[?&](nointro|utm_|gclid|fbclid)/.test(location.search)&&!(document.referrer&&document.referrer.indexOf(location.origin)!==0)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");setTimeout(function(){document.documentElement.classList.remove("intro-on")},16000)}}catch(e){}</script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__appReady)document.documentElement.classList.remove("js")},3500);</script>
@@ -307,7 +307,7 @@
 
   <!-- HERO -->
   <section class="vh" aria-label="Presentación">
-    <video class="vh-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+    <picture><source media="(max-width:700px)" srcset="assets/hero-img-mobile.jpg"><img class="vh-video vh-img" src="assets/hero-img-desktop.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"></picture>
     <div class="vh-scrim" aria-hidden="true"></div>
     <div class="vh-wrap">
       <h1 class="vh-title hero-in" style="--d:.05s">Estudio digital y creativo en España y Venezuela</h1>
