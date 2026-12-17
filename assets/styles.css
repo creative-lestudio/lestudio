@@ -1439,3 +1439,11 @@ body .pp-tile.pp-two{ aspect-ratio:auto; border-radius:0; overflow:visible; gap:
 .pp-two > div{ aspect-ratio:4/3; border-radius:18px; }
 @media (max-width:800px){ .pp-two > div{ aspect-ratio:16/9; } }
 body .pp-tile.pp-two{ place-items:stretch; } .pp-two .pp-mk{ width:min(30vw,380px); }
+.pp-hero{ position:relative; overflow:hidden; }
+.pp-hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.pp-img{ background-size:cover; background-position:center; background-repeat:no-repeat; }
+.pj .pj-m.has-img{ background-size:cover; background-position:center; background-repeat:no-repeat; }
+.pj .pj-m.has-img{ background-image:var(--img); }
+.pj .pj-m.has-img.fit{ background-image:none; }
+.pj .pj-m.has-img.fit::before{ content:""; position:absolute; inset:-8%; background:var(--img) center/cover; filter:blur(22px) brightness(.9); }
+.pj .pj-m.has-img.fit::after{ content:""; position:absolute; inset:0; background:var(--img) center/contain no-repeat; }

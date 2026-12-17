@@ -613,11 +613,11 @@
   // web (marco de navegador), reel/redes (vertical), marca (identidad) y logo (portada pendiente).
   // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
-    'Legacy World':           { kind: 'web',   span: 8,  logo: 'legacy',     color: '#022a68' },
-    'Inversiones MDS':        { kind: 'reel',  span: 4,  logo: 'mds',        color: '#4c8696' },
+    'Legacy World':           { kind: 'web',   span: 8,  logo: 'legacy',     color: '#022a68', img: 'assets/projects/legacy-web.jpg', fit: true },
+    'Inversiones MDS':        { kind: 'reel',  span: 4,  logo: 'mds',        color: '#4c8696', img: 'assets/projects/mds-cover.jpg' },
     'Decoplant':              { kind: 'brand', span: 6,  logo: 'decoplant',  color: '#3e3832' },
     'Multiservicios RDR':     { kind: 'brand', span: 6,  logo: 'rdr',        color: '#3359c9' },
-    'Pizzi':                  { kind: 'reel',  span: 4,  logo: 'pizzi',      color: '#97031e' },
+    'Pizzi':                  { kind: 'reel',  span: 4,  logo: 'pizzi',      color: '#97031e', img: 'assets/projects/pizzi-cover.jpg' },
     'Corporación Tecnoclean': { kind: 'brand', span: 8,  logo: 'tecnoclean', color: '#2c4ca6' },
     'Urbantex':               { kind: 'reel',  span: 4,  logo: 'urbantex',   color: '#a45b31' },
     'HPS':                    { kind: 'logo',  span: 4,  logo: 'hps',        color: '#2f2f2f' },
@@ -637,7 +637,9 @@
     const logoUrl = m.logo ? marqueeLogos[m.logo] : '';
     return `
         <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj pj-${m.kind}" style="--span:${m.span}">
-          <div class="pj-m" style="background:${m.color}"><span class="pj-mk" role="img" aria-label="${entry.client}" style="--logo:url(${logoUrl})"></span></div>
+          ${m.img
+            ? `<div class="pj-m has-img${m.fit ? ' fit' : ''}" role="img" aria-label="${entry.client}" style="--img:url(/${m.img});background-color:${m.color}"></div>`
+            : `<div class="pj-m" style="background:${m.color}"><span class="pj-mk" role="img" aria-label="${entry.client}" style="--logo:url(${logoUrl})"></span></div>`}
           <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${entry.tags.join(' · ')}</p></div>
         </a>`;
   }
