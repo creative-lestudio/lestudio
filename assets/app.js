@@ -466,6 +466,14 @@
       tags: ['Content Production'],
       service: 'content-production',
     },
+    'nueveventicinco-web': {
+      name: 'nueveventicinco — E-commerce',
+      client: 'nueveventicinco',
+      badge: '925',
+      tags: ['Web & Digital Development'],
+      label: 'Website Development · E-commerce',
+      service: 'web-development',
+    },
     'mds-contenido': {
       name: 'Inversiones MDS — Contenido',
       client: 'Inversiones MDS',
@@ -616,6 +624,7 @@
     'decoplant-branding':     { logo: 'decoplant',  color: '#3e3832' },
     'legacy-podcast':         { logo: 'legacy',     color: '#022a68', img: 'assets/projects/legacy-podcast.jpg' },
     'pizzi-redes':            { logo: 'pizzi',      color: '#97031e', img: 'assets/projects/pizzi-cover.jpg' },
+    'nueveventicinco-web':    { logo: '925',        color: '#520e0d', img: 'assets/projects/925-cover.jpg' },
     'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#2c4ca6' },
     'legacy-world-web':       { logo: 'legacy',     color: '#022a68' },
     'urbantex-identidad':     { logo: 'urbantex',   color: '#a45b31' },
