@@ -272,6 +272,23 @@
   }
   initDragMarquee('cl-wrap-1', 'cl-track-1', 1.2);
 
+  // ---------- Hero: clips de video en orden aleatorio ----------
+  (function initHeroClips(){
+    const v = document.getElementById('hero-video');
+    if(!v) return;
+    const total = 6;
+    const order = Array.from({ length: total }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+    let k = 0;
+    const play = () => {
+      const id = order[k % total];
+      v.poster = '/assets/hero/clip' + id + '.jpg';
+      v.src = '/assets/hero/clip' + id + '.mp4';
+      const p = v.play(); if(p && p.catch) p.catch(() => {});
+    };
+    v.addEventListener('ended', () => { k++; play(); });
+    play();
+  })();
+
   // ---------- About: las letras se rellenan de blanco a medida que se desliza ----------
   (function initAboutFill(){
     const el = document.querySelector('.ab-text');
@@ -618,24 +635,24 @@
   // web (marco de navegador), reel/redes (vertical), marca (identidad) y logo (portada pendiente).
   // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
-    'legacy-contenido':       { logo: 'legacy',     color: '#022a68', video: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg' },
-    'kia-contenido':          { logo: 'kia',        color: '#06141f' },
-    'mds-redes':              { logo: 'mds',        color: '#4c8696', img: 'assets/projects/mds-cover.jpg' },
-    'decoplant-branding':     { logo: 'decoplant',  color: '#3e3832' },
-    'legacy-podcast':         { logo: 'legacy',     color: '#022a68', img: 'assets/projects/legacy-podcast.jpg' },
-    'pizzi-redes':            { logo: 'pizzi',      color: '#97031e', img: 'assets/projects/pizzi-cover.jpg' },
-    'nueveventicinco-web':    { logo: '925',        color: '#520e0d', img: 'assets/projects/925-cover.jpg' },
-    'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#2c4ca6' },
-    'legacy-world-web':       { logo: 'legacy',     color: '#022a68' },
-    'urbantex-identidad':     { logo: 'urbantex',   color: '#a45b31' },
-    'rdr-identidad':          { logo: 'rdr',        color: '#3359c9' },
-    'legacy-branding':        { logo: 'legacy',     color: '#022a68' },
-    'hps-asesoria':           { logo: 'hps',        color: '#2f2f2f' },
-    'synergy-fichas':         { logo: 'synergy',    color: '#2f2f2f' },
-    'winners-producto':       { logo: 'winners',    color: '#b25419' },
-    'legacy-redes':           { logo: 'legacy',     color: '#022a68' },
-    'mds-contenido':          { logo: 'mds',        color: '#4c8696' },
-    'urbantex-contenido':     { logo: 'urbantex',   color: '#a45b31' }
+    'legacy-contenido':       { logo: 'legacy',     color: '#0443a4', video: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg' },
+    'kia-contenido':          { logo: 'kia',        color: '#084473' },
+    'mds-redes':              { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover.jpg' },
+    'decoplant-branding':     { logo: 'decoplant',  color: '#6c5845' },
+    'legacy-podcast':         { logo: 'legacy',     color: '#0443a4', img: 'assets/projects/legacy-podcast.jpg' },
+    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-cover.jpg' },
+    'nueveventicinco-web':    { logo: '925',        color: '#950705', img: 'assets/projects/925-cover.jpg' },
+    'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#1e51e1' },
+    'legacy-world-web':       { logo: 'legacy',     color: '#0443a4' },
+    'urbantex-identidad':     { logo: 'urbantex',   color: '#db6724' },
+    'rdr-identidad':          { logo: 'rdr',        color: '#1b4ee4' },
+    'legacy-branding':        { logo: 'legacy',     color: '#0443a4' },
+    'hps-asesoria':           { logo: 'hps',        color: '#515151' },
+    'synergy-fichas':         { logo: 'synergy',    color: '#515151' },
+    'winners-producto':       { logo: 'winners',    color: '#f96406' },
+    'legacy-redes':           { logo: 'legacy',     color: '#0443a4' },
+    'mds-contenido':          { logo: 'mds',        color: '#43a2bc' },
+    'urbantex-contenido':     { logo: 'urbantex',   color: '#db6724' }
   };
   function sortedPortfolioEntries(){
     const order = Object.keys(pjMeta);
@@ -645,8 +662,17 @@
     });
   }
 
+  // Nombres de servicio para mostrar en español (los valores internos y de formulario siguen igual).
+  // En la versión /en/ el traductor (i18n.js) los devuelve a inglés.
+  const SVC_ES = {
+    'Social Media': 'Redes Sociales', 'Content Production': 'Producción de Contenido', 'Brand & Design': 'Marca y Diseño',
+    'Web & Digital Development': 'Desarrollo Web y Digital', 'Growth & Marketing': 'Crecimiento y Marketing', 'AI & Automation': 'IA y Automatización',
+    'Podcast Production': 'Producción de Podcast', 'Website Development · E-commerce': 'Desarrollo Web · E-commerce'
+  };
+  const svcLabel = (t) => SVC_ES[t] || t;
+
   function portfolioCardHTML(entry, i){
-    const m = pjMeta[entry.slug] || { logo: null, color: '#2f2f2f' };
+    const m = pjMeta[entry.slug] || { logo: null, color: '#515151' };
     const logoUrl = m.logo ? marqueeLogos[m.logo] : '';
     const media = m.video
       ? `<div class="pj-m has-img" style="background-color:${m.color}"><video class="pj-vid" autoplay muted loop playsinline preload="metadata" poster="/${m.poster}" aria-label="${entry.client}"><source src="/${m.video}" type="video/mp4"></video></div>`
@@ -656,7 +682,7 @@
     return `
         <a href="${PAGE_BASE}proyectos/${entry.slug}/" class="pj">
           ${media}
-          <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${entry.label || entry.tags.join(' · ')}</p></div>
+          <div class="pj-c"><h3>${entry.client}</h3><p class="pj-s">${svcLabel(entry.label) || entry.tags.map(svcLabel).join(' · ')}</p></div>
         </a>`;
   }
 
@@ -680,7 +706,7 @@
       if(filterEl){
         const tags = all.reduce((acc, e) => { e.tags.forEach(t => { if(!acc.includes(t)) acc.push(t); }); return acc; }, []);
         const count = (t) => all.filter(e => e.tags.includes(t)).length;
-        filterEl.innerHTML = ['Todos'].concat(tags).map(f => `<button type="button" data-f="${f}" class="pf-chip${f === 'Todos' ? ' is-active' : ''}">${f} <sup>${f === 'Todos' ? all.length : count(f)}</sup></button>`).join('');
+        filterEl.innerHTML = ['Todos'].concat(tags).map(f => `<button type="button" data-f="${f}" class="pf-chip${f === 'Todos' ? ' is-active' : ''}">${svcLabel(f)} <sup>${f === 'Todos' ? all.length : count(f)}</sup></button>`).join('');
         filterEl.onclick = (ev) => { const b = ev.target.closest('[data-f]'); if(b) paint(b.dataset.f); };
       }
       paint('Todos');
@@ -705,7 +731,7 @@
         <div class="mt-auto">
           <p class="font-medium text-white text-sm">${nameLine}</p>
           <p class="text-white/45 text-xs mt-0.5">${roleLine}</p>
-          <p class="text-white/35 text-[11px] mt-2 uppercase tracking-wide">${t.serviceLabel}</p>
+          <p class="text-white/35 text-[11px] mt-2 uppercase tracking-wide">${svcLabel(t.serviceLabel)}</p>
         </div>
       </div>`;
   }
@@ -797,7 +823,7 @@
     ],
   };
 
-  const pricingLabels = { identidad: 'Identidad Visual', social: 'Social Media', web: 'Desarrollo Web' };
+  const pricingLabels = { identidad: 'Identidad Visual', social: 'Redes Sociales', web: 'Desarrollo Web' };
   const pricingServiceValue = { identidad: 'Brand & Design', social: 'Social Media', web: 'Web & Digital Development' };
 
   const pricingMeta = {
