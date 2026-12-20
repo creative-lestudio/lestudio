@@ -274,19 +274,35 @@
 
   // ---------- Hero: clips de video en orden aleatorio ----------
   (function initHeroClips(){
-    const v = document.getElementById('hero-video');
-    if(!v) return;
+    const a = document.getElementById('hero-video');
+    if(!a) return;
     const total = 6;
     const order = Array.from({ length: total }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
-    let k = 0;
-    const play = () => {
-      const id = order[k % total];
-      v.poster = '/assets/hero/clip' + id + '.jpg';
-      v.src = '/assets/hero/clip' + id + '.mp4';
-      const p = v.play(); if(p && p.catch) p.catch(() => {});
+    const b = a.cloneNode(false);
+    b.id = ''; b.removeAttribute('autoplay');
+    a.parentNode.insertBefore(b, a.nextSibling);
+    [a, b].forEach(el => { el.removeAttribute('poster'); el.style.opacity = '0'; });
+    let cur = a, nxt = b, k = 0;
+    const load = (el, i) => { el.src = '/assets/hero/clip' + order[i % total] + '.mp4'; el.load(); };
+    // Corte simple: el siguiente clip se precarga y solo se muestra cuando ya está reproduciendo.
+    const swap = () => {
+      const incoming = nxt, outgoing = cur;
+      const go = () => {
+        incoming.style.opacity = '1';
+        outgoing.style.opacity = '0';
+        cur = incoming; nxt = outgoing; k++;
+        outgoing.pause();
+        load(nxt, k + 1);
+      };
+      incoming.currentTime = 0;
+      incoming.addEventListener('playing', () => requestAnimationFrame(go), { once: true });
+      const p = incoming.play(); if(p && p.catch) p.catch(() => {});
     };
-    v.addEventListener('ended', () => { k++; play(); });
-    play();
+    [a, b].forEach(el => el.addEventListener('ended', () => { if(el === cur) swap(); }));
+    a.addEventListener('playing', () => { a.style.opacity = '1'; }, { once: true });
+    load(a, 0);
+    const p0 = a.play(); if(p0 && p0.catch) p0.catch(() => {});
+    load(b, 1);
   })();
 
   // ---------- About: las letras se rellenan de blanco a medida que se desliza ----------
@@ -640,7 +656,7 @@
     'mds-redes':              { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover.jpg' },
     'decoplant-branding':     { logo: 'decoplant',  color: '#6c5845' },
     'legacy-podcast':         { logo: 'legacy',     color: '#0443a4', img: 'assets/projects/legacy-podcast.jpg' },
-    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-cover.jpg' },
+    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-portada.jpg' },
     'nueveventicinco-web':    { logo: '925',        color: '#950705', img: 'assets/projects/925-cover.jpg' },
     'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#1e51e1' },
     'legacy-world-web':       { logo: 'legacy',     color: '#0443a4' },

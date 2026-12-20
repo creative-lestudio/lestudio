@@ -1479,3 +1479,24 @@ body .vh .vh-title{ font-size:clamp(1.9rem,4.4vw,4.4rem); max-width:18ch; }
 @media (max-width:700px){ body .vh .vh-title{ font-size:clamp(1.8rem,8.6vw,3rem); } }
 body .vh .vh-title{ font-size:clamp(1.9rem,4.4vw,4.4rem) !important; max-width:18ch !important; }
 @media (max-width:700px){ body .vh .vh-title{ font-size:clamp(1.8rem,8.4vw,3rem) !important; } }
+
+/* IA y Automatización: 3 líneas de servicio */
+.ai-tabs{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 clamp(36px,5vw,64px); }
+.ai-tabs a{ display:inline-flex; align-items:center; gap:10px; padding:11px 20px; border:1px solid var(--line); border-radius:999px; font-size:.92rem; color:rgb(var(--ink)); transition:border-color .3s ease, background .3s ease; }
+.ai-tabs a i{ font-style:normal; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.14em; color:var(--accent); }
+.ai-tabs a:hover{ border-color:rgb(var(--ink) / .4); background:rgb(var(--ink) / .05); }
+.ai-sec{ counter-reset:sv; scroll-margin-top:90px; padding-top:clamp(28px,4vw,48px); margin-top:clamp(28px,4vw,48px); border-top:1px solid var(--line); }
+.ai-sec:first-of-type{ border-top:0; margin-top:0; padding-top:0; }
+.ai-head{ display:grid; grid-template-columns:auto 1fr; column-gap:18px; row-gap:8px; align-items:baseline; margin-bottom:28px; max-width:46rem; }
+.ai-num{ font-family:var(--font-mono); font-size:.8rem; letter-spacing:.16em; color:var(--accent); grid-row:1; }
+.ai-head h3{ font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.12; color:rgb(var(--ink)); grid-row:1; }
+.ai-head p{ grid-column:2; color:rgb(var(--ink) / .6); font-size:15px; line-height:1.6; }
+.ai-reels{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.ai-reel{ margin:0; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.ai-reel-f{ aspect-ratio:9/17; border-radius:16px; overflow:hidden; background:#111; border:1px solid var(--line); }
+.ai-reel-f iframe{ display:block; width:100%; height:100%; border:0; }
+.ai-reel a{ font-size:.85rem; color:rgb(var(--ink) / .65); }
+.ai-reel a:hover{ color:rgb(var(--ink)); }
+@media (max-width:900px){ .ai-reels{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:700px){ .ai-head{ grid-template-columns:1fr; } .ai-num,.ai-head h3,.ai-head p{ grid-column:1; } .ai-head h3{ grid-row:2; } .ai-head p{ grid-row:3; } }
+@media (max-width:420px){ .ai-reels{ gap:10px; } }
