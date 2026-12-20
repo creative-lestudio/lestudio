@@ -656,7 +656,7 @@
     'mds-redes':              { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover.jpg' },
     'decoplant-branding':     { logo: 'decoplant',  color: '#6c5845' },
     'legacy-podcast':         { logo: 'legacy',     color: '#0443a4', img: 'assets/projects/legacy-podcast.jpg' },
-    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-cover.jpg' },
+    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-portada.jpg' },
     'nueveventicinco-web':    { logo: '925',        color: '#950705', img: 'assets/projects/925-cover.jpg' },
     'tecnoclean-identidad':   { logo: 'tecnoclean', color: '#1e51e1' },
     'legacy-world-web':       { logo: 'legacy',     color: '#0443a4' },
