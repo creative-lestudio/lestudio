@@ -1,3 +1,7 @@
 node_modules/
 out/
 layers/
+audio/*.wav
+audio/*.f32
+entregables/Creacion_*.mp4
+entregables/*.zip

@@ -43,6 +43,9 @@ export const Defs: React.FC<{seed?: number}> = ({seed = 1}) => (
       {lg("g-tunic", [[0, "#F1F2E6"], [0.55, C.tunic], [1, C.tunicShade]], 0.7, 1)}
       {lg("g-sash", [[0, "#7C987F"], [1, C.sashShade]])}
       {lg("g-wool", [[0, "#FFF7E6"], [0.6, C.wool], [1, C.woolShade]], 0.5, 1)}
+      {lg("g-cloth-a", [[0, "#C2A674"], [1, "#7C6A3E"]], 0.5, 1)}
+      {lg("g-cloth-b", [[0, "#F2D9B8"], [1, "#C98F66"]], 0.5, 1)}
+      {lg("g-night", [[0, "#03040B"], [0.6, "#0A1233"], [1, "#16205A"]])}
       {lg("g-ray", [[0, "#FFF3C4", 0.55], [1, "#FFF3C4", 0]])}
       <radialGradient id="g-sun"><stop offset="0" stopColor="#FFF6D0" stopOpacity="0.95" /><stop offset="0.35" stopColor="#FFE9A8" stopOpacity="0.4" /><stop offset="1" stopColor="#FFE9A8" stopOpacity="0" /></radialGradient>
       <radialGradient id="g-vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stopColor="#1A1030" stopOpacity="0" /><stop offset="1" stopColor="#1A1030" stopOpacity="0.55" /></radialGradient>

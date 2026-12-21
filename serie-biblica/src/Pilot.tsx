@@ -7,7 +7,7 @@ import {FPS} from "./style/tokens";
 import {easeInOut, clamp, sstep} from "./style/rng";
 import {T} from "./timing";
 
-const Grade: React.FC<{warm: number}> = ({warm}) => (
+export const Grade: React.FC<{warm: number}> = ({warm}) => (
   <svg width={1080} height={1920} style={{position: "absolute", inset: 0, pointerEvents: "none"}}>
     <rect width={1080} height={1920} fill="#FF9A3C" opacity={0.1 + 0.22 * warm} style={{mixBlendMode: "soft-light"}} />
     <rect width={1080} height={1920} fill="url(#g-vig)" />

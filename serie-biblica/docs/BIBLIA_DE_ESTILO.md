@@ -67,3 +67,13 @@ Vertical 1080×1920: zona segura 100 px laterales, 240 px arriba, 370 px abajo (
 
 ## 9. Evitar
 Estética preescolar, formas vectoriales simples y planas, imágenes estáticas con zoom, brillos de neón/plástico, iconos de stock, sangre, rostros de Dios/Jesús.
+
+## 10. Episodio 1 — «La Creación» (Génesis 1)
+Voz: ElevenLabs "Mauricio" (60,84 s, −17,9 LUFS). Transcripción por palabra en `audio/transcripcion.json`; marcadores en `src/episode/timing.ts`; cada escena se ancla a una palabra
+(`wordT("^sol")`…). 14 escenas, cada cambio con el **trazo luminoso** que pinta la escena siguiente (empieza en el silencio entre frases):
+vacío cósmico → planeta informe → océano oscuro + Espíritu (cinta de luz) → «¡Sea la luz!» (estallido) → día 1 (luz/tinieblas) → día 2 (cielo/aguas) → día 3 (tierra, mares, árboles)
+→ día 4 (sol, luna, estrellas) → día 5 (peces y aves) → día 6 (animales) → «algo muy especial» → ser humano (Adán y Eva, sin rostro de Dios; solo luz) → «hombre y mujer» → «bueno en gran manera» → cierre.
+Reglas de fidelidad aplicadas: Dios solo como **luz, cinta luminosa y voz** (nunca figura); sin añadir hechos al texto; humanos sin desnudez, con túnicas simples.
+Música y efectos: síntesis propia (`scripts/make_audio.py`), música −15 dB y efectos −17 dB bajo la voz, con ducking suave; la voz no se modifica.
+Render rápido en CPU: tres procesos `--frames=A-B --concurrency 1` en paralelo (≈15 min) y unir con ffmpeg; **no** usar `--concurrency` >1 en un mismo proceso (fotogramas corruptos).
+Pendiente de mejora: poses frontales/sentado del rig; rostros de Adán y Eva casi idénticos (diferenciar por pelo/corona); continentes del planeta más pulidos; animales más grandes en el plano final.

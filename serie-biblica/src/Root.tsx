@@ -1,6 +1,8 @@
 import React from "react";
 import {Composition, Still} from "remotion";
 import {Pilot} from "./Pilot";
+import {Episodio} from "./Episodio";
+import {TOTAL} from "./episode/timing";
 import {Defs} from "./style/Defs";
 import {World, LayerId} from "./world/World";
 import {Shepherd, Part, PARTS} from "./character/Shepherd";
@@ -43,6 +45,8 @@ const SheetStill: React.FC<{zoom?: number; face?: boolean}> = ({zoom = 1, face})
 export const Root: React.FC = () => (
   <>
     <Composition id="Piloto" component={Pilot} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(T.end * FPS)} />
+    <Composition id="Episodio" component={Episodio} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(TOTAL * FPS)} />
+    <Composition id="EpisodioSinSubs" component={Episodio} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(TOTAL * FPS)} defaultProps={{subs: false}} />
     <Still id="Capa" component={LayerStill as any} width={1800} height={1920} defaultProps={{layer: "sky" as LayerId, scene: "A" as const, t: 5}} />
     <Still id="HojaPastor" component={SheetStill as any} width={1800} height={1000} />
     <Still id="CarasPastor" component={FaceStill as any} width={1800} height={700} />

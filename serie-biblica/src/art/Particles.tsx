@@ -27,3 +27,23 @@ export const Birds: React.FC<{frame: number}> = ({frame}) => (
     return <path key={i} transform={`translate(${x},${y + Math.sin(frame * 0.03 + i) * 16}) scale(${s * 1.8})`} d={`M-18,0 Q-9,${-14 * f - 4} 0,2 Q9,${-14 * f - 4} 18,0`} fill="none" stroke={C.inkSoft} strokeWidth={3.4} strokeLinecap="round" />;
   })}</g>
 );
+
+/** Bandada de aves (mundo 1800 px): t0 = inicio del cruce. */
+export const Flock: React.FC<{frame: number; t: number; t0: number; y0?: number}> = ({frame, t, t0, y0 = 520}) => {
+  const k = (t - t0) / 3.6;
+  if (k < 0 || k > 1.2) return null;
+  return <g>{Array.from({length: 16}, (_, i) => {
+    const row = i % 4, col = Math.floor(i / 4);
+    const x = -250 + k * 2400 - col * 70 - row * 30, y = y0 + row * 46 - k * 160 + Math.sin(frame * 0.06 + i) * 12 + col * 14;
+    const f = Math.sin(frame * 0.3 + i * 0.9);
+    return <path key={i} transform={`translate(${x},${y}) scale(${1.8 - row * 0.15})`} d={`M-20,0 Q-10,${-16 * f - 4} 0,2 Q10,${-16 * f - 4} 20,0`} fill="none" stroke={C.inkSoft} strokeWidth={3.6} strokeLinecap="round" />;
+  })}</g>;
+};
+export const Petals: React.FC<{frame: number; n?: number}> = ({frame, n = 40}) => {
+  const r = rng(12);
+  return <g>{Array.from({length: n}, (_, i) => {
+    const x0 = r() * 1080, sp = 0.6 + r() * 1.2, ph = r() * 9, sz = 8 + r() * 9;
+    const y = ((frame * sp * 1.6 + r() * 1920) % 2100) - 100, x = x0 + Math.sin(frame * 0.03 * sp + ph) * 70;
+    return <ellipse key={i} cx={0} cy={0} rx={sz} ry={sz * 0.55} transform={`translate(${x},${y}) rotate(${frame * 2 * sp + ph * 40})`} fill={["#FFD3E0", "#FFFFFF", "#FFE9A8"][i % 3]} stroke={C.ink} strokeWidth={2} opacity={0.9} />;
+  })}</g>;
+};

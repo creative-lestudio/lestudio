@@ -4,6 +4,12 @@ import {P, add, dir, limbB} from "../style/geom";
 import {Pose} from "./pose";
 
 export type Part = "legFar" | "legNear" | "armFar" | "torso" | "head" | "staff" | "armNear" | "shadow";
+export type Outfit = "pastor" | "adam" | "eve";
+const OUT = {
+  pastor: {tunic: "url(#g-tunic)", shade: "#A9B19D", sash: "url(#g-sash)", tail: "#617D66", hy: 104, long: false},
+  adam: {tunic: "url(#g-cloth-a)", shade: "#6B5A33", sash: "url(#g-sash)", tail: "#617D66", hy: 96, long: false},
+  eve: {tunic: "url(#g-cloth-b)", shade: "#B07A55", sash: "url(#g-sash)", tail: "#8A5A7A", hy: 176, long: true},
+} as const;
 export const PARTS: Part[] = ["shadow", "legFar", "legNear", "armFar", "torso", "head", "staff", "armNear"];
 
 const O = C.ink, SW = 5;
@@ -55,8 +61,9 @@ const Hand: React.FC<{p: P; rot?: number; open?: number; fist?: boolean}> = ({p,
 const lock = (len: number, w: number, curl: number) => `M${-w},0 C${-w * 1.5},${-len * 0.4} ${-w * 1.0 + curl},${-len * 0.92} ${curl * 1.3},${-len} C${w * 1.0 + curl * 1.6},${-len * 1.02} ${w * 1.5 + curl},${-len * 0.45} ${w},0 Z`;
 
 export const Shepherd: React.FC<{
-  pose: Pose; x?: number; y?: number; scale?: number; flip?: boolean; frame?: number; only?: Part[];
-}> = ({pose: p, x = 0, y = 0, scale = 1, flip = false, frame = 0, only}) => {
+  pose: Pose; x?: number; y?: number; scale?: number; flip?: boolean; frame?: number; only?: Part[]; outfit?: Outfit; opacity?: number; staff?: boolean;
+}> = ({pose: p, x = 0, y = 0, scale = 1, flip = false, frame = 0, only, outfit = "pastor", opacity = 1, staff = true}) => {
+  const OF = OUT[outfit];
   const show = (k: Part) => !only || only.includes(k);
   const hip: P = {x: 0, y: -246 + p.bob};
   const leg = (ox: number, hipA: number, kneeA: number) => {
@@ -76,14 +83,14 @@ export const Shepherd: React.FC<{
   const hemW = (i: number) => Math.sin(frame * 0.12 + i * 1.7) * 2.2;
   const spread = (nl.f.x + fl.f.x) * 0.06;
   const hL = -50 + sway * -6 - spread, hR = 54 + sway * 7 + spread;
-  const HY = 104;
+  const HY = OF.hy;
   const tunic = `M-30,-164 Q-12,-184 2,-179 Q16,-184 33,-162 L31,-70 Q38,20 ${hR},${HY + hemW(1)} Q${hR * 0.62},${HY + 16 + hemW(2)} ${hR * 0.28},${HY + 4 + hemW(3)} Q${(hL + hR) * 0.1},${HY + 18 + hemW(4)} ${hL * 0.35},${HY + 6 + hemW(5)} Q${hL * 0.7},${HY + 18 + hemW(6)} ${hL},${HY + 2 + hemW(7)} Q-40,20 -29,-70 Z`;
   const blink = (() => { const t = frame % 96; return t > 90 ? Math.abs(t - 93) / 3 : 1; })();
   const eyeO = Math.max(0.1, p.eye * blink);
   const ix = p.lookX * 3.6, iy = p.lookY * 3;
   const hs = nl.f;
   return (
-    <g transform={`translate(${x},${y}) scale(${flip ? -scale : scale},${scale})`} filter="url(#ink)">
+    <g transform={`translate(${x},${y}) scale(${flip ? -scale : scale},${scale})`} filter="url(#ink)" opacity={opacity}>
       {show("shadow") && <ellipse cx={8} cy={4} rx={120} ry={16} fill={C.violetDark} opacity={0.35} />}
       <g transform={`translate(${hip.x},${hip.y})`}>
         {show("legFar") && <g>
@@ -109,21 +116,22 @@ export const Shepherd: React.FC<{
           {show("torso") && <g>
             <Limb a={{x: 3, y: -172}} b={{x: 6, y: -198}} r0={12} r1={11} fill={C.skinShade} bulge={0.95} />
             <g transform="scale(1.1,1)">
-              <path d={tunic} fill="url(#g-tunic)" stroke={O} strokeWidth={SW} strokeLinejoin="round" />
-              <path d={`M33,-162 L31,-70 Q38,20 ${hR},${HY + hemW(1)} Q${hR * 0.62},${HY + 16 + hemW(2)} ${hR * 0.28},${HY + 4 + hemW(3)} Q${hR * 0.2},-20 -4,-60 Q4,-120 -2,-172 Z`} fill={C.tunicShade} opacity={0.45} />
+              {OF.long && <path d={`M-18,-186 C-58,-160 -60,-84 -40,-40 C-24,-30 -8,-50 -2,-80 Z`} fill={C.hair} stroke={O} strokeWidth={4} strokeLinejoin="round" />}
+              <path d={tunic} fill={OF.tunic} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+              <path d={`M33,-162 L31,-70 Q38,20 ${hR},${HY + hemW(1)} Q${hR * 0.62},${HY + 16 + hemW(2)} ${hR * 0.28},${HY + 4 + hemW(3)} Q${hR * 0.2},-20 -4,-60 Q4,-120 -2,-172 Z`} fill={OF.shade} opacity={0.45} />
               <path d="M-12,-52 Q-18,20 -26,88 M8,-54 Q6,30 14,96 M-30,-60 Q-34,20 -42,84 M-4,-124 Q-10,-96 -14,-72" stroke={C.tunicTrim} strokeWidth={3.5} fill="none" strokeLinecap="round" opacity={0.85} />
               <path d="M-30,-152 Q2,-136 33,-150 M-28,-146 Q2,-130 31,-144" stroke={C.tunicTrim} strokeWidth={3.5} fill="none" strokeLinecap="round" />
               <path d="M-10,-179 L3,-148 L16,-178 Z" fill={C.skinShade} stroke={O} strokeWidth={SW - 1.5} strokeLinejoin="round" />
-              <path d="M-29,-86 Q2,-70 33,-88 L32,-60 Q2,-46 -29,-62 Z" fill="url(#g-sash)" stroke={O} strokeWidth={SW} strokeLinejoin="round" />
+              <path d="M-29,-86 Q2,-70 33,-88 L32,-60 Q2,-46 -29,-62 Z" fill={OF.sash} stroke={O} strokeWidth={SW} strokeLinejoin="round" />
               <path d="M-26,-72 Q2,-56 30,-74" stroke={C.sashShade} strokeWidth={3} fill="none" opacity={0.7} />
-              <path d={`M16,-66 Q${30 + sway * 8},-30 ${24 + sway * 14},18 L${44 + sway * 14},8 Q${44 + sway * 8},-40 30,-70 Z`} fill={C.sash} stroke={O} strokeWidth={SW - 1} strokeLinejoin="round" />
+              <path d={`M16,-66 Q${30 + sway * 8},-30 ${24 + sway * 14},18 L${44 + sway * 14},8 Q${44 + sway * 8},-40 30,-70 Z`} fill={OF.tail} stroke={O} strokeWidth={SW - 1} strokeLinejoin="round" />
               {[[hL, 2, -9], [hL * 0.62, 12, -5], [hR * 0.28, 4, 2], [hR * 0.62, 16, 6], [hR, 0, 10]].map(([fx, fy, fa2], i) => (
                 <path key={i} d={`M${fx},${HY + fy + hemW(i + 1)} l${fa2},13`} stroke={C.fringe} strokeWidth={5} strokeLinecap="round" />
               ))}
             </g>
           </g>}
-          {show("head") && <Head p={p} frame={frame} eyeO={eyeO} ix={ix} iy={iy} />}
-          {show("staff") && <g transform={`rotate(${p.staff},${na.h.x},${na.h.y})`}>
+          {show("head") && <Head p={p} frame={frame} eyeO={eyeO} ix={ix} iy={iy} crown={outfit === "eve"} />}
+          {staff && show("staff") && <g transform={`rotate(${p.staff},${na.h.x},${na.h.y})`}>
             <Limb a={{x: na.h.x + 4, y: na.h.y + 160}} b={{x: na.h.x - 2, y: na.h.y - 235}} r0={7} r1={5} fill="#7A5638" bulge={1} />
             <path d={`M${na.h.x - 2},${na.h.y - 235} C${na.h.x - 26},${na.h.y - 262} ${na.h.x - 16},${na.h.y - 292} ${na.h.x + 4},${na.h.y - 290} C${na.h.x + 24},${na.h.y - 284} ${na.h.x + 18},${na.h.y - 256} ${na.h.x + 2},${na.h.y - 252}`} fill="none" stroke={O} strokeWidth={11} strokeLinecap="round" />
             <path d={`M${na.h.x - 2},${na.h.y - 235} C${na.h.x - 26},${na.h.y - 262} ${na.h.x - 16},${na.h.y - 292} ${na.h.x + 4},${na.h.y - 290} C${na.h.x + 24},${na.h.y - 284} ${na.h.x + 18},${na.h.y - 256} ${na.h.x + 2},${na.h.y - 252}`} fill="none" stroke="#7A5638" strokeWidth={5.5} strokeLinecap="round" />
@@ -136,7 +144,7 @@ export const Shepherd: React.FC<{
             <Limb a={na.e} b={na.h} r0={11} r1={8.5} fill="url(#g-skin)" shade={C.skinShade} bulge={1.2} at={0.3} />
             <Limb a={add(na.e, dir(na.ha), U.fore - 26)} b={add(na.e, dir(na.ha), U.fore - 6)} r0={10.5} r1={10.5} fill={C.band} bulge={1} />
             <Hand p={na.h} rot={-na.ha} open={Math.min(1, Math.max(0, (p.nSh - 60) / 60))} fist={p.nSh < 70} />
-            <Limb a={add(nS, dir(p.nSh), -4)} b={add(nS, dir(p.nSh), 36)} r0={19} r1={16} fill="url(#g-tunic)" bulge={1.05} at={0.3} />
+            <Limb a={add(nS, dir(p.nSh), -4)} b={add(nS, dir(p.nSh), 36)} r0={19} r1={16} fill={OF.tunic} bulge={1.05} at={0.3} />
           </g>}
         </g>
       </g>
@@ -144,7 +152,7 @@ export const Shepherd: React.FC<{
   );
 };
 
-const Head: React.FC<{p: Pose; frame: number; eyeO: number; ix: number; iy: number}> = ({p, frame, eyeO, ix, iy}) => {
+const Head: React.FC<{p: Pose; frame: number; eyeO: number; ix: number; iy: number; crown?: boolean}> = ({p, frame, eyeO, ix, iy, crown}) => {
   const sw = (i: number) => Math.sin(frame * 0.07 + i * 1.3) * 3.5;
   const mo = p.mouth, sm = p.smile;
   const mouthW = 17 + sm * 5;
@@ -204,6 +212,7 @@ const Head: React.FC<{p: Pose; frame: number; eyeO: number; ix: number; iy: numb
       <path d="M-24,-52 C-12,-62 4,-62 16,-56 M20,-56 C30,-54 38,-48 40,-40" stroke={C.hairHi} strokeWidth={4.5} strokeLinecap="round" fill="none" />
       <path d="M-30,-40 C-26,-52 -14,-56 -4,-54 M14,-56 C24,-54 32,-48 36,-40 M-38,-20 C-42,-32 -38,-42 -30,-48" stroke={C.hairHi} strokeWidth={3.5} strokeLinecap="round" fill="none" opacity={0.8} />
       <path d="M-36,-6 C-40,6 -38,20 -30,28" stroke={O} strokeWidth={SW - 0.5} fill="none" strokeLinecap="round" />
+      {crown && [[-24, -46, "#FF8FA3"], [-8, -56, "#FFE9A8"], [10, -58, "#fff"], [28, -50, "#FF8FA3"], [40, -36, "#FFE9A8"]].map(([cx, cy, c], i) => <g key={i} transform={`translate(${cx},${cy})`}>{[0, 1, 2, 3, 4].map((k) => <ellipse key={k} cx={0} cy={-5} rx={3.6} ry={5.5} fill={c as string} stroke={O} strokeWidth={1.8} transform={`rotate(${k * 72})`} />)}<circle r={3} fill="#E9AE45" stroke={O} strokeWidth={1.5} /></g>)}
     </g>
   );
 };

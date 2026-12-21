@@ -2,7 +2,7 @@ import React from "react";
 import {C} from "../style/tokens";
 import {rng} from "../style/rng";
 
-const Cloud: React.FC<{x: number; y: number; s: number; seed: number}> = ({x, y, s, seed}) => {
+export const Cloud: React.FC<{x: number; y: number; s: number; seed: number}> = ({x, y, s, seed}) => {
   const r = rng(seed);
   const blobs = Array.from({length: 7}, (_, i) => ({cx: (i - 3) * 38 + (r() - 0.5) * 20, cy: -Math.abs(i - 3) * 8 + (r() - 0.5) * 12, r: 42 - Math.abs(i - 3) * 5 + r() * 12}));
   return (
