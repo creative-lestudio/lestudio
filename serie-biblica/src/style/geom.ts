@@ -44,3 +44,18 @@ export function smooth(p: [number, number][], closed = true) {
   const L = p[p.length - 1];
   return d + ` L${f(L[0])},${f(L[1])}`;
 }
+
+/** Miembro con músculo: bordes curvos que pasan por un radio intermedio (bulge) → pantorrilla/antebrazo con forma. */
+export function limbB(a: P, b: P, r0: number, r1: number, bulge = 1.15, at = 0.38) {
+  const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1;
+  const d = {x: dx / l, y: dy / l}, n = {x: -d.y, y: d.x};
+  const m = {x: a.x + dx * at, y: a.y + dy * at};
+  const rm = (r0 + (r1 - r0) * at) * bulge;
+  const side = (sg: number) => {
+    const A = {x: a.x + n.x * r0 * sg, y: a.y + n.y * r0 * sg}, B = {x: b.x + n.x * r1 * sg, y: b.y + n.y * r1 * sg}, M = {x: m.x + n.x * rm * sg, y: m.y + n.y * rm * sg};
+    const t = at, c = {x: (M.x - (1 - t) * (1 - t) * A.x - t * t * B.x) / (2 * t * (1 - t)), y: (M.y - (1 - t) * (1 - t) * A.y - t * t * B.y) / (2 * t * (1 - t))};
+    return {A, B, c};
+  };
+  const L = side(1), R = side(-1);
+  return `M${f(L.A.x)},${f(L.A.y)} Q${f(L.c.x)},${f(L.c.y)} ${f(L.B.x)},${f(L.B.y)} A${r1},${r1} 0 0 0 ${f(R.B.x)},${f(R.B.y)} Q${f(R.c.x)},${f(R.c.y)} ${f(R.A.x)},${f(R.A.y)} A${r0},${r0} 0 0 0 ${f(L.A.x)},${f(L.A.y)} Z`;
+}

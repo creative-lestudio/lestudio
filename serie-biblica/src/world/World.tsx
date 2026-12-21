@@ -36,7 +36,7 @@ const Cast: React.FC<{scene: "A" | "B"; t: number; frame: number; only?: string}
     p = walk(phase, amp, p);
     // asombro: mira al arco y señala
     const w = sstep(4.7, 5.5, t) * (1 - sstep(6.8, 7.2, t));
-    p = mix(p, {lookY: -1, lookX: 0.7, head: -9, brow: 7, browTilt: -6, mouth: 0.55 * sstep(5.0, 5.6, t), smile: 0.9, nSh: 118 + Math.sin(t * 7) * 2, nEl: 4, eye: 1.15, lean: -3}, w);
+    p = mix(p, {lookY: -1, lookX: 0.7, head: -9, brow: 7, browTilt: -6, mouth: 0.55 * sstep(5.0, 5.6, t), smile: 0.9, fSh: 118 + Math.sin(t * 7) * 2, fEl: 4, eye: 1.15, lean: -3}, w);
     const sx = shepX(t - 0.6) - 190, sdx = (shepX(t - 0.58) - shepX(t - 0.62)) / 0.04;
     const sph = ((sx - 60) / 300) * Math.PI * 2;
     return <>
@@ -48,7 +48,7 @@ const Cast: React.FC<{scene: "A" | "B"; t: number; frame: number; only?: string}
   const ex = sstep(0.2, 0.9, t);
   const laugh = sstep(2.0, 2.4, t) * (0.5 + 0.5 * Math.sin(t * 14));
   const p = idle(t + 0.3, {lookY: keys(t, [[0, -1], [1.8, -0.9], [2.4, 0.2]]), lookX: 0.6, head: keys(t, [[0, -10], [1.8, -8], [2.4, 4]]), brow: 6 * (1 - sstep(2, 2.5, t)), browTilt: -5,
-    mouth: 0.15 + 0.5 * ex * (1 - sstep(1.9, 2.1, t)) + 0.55 * laugh, smile: 1, eye: keys(t, [[0, 1.1], [2.0, 1.1], [2.5, 0.55]]), nSh: keys(t, [[0, 20], [0.8, 150], [3.0, 155], [3.8, 40]]) + Math.sin(t * 9) * 3 * sstep(0.8, 1.2, t) * (1 - sstep(3, 3.6, t)), nEl: 6, lean: keys(t, [[0, -2], [2.2, -5], [2.7, 4]])});
+    mouth: 0.15 + 0.5 * ex * (1 - sstep(1.9, 2.1, t)) + 0.55 * laugh, smile: 1, eye: keys(t, [[0, 1.1], [2.0, 1.1], [2.5, 0.55]]), fSh: keys(t, [[0, 10], [0.8, 150], [3.0, 155], [3.8, 20]]) + Math.sin(t * 9) * 3 * sstep(0.8, 1.2, t) * (1 - sstep(3, 3.6, t)), fEl: 8, lean: keys(t, [[0, -2], [2.2, -5], [2.7, 4]])});
   return <>
     <Sheep x={780} y={GROUND_Y + 38} s={0.95} frame={frame} head={sstep(1.6, 2.4, t) * 0.2} />
     <Shepherd pose={p} x={960} y={GROUND_Y} frame={frame} />

@@ -43,6 +43,11 @@ Ropa: túnica con vuelo, faja con cola que se mece, flecos. Marcha por **distanc
 Cada pieza se puede exportar sola (`only=["head"]`…). Nuevos personajes: misma escala (520 u de alto), mismos grosores de contorno y paleta de piel/ropa ampliada.
 Animales: `Sheep.tsx` (lana por círculos con doble pasada de tinta, patas por fase, parpadeo, oreja).
 
+**v0.2 del pastor** — túnica que cubre los muslos (con pliegues, sombra y flecos), miembros con volumen (pantorrilla/antebrazo), manos con dedos, ojos grandes con brillo doble,
+pelo de mechones redondeados (no pinchos), cayado en la **mano cercana** y mano lejana libre para gesticular (señalar, saludar, celebrar). Poses de actuación en `POSES`
+(`neutral, laugh, scared, determined, wonder, sad, cheer`). Hojas de control: `npx remotion still src/index.ts HojaPastor` y `CarasPastor`.
+Limitación conocida: el cuerpo es de perfil (3/4 solo en cabeza); las poses frontales/de espaldas y agachado/sentado están pendientes.
+
 ## 6. Capas por escena (1800×1920 px, mismo encuadre → alinean siempre)
 `0 sky · 1 far · 2 mid · 3 water · 4 ground · 5 cast · 6 flora · 7 fx` con paralaje 0.05 / 0.25 / 0.5 / 0.7 / 0.85 / 0.85 / 1.35 / 1.1.
 `npm run layers` exporta PNG transparentes de cada plano y de cada pieza del pastor a `layers/`.
