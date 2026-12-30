@@ -1500,3 +1500,10 @@ body .vh .vh-title{ font-size:clamp(1.9rem,4.4vw,4.4rem) !important; max-width:1
 @media (max-width:900px){ .ai-reels{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:700px){ .ai-head{ grid-template-columns:1fr; } .ai-num,.ai-head h3,.ai-head p{ grid-column:1; } .ai-head h3{ grid-row:2; } .ai-head p{ grid-row:3; } }
 @media (max-width:420px){ .ai-reels{ gap:10px; } }
+
+/* Marcas con varios proyectos: botones para elegir cuál ver */
+.pp-sw{ padding:clamp(22px,3vw,40px) clamp(14px,1.6vw,24px) 0; }
+.pp-sw-row{ display:flex; flex-wrap:wrap; gap:10px; }
+.pp-sw-b{ display:inline-flex; align-items:center; padding:11px 22px; border:1px solid var(--line); border-radius:999px; font-size:.95rem; color:rgb(var(--ink)); transition:background .3s ease, color .3s ease, border-color .3s ease; }
+.pp-sw-b:hover{ border-color:rgb(var(--ink) / .45); background:rgb(var(--ink) / .06); }
+.pp-sw-b.is-on{ background:rgb(var(--ink)); color:rgb(var(--paper, 17 17 17)); border-color:rgb(var(--ink)); pointer-events:none; }
