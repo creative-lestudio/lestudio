@@ -668,7 +668,7 @@
   // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
     'legacy-contenido':       { logo: 'legacy',     color: '#0443a4', video: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg' },
-    'kia-contenido':          { logo: 'kia',        color: '#084473' },
+    'kia-contenido':          { logo: 'kia',        color: '#084473', video: 'assets/projects/kia-card.mp4', poster: 'assets/projects/kia-carnival.jpg' },
     'mds-redes':              { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover.jpg' },
     'decoplant-branding':     { logo: 'decoplant',  color: '#6c5845' },
     'legacy-podcast':         { logo: 'legacy',     color: '#0443a4', img: 'assets/projects/legacy-podcast.jpg' },
