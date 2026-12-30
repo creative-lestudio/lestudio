@@ -120,6 +120,11 @@ for (const p of pages) {
       fix(el, el.hasAttribute('href') ? 'href' : 'src');
     });
 
+    // imágenes en estilos en línea (url(../../assets/…)): pasarlas a ruta absoluta para que sigan cargando desde /en/
+    d.querySelectorAll('[style*="url("]').forEach((el) => {
+      el.setAttribute('style', el.getAttribute('style').replace(/url\((['"]?)(?!https?:|data:|\/)([^)'"]+)\1\)/g, (m, q, u) => `url(${new URL(u, location.href).pathname})`));
+    });
+
     // hreflang (la versión en español es la de origen)
     d.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => l.remove());
     const can = d.querySelector('link[rel="canonical"]');
