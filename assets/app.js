@@ -642,10 +642,21 @@
   // project tags combined. Clicking opens the first project; a tab switcher inside
   // lets people flip to the sibling project(s).
   // Un proyecto = una ficha. Cada servicio de una misma marca se muestra por separado.
+  // Una ficha por marca: si una marca tiene varios proyectos se agrupan en una sola tarjeta
+  // (abre el primero, y dentro de la página hay botones para elegir cuál ver).
   function getUniqueClientEntries(){
-    return Object.keys(projects).filter(slug => !projects[slug].draft).map(slug => {
-      const p = projects[slug];
-      return { slug, client: p.client, badge: p.badge, tags: p.tags.slice(), label: p.label || '' };
+    const order = Object.keys(pjMeta);
+    const rank = (s) => { const i = order.indexOf(s); return i < 0 ? 99 : i; };
+    const groups = {};
+    Object.keys(projects).filter(slug => !projects[slug].draft).forEach(slug => {
+      (groups[projects[slug].client] = groups[projects[slug].client] || []).push(slug);
+    });
+    return Object.keys(groups).map(client => {
+      const slugs = groups[client].sort((a, b) => rank(a) - rank(b));
+      const first = projects[slugs[0]];
+      const tags = [];
+      slugs.forEach(s => projects[s].tags.forEach(t => { if(!tags.includes(t)) tags.push(t); }));
+      return { slug: slugs[0], slugs, client, badge: first.badge, tags, label: slugs.length > 1 ? slugs.length + ' proyectos' : (first.label || '') };
     });
   }
 
@@ -668,11 +679,11 @@
   // Portada provisional: color principal de la marca (tomado de su insignia) con el logo centrado.
   const pjMeta = {
     'legacy-contenido':       { logo: 'legacy',     color: '#0443a4', video: 'assets/hero.mp4', poster: 'assets/hero-poster.jpg' },
-    'kia-contenido':          { logo: 'kia',        color: '#084473' },
-    'mds-redes':              { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover.jpg' },
+    'kia-contenido':          { logo: 'kia',        color: '#084473', video: 'assets/projects/kia-card.mp4', poster: 'assets/projects/kia-carnival.jpg' },
+    'mds-redes':              { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover-2.jpg' },
     'decoplant-branding':     { logo: 'decoplant',  color: '#6c5845' },
     'legacy-podcast':         { logo: 'legacy',     color: '#0443a4', img: 'assets/projects/legacy-podcast.jpg' },
-    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-portada.jpg' },
+    'pizzi-redes':            { logo: 'pizzi',      color: '#e4062e', img: 'assets/projects/pizzi-portada-2.jpg' },
     'nueveventicinco-web':    { logo: '925',        color: '#950705', img: 'assets/projects/925-cover.jpg' },
     'urbanisima-web':         { logo: 'urbanisima', color: '#06284b' },
     'ballaga-web':            { logo: 'ballaga',    color: '#d2161c' },
@@ -685,7 +696,7 @@
     'synergy-fichas':         { logo: 'synergy',    color: '#515151' },
     'winners-producto':       { logo: 'winners',    color: '#f96406' },
     'legacy-redes':           { logo: 'legacy',     color: '#0443a4' },
-    'mds-contenido':          { logo: 'mds',        color: '#43a2bc' },
+    'mds-contenido':          { logo: 'mds',        color: '#43a2bc', img: 'assets/projects/mds-cover-2.jpg' },
     'urbantex-contenido':     { logo: 'urbantex',   color: '#db6724' }
   };
   function sortedPortfolioEntries(){
